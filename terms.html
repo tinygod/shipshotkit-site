@@ -4,10 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Service &amp; Refund Policy — ShipShotKit</title>
-<meta name="description" content="Terms of Service and 14-day refund policy for ShipShotKit v1.0.0: $49 USD one-time license, usage restrictions, runtime requirements and refunds.">
+<meta name="description" content="Terms of Service and 14-day refund policy for ShipShotKit v1.0.0 ($49 USD one-time) and ShipShotKit Pro v1.0.0 ($99 USD one-time): licenses, usage restrictions, runtime requirements and refunds.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1220'/%3E%3Crect x='7' y='3' width='10' height='18' rx='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<style>
+.legal .terms-inner { max-width: 1040px; }
+.terms-editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: 20px; margin: 24px 0 12px; }
+.terms-edition { display: grid; grid-template-rows: subgrid; grid-row: span 5; min-width: 0; padding: 24px; border: 1px solid var(--line-strong); border-radius: 12px; }
+.terms-edition.terms-pro { border-color: var(--accent); background: #f8faff; }
+.terms-edition h3 { font-size: 1.4rem; margin: 0; }
+.terms-price { margin: 10px 0 0; padding-bottom: 16px; }
+.terms-price strong { font-size: 1.6rem; color: var(--ink); }
+.terms-row { padding: 14px 0; border-top: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.terms-row:last-child { padding-bottom: 0; }
+.terms-row h4 { margin: 0 0 4px; font-size: 1rem; color: var(--ink); }
+.terms-row p { margin: 0; }
+.terms-row ul { margin: 0; }
+.terms-row li:last-child { margin-bottom: 0; }
+.terms-row a { overflow-wrap: anywhere; }
+.terms-edition code { overflow-wrap: normal; white-space: nowrap; }
+@media (max-width: 720px) {
+ .terms-editions { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 20px; }
+ .terms-edition { display: flex; flex-direction: column; grid-row: auto; padding: 20px 16px; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,33 +44,72 @@
   </div>
 </header>
 <main id="main" class="legal">
-  <div class="wrap legal-inner">
+  <div class="wrap legal-inner terms-inner">
     <h1>Terms of Service &amp; Refund Policy</h1>
-    <p class="updated">ShipShotKit v1.0.0 · <a href="https://shipshotkit.asktao.club">shipshotkit.asktao.club</a> · Last updated: December 28, 2026</p>
+    <p class="updated">ShipShotKit v1.0.0 &amp; ShipShotKit Pro v1.0.0 · <a href="https://shipshotkit.asktao.club">shipshotkit.asktao.club</a> · Last updated: January 1, 2027</p>
     <div class="legal-card">
-      <h2>1. The product</h2>
-      <p>ShipShotKit v1.0.0 is a downloadable local command-line toolkit that generates <code>1320 × 2868</code> px iOS App Store screenshots, checks App Store Connect metadata character limits, and builds an offline preview page. It is delivered as the ZIP file <code>shipshotkit-v1.0.0.zip</code>. By purchasing or using ShipShotKit, you agree to these terms.</p>
+      <h2>1. The products</h2>
+      <p>ShipShotKit v1.0.0 and ShipShotKit Pro v1.0.0 are downloadable local command-line toolkits that generate app store screenshots, check store metadata, and build an offline preview page. Each edition is delivered as its own ZIP file: <code>shipshotkit-v1.0.0.zip</code> or <code>shipshotkit-pro-v1.0.0.zip</code>. By purchasing or using either edition, you agree to these terms.</p>
 
-      <h2>2. Price and payment</h2>
-      <p>ShipShotKit is sold for <strong>$49 USD as a one-time purchase</strong>. There is no subscription. Checkout, billing and sales tax/VAT are handled by Creem, which acts as the Merchant of Record for this purchase.</p>
+      <h2>2. Editions, prices and payment</h2>
+      <p>Each edition is a separate one-time purchase. There is no subscription. Your purchase grants only the license for the edition you buy.</p>
+        <div class="terms-editions">
+          <section class="terms-edition" aria-labelledby="terms-base">
+            <div>
+              <h3 id="terms-base">ShipShotKit</h3>
+              <p class="terms-price"><strong>$49 USD</strong> one-time purchase</p>
+            </div>
+            <div class="terms-row"><h4>License</h4><p>Up to 5 seats: a non-exclusive personal and small studio commercial license for one developer or small studio. You may install, run and modify this edition for your licensed use, and use and distribute the files it generates.</p></div>
+            <div class="terms-row"><h4>Included</h4>
+              <ul>
+                <li>iOS 6.9&quot; (<code>1320 × 2868</code> px)</li>
+                <li>5 themes</li>
+                <li>App Store Connect validator</li>
+                <li>15-point checklist</li>
+              </ul>
+            </div>
+            <div class="terms-row"><h4>Refunds</h4><p>14-day refund policy, as described in section 6.</p></div>
+            <div class="terms-row"><h4>Product page</h4><p><a href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">ShipShotKit on Creem</a></p></div>
+          </section>
+          <section class="terms-edition terms-pro" aria-labelledby="terms-pro">
+            <div>
+              <h3 id="terms-pro">ShipShotKit Pro</h3>
+              <p class="terms-price"><strong>$99 USD</strong> one-time purchase</p>
+            </div>
+            <div class="terms-row"><h4>License</h4><p>Up to 10 seats: a non-exclusive commercial license for unlimited own apps and client apps. You may install, run and modify this edition for your licensed use, and use and distribute the files it generates.</p></div>
+            <div class="terms-row"><h4>Included</h4>
+              <ul>
+                <li>iOS 6.9&quot; (<code>1320 × 2868</code> px), iPad 13&quot; (<code>2064 × 2752</code> px), Google Play Phone (<code>1080 × 1920</code> px) and Google Play Feature Graphic (<code>1024 × 500</code> px)</li>
+                <li>8 themes and 4 layouts</li>
+                <li>Dual-platform validator for App Store Connect and Google Play</li>
+                <li>25-point checklist</li>
+                <li><code>AGENT_SKILL.md</code></li>
+              </ul>
+            </div>
+            <div class="terms-row"><h4>Refunds</h4><p>14-day refund policy, as described in section 6.</p></div>
+            <div class="terms-row"><h4>Product page</h4><p><a href="https://www.creem.io/product/prod_4TdhuenVfpUHuhpOlAnlPj" rel="noopener">ShipShotKit Pro on Creem</a></p></div>
+          </section>
+        </div>
+      <p>Checkout, billing and sales tax/VAT for both editions are handled by Creem, which acts as the Merchant of Record for your purchase.</p>
 
       <h2>3. License</h2>
-      <p>A purchase grants one developer or small studio (up to 5 seats) a non-exclusive license to install, run and modify ShipShotKit for an unlimited number of personal or commercial apps, including client projects. You may use and distribute the screenshots and preview files it generates.</p>
+      <p>The license for your purchased edition is limited to the number of seats listed above. You may use and distribute the screenshots and preview files generated by either edition in your personal or commercial work.</p>
 
       <h2>4. Restrictions</h2>
       <ul>
-        <li>You may not resell, sublicense, share, publish or otherwise redistribute the ShipShotKit toolkit itself, in whole or in part, original or modified.</li>
-        <li>You may not upload the ShipShotKit source package to a public repository or file-sharing site.</li>
+        <li>You may not resell, sublicense, share, publish or otherwise redistribute either the ShipShotKit or the ShipShotKit Pro toolkit itself, in whole or in part, original or modified.</li>
+        <li>You may not upload either source package to a public repository or file-sharing site.</li>
+        <li>You may not share your license beyond the seat limit of the edition you purchased.</li>
       </ul>
 
       <h2>5. Runtime requirements</h2>
-      <p>ShipShotKit requires <strong>Node.js 20+</strong> and a <strong>local Google Chrome / Chromium</strong> installation. These are supplied by you and are not included in the download. No <code>npm install</code> step is required. v1.0.0 exports the iOS 6.9&quot; size (<code>1320 × 2868</code> px) only.</p>
+      <p>Both editions require <strong>Node.js 20+</strong> and a <strong>local Google Chrome / Chromium</strong> installation. These are supplied by you and are not included in the download. No <code>npm install</code> step is required. Both toolkits run 100% offline and locally.</p>
 
       <h2>6. 14-day refund policy</h2>
-      <p>If ShipShotKit fails to run as documented in its <code>README.md</code> on a supported environment (Node.js 20+ with Google Chrome / Chromium installed), and the problem cannot be resolved with support, email <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a> within <strong>14 days</strong> of purchase and you will receive a full refund. Please include your order details, Node.js version, operating system and the command output so we can try to resolve the issue.</p>
+      <p>Both ShipShotKit and ShipShotKit Pro include a <strong>14-day refund</strong> policy. If the edition you purchased fails to run as documented in its <code>README.md</code> on a supported environment (Node.js 20+ with Google Chrome / Chromium installed), and the problem cannot be resolved with support, email <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a> within <strong>14 days</strong> of purchase and you will receive a full refund. Please include your order details, Node.js version, operating system and the command output so we can try to resolve the issue.</p>
 
       <h2>7. Disclaimer</h2>
-      <p>ShipShotKit is an independent developer tool and is not affiliated with, endorsed by, or sponsored by Apple Inc. It helps you prepare screenshots and metadata, but it does not guarantee App Store approval. Review decisions are made solely by Apple. The software is provided "as is", without warranty of any kind, except as stated in the refund policy above and as required by applicable law.</p>
+      <p>ShipShotKit and ShipShotKit Pro are independent developer tools and are not affiliated with, endorsed by, or sponsored by Apple Inc. or Google LLC. They help you prepare screenshots and metadata, but they do not guarantee App Store or Google Play review approval. Review decisions are made solely by Apple and Google. The software is provided "as is", without warranty of any kind, except as stated in the refund policy above and as required by applicable law.</p>
 
       <h2>8. Changes</h2>
       <p>Updated terms will be posted on this page with a new date. The terms in effect at the time of your purchase apply to that purchase.</p>
