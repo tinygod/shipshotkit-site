@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Free local checker for Agent Experience (AX): audit a static HTML page or an llms.txt file for issues that block, mislead, or slow coding agents.">
+<meta name="color-scheme" content="light">
+<title>Free Agent Experience (AX) &amp; llms.txt Local Checker</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f7f8fa;--surface:#fff;--surface-2:#f1f3f7;--ink:#0f172a;--ink-2:#334155;--muted:#52607a;--line:#e2e6ee;--line-strong:#cbd3e1;--accent:#1d4ed8;--accent-hover:#1e40af;--accent-soft:#e8efff;--dark:#0b1220;--ok:#0f766e;--ok-soft:#e6f6f3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.55;color:var(--ink-2);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{color:var(--ink);line-height:1.18;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(2rem,3.7vw,3.15rem);font-weight:750;max-width:1050px;letter-spacing:-.04em}
+h2{font-size:1.23rem;font-weight:700}
+p{margin:0}
+code,pre,textarea,kbd{font-family:var(--mono)}
+code{font-size:.87em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:.05em .32em;overflow-wrap:anywhere;color:var(--ink)}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 32px}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.brand-mark{width:29px;height:29px;border-radius:8px;background:var(--dark);display:inline-grid;place-items:center;color:#fff}
+.brand-mark svg{width:17px;height:17px}
+.nav-right{display:flex;align-items:center;gap:18px;min-width:0}
+.nav-label{font-size:.86rem;color:var(--muted);font-weight:600}
+.all-tools{font-size:.86rem;font-weight:620;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.all-tools:hover{color:var(--accent);text-decoration:underline}
+.hero{background:linear-gradient(180deg,#fff 0%,var(--bg));padding:34px 0 26px}
+.privacy{display:inline-flex;align-items:center;gap:9px;background:var(--ok-soft);color:#0b5a54;border:1px solid #b7e1d9;border-radius:999px;padding:7px 15px;font-weight:650;font-size:.91rem;margin-bottom:18px;max-width:100%}
+.privacy::before{content:"";width:8px;height:8px;border-radius:50%;background:#0f9b8e;flex:none}
+.subtitle{margin-top:14px;color:var(--ink-2);font-size:1.06rem;max-width:1000px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -20px rgba(15,23,42,.16);min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.stack{display:grid;gap:20px;min-width:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section-head h2{display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:.78rem;font-weight:750;flex:none;letter-spacing:0}
+.muted,.hint{color:var(--muted);font-size:.87rem}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 17px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-weight:620;font-size:.9rem;line-height:1.3;text-align:center;text-decoration:none}
+.btn:hover{border-color:#64748b;background:#f8fafc}
+.btn[aria-pressed="true"],.btn[aria-selected="true"]{background:var(--accent-soft);border-color:#7b9df5;color:#1e40af}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;box-shadow:0 8px 18px -12px rgba(29,78,216,.8)}
+.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.modes{display:inline-flex;gap:4px;padding:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;margin:14px 0 4px;max-width:100%}
+.modes .btn{border-color:transparent;background:transparent;min-height:38px;padding:6px 14px;font-size:.87rem}
+.modes .btn[aria-selected="true"]{background:#fff;border-color:var(--line-strong);color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.presets .btn{padding:8px 11px;min-height:40px;font-size:.83rem}
+label,.label{display:block;font-weight:650;color:var(--ink);font-size:.9rem;margin-bottom:8px}
+textarea{display:block;width:100%;border:1px solid #1e293b;border-radius:10px;min-height:380px;height:470px;resize:vertical;padding:15px;background:#0b1220;color:#e2e8f0;line-height:1.55;font-size:12.5px;tab-size:2;white-space:pre;overflow:auto;caret-color:#fff}
+textarea::placeholder{color:#94a3b8}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.field-note{font-size:.78rem;color:var(--muted);margin-top:8px}
+.run-row{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+#run{flex:1;min-height:48px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;line-height:1.4;background:var(--surface-2);color:var(--ink-2);max-width:100%}
+.good{background:var(--ok-soft);color:#0b665d}
+.warn{background:#fff3d6;color:#925400}
+.bad{background:#feeceb;color:#b42318}
+.score-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:12px;margin-top:4px}
+.score-box{border:1px solid var(--line);background:#fafbfc;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
+.score-box strong{font-size:2.6rem;line-height:1.05;color:var(--ink);font-weight:780;letter-spacing:-.04em}
+.score-box strong small{font-size:1rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.score-box span{font-size:.8rem;color:var(--muted);margin-top:4px}
+.score-box.s-good strong{color:var(--ok)}
+.score-box.s-mid strong{color:#925400}
+.score-box.s-bad strong{color:#b42318}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.count{border:1px solid var(--line);border-radius:11px;padding:12px 10px;background:#fafbfc;min-width:0}
+.count strong{display:block;font-size:1.7rem;line-height:1.15;color:var(--ink);font-weight:750;letter-spacing:-.03em}
+.count span{font-size:.78rem;color:var(--muted);font-weight:620}
+.count.c-blocked strong{color:#b42318}
+.count.c-misled strong{color:#925400}
+.count.c-slowed strong{color:#1e40af}
+.count.c-passed strong{color:var(--ok)}
+.meter{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:14px}
+.meter i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px}
+.score-note{margin-top:10px}
+.notice{padding:12px 14px;border-radius:10px;font-size:.88rem;border:1px solid var(--line);background:#fafbfc;color:var(--ink-2)}
+.notice.good{border-color:#c5e7df;background:var(--ok-soft);color:#0b5a54}
+.rules{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.rule{border:1px solid var(--line);border-radius:11px;padding:12px 14px;min-width:0}
+.rule.fail-blocked{border-color:#f0c8c5;background:#fffafa}
+.rule.fail-misled{border-color:#ecd08f;background:#fffdf5}
+.rule.fail-slowed{border-color:#c9d7fb;background:#f8faff}
+.rule-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.rule-name{font-weight:670;color:var(--ink);font-size:.92rem;flex:1;min-width:0}
+.sev{display:inline-flex;align-items:center;white-space:nowrap;font-size:.72rem;font-weight:750;border-radius:6px;padding:2px 7px;letter-spacing:.01em}
+.sev.blocked{background:#fde0dd;color:#a82118}
+.sev.misled{background:#ffedb5;color:#784b00}
+.sev.slowed{background:#e0e9ff;color:#1e40af}
+.sev.passed{background:var(--ok-soft);color:#0b665d}
+.rule p{margin-top:6px;font-size:.85rem}
+.rule .fix{color:var(--ink-2)}
+.rule .fix b{color:var(--ink)}
+.rule .why b{color:var(--ink)}
+.fix-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+#copy{min-height:38px;padding:6px 12px;font-size:.82rem}
+#copy:disabled{opacity:.55;cursor:not-allowed}
+#fix-output{margin:0;background:var(--dark);color:#dbe6f5;border-radius:12px;padding:16px;font-size:12.5px;line-height:1.6;min-height:160px;max-height:520px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.copy-status{min-height:22px;font-size:.8rem;color:var(--ok);margin-top:6px;font-weight:620}
+.copy-status.err{color:#b42318}
+.fix-panel{margin-top:20px}
+.cta{margin:20px 0 36px;background:var(--dark);border-color:var(--dark);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center;padding:32px}
+.cta .eyebrow{color:#a9c2ff;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.cta h2{color:#fff;font-size:clamp(1.25rem,2.1vw,1.65rem);line-height:1.3;letter-spacing:-.02em}
+.cta-action{display:grid;justify-items:center;gap:12px;text-align:center;min-width:0}
+.cta-action .btn{width:100%;min-height:52px;background:#fff;border-color:#fff;color:#163faf;font-size:.98rem;font-weight:700}
+.cta-action .btn:hover{background:#e8efff}
+.cta-subline{font-size:.8rem;color:#cbd5e1}
+footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size:.84rem;color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+.footer-links a{color:var(--ink-2)}
+.live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr);gap:22px}textarea{height:380px}}
+@media(max-width:600px){
+ .wrap{padding:0 16px}
+ .nav{min-height:54px}
+ .nav-label{display:none}
+ .hero{padding:24px 0 20px}
+ h1{font-size:1.9rem;letter-spacing:-.035em}
+ .privacy{border-radius:12px;align-items:flex-start;font-size:.8rem;padding:8px 11px;line-height:1.45;margin-bottom:16px}
+ .privacy::before{margin-top:5px}
+ .subtitle{font-size:.94rem;margin-top:12px}
+ .card{padding:17px;border-radius:13px}
+ .layout,.stack{gap:14px}
+ .section-head{align-items:flex-start;flex-wrap:wrap;gap:8px}
+ h2{font-size:1.1rem}
+ .modes{display:flex;width:100%}
+ .modes .btn{flex:1;padding:6px 8px}
+ .presets{display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0 16px}
+ .score-row{grid-template-columns:minmax(0,1fr)}
+ .counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .count{padding:10px}
+ textarea{height:320px;min-height:240px;font-size:12px;padding:12px}
+ #run{width:100%;flex-basis:100%}
+ .cta{padding:23px 18px;margin:14px 0 24px}
+ .cta-action .btn{padding:10px 8px;font-size:.9rem}
+ .footer-inner{align-items:flex-start;flex-direction:column}
+ .fix-panel{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></span>ShipShotKit</a>
+    <div class="nav-right">
+      <span class="nav-label">Free tools / AX &amp; llms.txt checker</span>
+      <a class="all-tools" href="index.html">&#8592; All Tools</a>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="privacy" id="privacy-badge">100% Client-Side &middot; Zero Network Requests &middot; Your HTML &amp; docs never leave your browser.</div>
+    <h1>Free Agent Experience (AX) &amp; llms.txt Local Checker</h1>
+    <p class="subtitle">Paste a static page's HTML or an llms.txt file to see, in your browser, what blocks, misleads, or slows coding agents such as Claude Code, Cursor, and Codex, with a concrete fix for every finding.</p>
+  </div>
+</section>
+<div class="wrap">
+  <div class="layout">
+    <section class="card" aria-labelledby="input-title">
+      <div class="section-head"><h2 id="input-title">Input</h2><span class="pill">Live updates</span></div>
+      <div class="modes" role="tablist" aria-label="Audit mode">
+        <button type="button" class="btn" role="tab" id="tab-html" data-mode="html" aria-selected="true" aria-controls="source">Audit HTML Page</button>
+        <button type="button" class="btn" role="tab" id="tab-llms" data-mode="llms" aria-selected="false" aria-controls="source">Audit llms.txt</button>
+      </div>
+      <p class="hint" style="margin-top:12px">Try a fictional sample, or paste your own source. Nothing is uploaded.</p>
+      <div class="presets" role="group" aria-label="Fictional samples">
+        <button type="button" class="btn" data-preset="broken" aria-pressed="false">Broken SPA HTML</button>
+        <button type="button" class="btn" data-preset="clean" aria-pressed="false">Clean Agent-Ready HTML</button>
+        <button type="button" class="btn" data-preset="llms" aria-pressed="false">Sample llms.txt</button>
+      </div>
+      <div class="field-head"><label for="source" id="source-label">Page HTML source</label><span class="hint" id="source-kind">Static HTML</span></div>
+      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="source-help" placeholder="Paste the HTML source of one page here, or pick a sample above."></textarea>
+      <p class="field-note" id="source-help">Paste the saved HTML source (View Source or the built output). This tool reads text only and never fetches a URL.</p>
+      <div class="run-row"><button type="button" class="btn primary" id="run">Run AX Check</button></div>
+    </section>
+
+    <div class="stack">
+      <section class="card" id="score-panel" aria-labelledby="score-title">
+        <div class="section-head"><h2 id="score-title"><span class="num">&#9312;</span>AX Score &amp; Severity Counts</h2><span class="pill" id="score-status">Waiting for input</span></div>
+        <div class="score-row">
+          <div class="score-box" id="score-box"><strong id="score">&mdash;<small> / 100</small></strong><span>AX score</span></div>
+          <div class="counts">
+            <div class="count c-blocked"><strong id="c-blocked">0</strong><span>Blocked</span></div>
+            <div class="count c-misled"><strong id="c-misled">0</strong><span>Misled</span></div>
+            <div class="count c-slowed"><strong id="c-slowed">0</strong><span>Slowed</span></div>
+            <div class="count c-passed"><strong id="c-passed">0</strong><span>Passed</span></div>
+          </div>
+        </div>
+        <div class="meter" aria-hidden="true"><i id="meter-fill"></i></div>
+        <p class="hint score-note" id="score-note">Score starts at 100. Each failed check subtracts its weight: Blocked 25, Misled 12, Slowed 6. The score describes these static checks only.</p>
+      </section>
+
+      <section class="card" id="rules-panel" aria-labelledby="rules-title">
+        <div class="section-head"><h2 id="rules-title"><span class="num">&#9313;</span>Detailed Rule Checks</h2><span class="pill" id="rules-status">8 HTML rules</span></div>
+        <div class="notice" id="empty-notice">Nothing to check yet. Paste page HTML or llms.txt on the left, or click a sample such as <b>Broken SPA HTML</b>, to see the rule-by-rule results.</div>
+        <ol class="rules" id="rules" hidden></ol>
+      </section>
+    </div>
+  </div>
+
+  <section class="card fix-panel" id="fix-panel" aria-labelledby="fix-title">
+    <div class="section-head"><h2 id="fix-title"><span class="num">&#9314;</span><span id="fix-heading">Clean Markdown Preview</span></h2><span class="pill" id="fix-status">Instant fix</span></div>
+    <p class="hint" id="fix-hint">Your HTML with scripts, styles, inline SVG, noscript blocks, and comments removed. Headings, paragraphs, lists, links, and code blocks are kept as Markdown.</p>
+    <div class="fix-head" style="margin-top:14px"><span class="hint" id="fix-meta">No content yet.</span><button type="button" class="btn" id="copy" disabled>Copy Markdown</button></div>
+    <pre id="fix-output" tabindex="0" aria-label="Generated fix snippet"></pre>
+    <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card cta" id="upgrade" aria-labelledby="cta-title">
+    <div>
+      <div class="eyebrow">&#9315; AgentReadyKit</div>
+      <h2 id="cta-title">Need to audit an entire site, batch-generate .md mirrors + llms.txt + llms-full.txt + Agent-friendly 404 recovery, and enforce it in CI?</h2>
+    </div>
+    <div class="cta-action">
+      <a class="btn" id="cta" href="https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd" target="_blank" rel="noopener noreferrer">Get AgentReadyKit ($119 One-Time) &#8599;</a>
+      <p class="cta-subline">20 AX rules &middot; Zero npm install &middot; 10 seats &middot; 14-day refund if it fails to run</p>
+    </div>
+  </section>
+  <div class="live" id="announcement" role="status" aria-live="polite"></div>
+</div>
+</main>
+<footer><div class="wrap footer-inner">
+  <div class="footer-links">
+    <a href="mailto:wang.yorick@gmail.com">Support: wang.yorick@gmail.com</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+  </div>
+  <div>&copy; 2026 Wang Yongxiang &middot; ShipShotKit</div>
+</div></footer>
+<script>
+"use strict";
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var WEIGHT = { Blocked: 25, Misled: 12, Slowed: 6 };
+  var mode = "html";
+  var buffers = { html: "", llms: "" };
+  var activePreset = null;
+  var lastSnippet = "";
+  var copyTimer = null;
+  var inputTimer = null;
+
+  var PRESETS = {
+    broken: { mode: "html", text: [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Lumen Notes</title>",
+      "  <link rel=\"stylesheet\" href=\"/static/app.4f2a.css\">",
+      "  <script>window.__CONFIG__={api:\"/api/v2\",theme:\"light\",flags:{beta:true}};</scr" + "ipt>",
+      "</head>",
+      "<body>",
+      "  <div id=\"root\"></div>",
+      "  <noscript>You need to enable JavaScript to run this app.</noscript>",
+      "  <!-- TODO: server-side render the landing copy before launch -->",
+      "  <script src=\"/static/vendor.91bd.js\"></scr" + "ipt>",
+      "  <script src=\"/static/main.7c3e.js\"></scr" + "ipt>",
+      "  <script>",
+      "    (function(){var r=document.getElementById(\"root\");",
+      "    fetch(\"/api/v2/landing\").then(function(x){return x.json()}).then(function(d){",
+      "      r.innerHTML=\"<h1>\"+d.title+\"</h1><p>\"+d.body+\"</p>\";});})();",
+      "  </scr" + "ipt>",
+      "</body>",
+      "</html>"
+    ].join("\n") },
+    clean: { mode: "html", text: [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quickstart: Tidepool CLI | Tidepool Docs</title>",
+      "  <meta name=\"description\" content=\"Install the Tidepool CLI, sign in, and deploy your first static site in under five minutes.\">",
+      "  <link rel=\"alternate\" type=\"text/markdown\" href=\"/docs/quickstart.md\">",
+      "</head>",
+      "<body>",
+      "  <header>",
+      "    <nav aria-label=\"Docs\">",
+      "      <a href=\"/docs/\">Docs</a>",
+      "      <a href=\"/llms.txt\">llms.txt</a>",
+      "      <a href=\"/docs/quickstart.md\">Markdown version</a>",
+      "    </nav>",
+      "  </header>",
+      "  <main>",
+      "    <article>",
+      "      <h1>Quickstart: deploy your first site with the Tidepool CLI</h1>",
+      "      <p>Tidepool is a fictional command-line tool for publishing static sites. This guide takes you from install to your first deploy.</p>",
+      "      <h2>1. Install</h2>",
+      "      <p>Install the CLI with npm, then confirm the version:</p>",
+      "      <pre><code>npm install -g tidepool-cli",
+      "tidepool --version</code></pre>",
+      "      <h2>2. Sign in</h2>",
+      "      <p>Run the login command and paste the token from your dashboard.</p>",
+      "      <pre><code>tidepool login</code></pre>",
+      "      <h2>3. Deploy</h2>",
+      "      <ol>",
+      "        <li>Create a project folder with an <code>index.html</code> file.</li>",
+      "        <li>Run <code>tidepool deploy</code> from that folder.</li>",
+      "        <li>Open the preview URL printed in the terminal.</li>",
+      "      </ol>",
+      "      <h2>Next steps</h2>",
+      "      <ul>",
+      "        <li><a href=\"/docs/configuration.md\">Configuration reference</a></li>",
+      "        <li><a href=\"/docs/custom-domains.md\">Custom domains</a></li>",
+      "      </ul>",
+      "    </article>",
+      "  </main>",
+      "  <footer><a href=\"/docs/quickstart.md\">View this page as Markdown</a></footer>",
+      "</body>",
+      "</html>"
+    ].join("\n") },
+    llms: { mode: "llms", text: [
+      "# Tidepool CLI",
+      "",
+      "> Tidepool is a fictional command-line tool for publishing static sites. These docs cover installation, configuration, and deployment.",
+      "",
+      "## Docs",
+      "",
+      "- [Quickstart](https://docs.tidepool.example/docs/quickstart.md): Install, sign in, and deploy your first site.",
+      "- [Configuration](https://docs.tidepool.example/docs/configuration.md): All tidepool.config options.",
+      "- [Custom domains](https://docs.tidepool.example/docs/custom-domains): Set up DNS and TLS for a domain.",
+      "",
+      "## Optional",
+      "",
+      "- [Changelog](TODO): Release notes for each CLI version.",
+      "- [API reference](): Programmatic access to deployments.",
+      ""
+    ].join("\n") }
+  };
+
+  /* ---------- helpers ---------- */
+  function norm(s) { return (s || "").replace(/\s+/g, " ").trim(); }
+  function stripTags(html) {
+    return html
+      .replace(/<!--[\s\S]*?-->/g, " ")
+      .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1\s*>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+  }
+  function decodeEntities(s) {
+    var t = document.createElement("textarea");
+    t.innerHTML = s;
+    return t.value;
+  }
+  function visibleText(html) { return norm(decodeEntities(stripTags(html))); }
+  function attr(tag, name) {
+    var re = new RegExp("\\b" + name + "\\s*=\\s*(\"([^\"]*)\"|'([^']*)'|([^\\s\"'>]+))", "i");
+    var m = re.exec(tag);
+    if (!m) return null;
+    return m[2] !== undefined ? m[2] : (m[3] !== undefined ? m[3] : m[4]);
+  }
+  function result(id, name, severity, pass, why, fix, note) {
+    return { id: id, name: name, severity: severity, pass: pass, why: why, fix: fix, note: note || "" };
+  }
+
+  /* ---------- HTML rules ---------- */
+  function auditHtml(src) {
+    var rules = [];
+    var text = visibleText(src);
+    var bodyMatch = /<body\b[^>]*>([\s\S]*?)<\/body\s*>/i.exec(src);
+    var bodyHtml = bodyMatch ? bodyMatch[1] : src.replace(/<head\b[\s\S]*?<\/head\s*>/i, " ");
+    var bodyText = visibleText(bodyHtml);
+    var words = bodyText ? bodyText.split(" ").length : 0;
+
+    // 1. Empty-shell SPA body
+    var mount = /<(div|main|section)\b[^>]*\bid\s*=\s*["']?(root|app|__next|___gatsby|__nuxt|svelte|q-app)\b[^>]*>\s*<\/\1\s*>/i.exec(bodyHtml);
+    var scripts = (src.match(/<script\b/gi) || []).length;
+    var shell = words < 30 && (mount || scripts > 0 || bodyText.length < 40);
+    rules.push(result(1, "Empty-shell SPA body", "Blocked", !shell,
+      shell
+        ? "The body has only " + words + " visible word" + (words === 1 ? "" : "s") + " in the raw HTML" + (mount ? ", and the content sits behind an empty <" + mount[1] + " id=\"" + mount[2] + "\"> mount point" : "") + (scripts ? " filled in later by " + scripts + " <script> tag" + (scripts === 1 ? "" : "s") : "") + ". Agents that read raw HTML see an almost empty page."
+        : "The raw HTML body contains " + words + " visible words, so agents can read the page without executing JavaScript.",
+      "Server-render or pre-render the main content (headings, paragraphs, links) into the HTML so it exists before JavaScript runs. Keep the app mount point, but ship the readable content inside it."));
+
+    // 2. title and unique h1
+    var titleM = /<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(src);
+    var title = titleM ? norm(decodeEntities(titleM[1])) : "";
+    var h1s = (bodyHtml.replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1\s*>/gi, " ").match(/<h1\b[^>]*>[\s\S]*?<\/h1\s*>/gi) || []);
+    var h1Texts = h1s.map(function (h) { return norm(decodeEntities(stripTags(h))); }).filter(Boolean);
+    var p2 = [];
+    if (!title) p2.push(titleM ? "the <title> element is empty" : "there is no <title> element");
+    if (h1Texts.length === 0) p2.push("there is no <h1> with text in the HTML");
+    if (h1Texts.length > 1) p2.push("there are " + h1Texts.length + " <h1> headings (" + h1Texts.map(function (t) { return "\"" + t.slice(0, 40) + "\""; }).join(", ") + ")");
+    rules.push(result(2, "<title> and a unique <h1>", "Misled", p2.length === 0,
+      p2.length ? "Page identity is unclear: " + p2.join(", and ") + ". Agents may guess the topic from navigation or boilerplate." : "Title is \"" + title.slice(0, 70) + "\" and the page has exactly one <h1>: \"" + h1Texts[0].slice(0, 70) + "\".",
+      "Add one descriptive <title> in <head> and exactly one <h1> that names the page topic. Demote any other <h1> to <h2>."));
+
+    // 3. meta description
+    var metas = src.match(/<meta\b[^>]*>/gi) || [];
+    var desc = null;
+    metas.forEach(function (m) { if ((attr(m, "name") || "").toLowerCase() === "description" && desc === null) desc = norm(decodeEntities(attr(m, "content") || "")); });
+    rules.push(result(3, "<meta name=\"description\">", "Misled", !!desc,
+      desc === null ? "No <meta name=\"description\"> tag was found, so agents get no short summary of what the page covers." : (!desc ? "The <meta name=\"description\"> tag exists but its content is empty." : "Description present (" + desc.length + " characters): \"" + desc.slice(0, 90) + (desc.length > 90 ? "..." : "") + "\"."),
+      "Add <meta name=\"description\" content=\"...\"> in <head> with one or two plain sentences that summarize this specific page."));
+
+    // 4. text-to-HTML noise ratio
+    var ratio = src.length ? text.length / src.length : 0;
+    var pct = Math.round(ratio * 1000) / 10;
+    var noisy = ratio < 0.10;
+    rules.push(result(4, "Text-to-HTML noise ratio", "Slowed", !noisy,
+      "Visible text is " + text.length + " characters out of " + src.length + " characters of HTML (" + pct + "%). " + (noisy ? "Below the 10% threshold, so agents spend context on markup, scripts, and styles instead of content." : "At or above the 10% threshold."),
+      "Remove unused inline scripts, styles, and wrapper markup, and move large bundles to external files so the HTML is mostly readable content."));
+
+    // 5. llms.txt or .md mirror link
+    var links = src.match(/<(a|link)\b[^>]*>/gi) || [];
+    var mirror = null;
+    links.forEach(function (tag) {
+      var href = attr(tag, "href");
+      if (!href || mirror) return;
+      var h = href.trim().split("#")[0].split("?")[0];
+      if (/(^|\/)llms(-full)?\.txt$/i.test(h) || /\.(md|markdown)$/i.test(h) || /\/md\//i.test(h)) mirror = href;
+      else if (/^link$/i.test(tag.slice(1, 5)) && /markdown/i.test(attr(tag, "type") || "")) mirror = href;
+    });
+    rules.push(result(5, "Link to llms.txt or a .md mirror", "Slowed", !!mirror,
+      mirror ? "Found a machine-readable pointer: " + mirror : "No link to /llms.txt or to a .md version of this page was found. Agents have to parse the full HTML instead of a clean Markdown source.",
+      "Add <link rel=\"alternate\" type=\"text/markdown\" href=\"/path/page.md\"> in <head>, or a visible link to /llms.txt or the page's .md mirror."));
+
+    // 6. code blocks and heading hierarchy
+    var cleanBody = bodyHtml.replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1\s*>/gi, " ");
+    var codeBlocks = (cleanBody.match(/<pre\b/gi) || []).length;
+    var heads = [];
+    var hre = /<h([1-6])\b/gi, hm;
+    while ((hm = hre.exec(cleanBody))) heads.push(+hm[1]);
+    var skips = [];
+    for (var i = 1; i < heads.length; i++) if (heads[i] > heads[i - 1] + 1) skips.push("h" + heads[i - 1] + " to h" + heads[i]);
+    if (heads.length && heads[0] !== 1) skips.unshift("starts at h" + heads[0]);
+    var p6 = [];
+    if (!codeBlocks) p6.push("no <pre> code block was found");
+    if (!heads.length) p6.push("no headings were found");
+    else if (skips.length) p6.push("heading levels skip (" + skips.join(", ") + ")");
+    rules.push(result(6, "Code blocks and structured heading hierarchy", "Slowed", p6.length === 0,
+      p6.length ? "Structure is thin for agents: " + p6.join(", and ") + "." : "Found " + codeBlocks + " <pre> code block" + (codeBlocks === 1 ? "" : "s") + " and " + heads.length + " heading" + (heads.length === 1 ? "" : "s") + " with no skipped levels.",
+      "Wrap examples in <pre><code>...</code></pre>, and use headings in order (h1, then h2, then h3) to split the page into sections."));
+
+    // 7. TODO / Lorem ipsum
+    var scan = decodeEntities(src.replace(/<!--[\s\S]*?-->/g, function (c) { return " " + c + " "; }));
+    var found = [];
+    var todo = scan.match(/\bTODO\b/g);
+    var lorem = scan.match(/lorem\s+ipsum/gi);
+    if (todo) found.push("TODO (" + todo.length + ")");
+    if (lorem) found.push("Lorem Ipsum (" + lorem.length + ")");
+    rules.push(result(7, "Leftover TODO / Lorem Ipsum placeholders", "Misled", found.length === 0,
+      found.length ? "Placeholder text found: " + found.join(" and ") + ". Agents may quote or act on unfinished content as if it were real." : "No TODO or Lorem Ipsum placeholder text found.",
+      "Replace every TODO and Lorem Ipsum passage with final copy, or delete it before publishing."));
+
+    // 8. 404 / error page recovery
+    var h1All = h1Texts.join(" ");
+    var errSignal = /\b404\b/.test(title + " " + h1All) || /page not found|not found|doesn.t exist|does not exist|no longer exists|internal server error|\b50[0-3]\b|something broke/i.test(title + " " + h1All) || (words < 120 && /\b404\b|page not found|page (doesn.t|does not) exist/i.test(bodyText));
+    var recovery = false, recWhy = "";
+    if (errSignal) {
+      var anchors = cleanBody.match(/<a\b[^>]*>[\s\S]*?<\/a\s*>/gi) || [];
+      var useful = anchors.filter(function (a) {
+        var href = (attr(a, "href") || "").trim();
+        var label = norm(decodeEntities(stripTags(a)));
+        if (!href || href === "#" || /^javascript:/i.test(href)) return false;
+        return /^(https?:\/\/[^\/]+)?\/?$/.test(href) || /llms|\.md$|sitemap|docs|search|help|support|home/i.test(href + " " + label);
+      });
+      var hasSearch = /<input\b[^>]*type\s*=\s*["']?search/i.test(cleanBody) || /role\s*=\s*["']?search/i.test(cleanBody);
+      recovery = useful.length > 0 || hasSearch;
+      recWhy = useful.length ? useful.length + " recovery link" + (useful.length === 1 ? "" : "s") + " found" : (hasSearch ? "a search box found" : "no link to home, docs, sitemap, llms.txt, or a search box found");
+    }
+    rules.push(result(8, "404 / error page recovery path", "Blocked", !errSignal || recovery,
+      !errSignal ? "This does not look like a 404 or error page, so no recovery path is required." : (recovery ? "Error page detected, and " + recWhy + "." : "Error page detected (404 / not found text in the title, heading, or short body), and " + recWhy + ". An agent that lands here has no way back to useful content."),
+      "On 404 and error pages, link to the home page, the docs index, /sitemap.xml, and /llms.txt, and list the most-requested pages so agents can recover.",
+      !errSignal ? "Not an error page" : ""));
+
+    return rules;
+  }
+
+  /* ---------- HTML to Markdown ---------- */
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, SVG: 1, TEMPLATE: 1, HEAD: 0, IFRAME: 1, CANVAS: 1, OBJECT: 1, LINK: 1, META: 1, BUTTON: 0 };
+  function inline(node) {
+    var out = "";
+    node.childNodes.forEach(function (c) {
+      if (c.nodeType === 8) return;
+      if (c.nodeType === 3) { out += c.nodeValue.replace(/\s+/g, " "); return; }
+      if (c.nodeType !== 1) return;
+      var tag = c.tagName.toUpperCase();
+      if (SKIP[tag] === 1) return;
+      if (tag === "BR") { out += "\n"; return; }
+      if (tag === "CODE" || tag === "KBD" || tag === "SAMP") { var t = c.textContent.replace(/\s+/g, " ").trim(); if (t) out += "\`" + t + "\`"; return; }
+      if (tag === "IMG") { var alt = c.getAttribute("alt"); if (alt) out += alt; return; }
+      if (tag === "A") {
+        var label = norm(inline(c));
+        var href = (c.getAttribute("href") || "").trim();
+        out += label ? (href && !/^javascript:/i.test(href) ? "[" + label + "](" + href + ")" : label) : "";
+        return;
+      }
+      var inner = inline(c);
+      if ((tag === "STRONG" || tag === "B") && norm(inner)) out += "**" + norm(inner) + "**";
+      else if ((tag === "EM" || tag === "I") && norm(inner)) out += "*" + norm(inner) + "*";
+      else out += inner;
+    });
+    return out;
+  }
+  function listMd(list, depth, ordered) {
+    var lines = [], n = 1;
+    Array.prototype.forEach.call(list.children, function (li) {
+      if (li.tagName.toUpperCase() !== "LI") return;
+      var clone = li.cloneNode(true);
+      var nested = [];
+      Array.prototype.slice.call(clone.children).forEach(function (ch) {
+        var t = ch.tagName.toUpperCase();
+        if (t === "UL" || t === "OL") { nested.push(ch); clone.removeChild(ch); }
+      });
+      var text = norm(inline(clone));
+      var pad = new Array(depth + 1).join("  ");
+      lines.push(pad + (ordered ? (n++) + ". " : "- ") + text);
+      nested.forEach(function (sub) { lines = lines.concat(listMd(sub, depth + 1, sub.tagName.toUpperCase() === "OL")); });
+    });
+    return lines;
+  }
+  var BLOCKS = { P: 1, DIV: 1, SECTION: 1, ARTICLE: 1, MAIN: 1, HEADER: 1, FOOTER: 1, NAV: 1, ASIDE: 1, FIGURE: 1, FIGCAPTION: 1, DETAILS: 1, SUMMARY: 1, FORM: 1, TABLE: 1, DL: 1, ADDRESS: 1, HGROUP: 1, FIELDSET: 1, BODY: 1, HTML: 1 };
+  function blocks(node, out) {
+    var pending = "";
+    function flush() { var t = pending.replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim(); if (t) out.push(t); pending = ""; }
+    node.childNodes.forEach(function (c) {
+      if (c.nodeType === 8) return;
+      if (c.nodeType === 3) { pending += c.nodeValue.replace(/\s+/g, " "); return; }
+      if (c.nodeType !== 1) return;
+      var tag = c.tagName.toUpperCase();
+      if (SKIP[tag] === 1) return;
+      if (/^H[1-6]$/.test(tag)) { flush(); var h = norm(inline(c)); if (h) out.push(new Array(+tag[1] + 1).join("#") + " " + h); return; }
+      if (tag === "PRE") { flush(); var code = c.textContent.replace(/\n+$/, "").replace(/^\n/, ""); out.push("\`\`\`\n" + code + "\n\`\`\`"); return; }
+      if (tag === "UL" || tag === "OL") { flush(); var ls = listMd(c, 0, tag === "OL"); if (ls.length) out.push(ls.join("\n")); return; }
+      if (tag === "BLOCKQUOTE") { flush(); var q = []; blocks(c, q); if (q.length) out.push(q.join("\n\n").split("\n").map(function (l) { return ("> " + l).trim(); }).join("\n")); return; }
+      if (tag === "HR") { flush(); out.push("---"); return; }
+      if (tag === "TABLE") {
+        flush();
+        var rows = [];
+        c.querySelectorAll("tr").forEach(function (tr) {
+          var cells = [];
+          Array.prototype.forEach.call(tr.children, function (td) { cells.push(norm(inline(td)).replace(/\|/g, "\\|")); });
+          if (cells.length) rows.push(cells);
+        });
+        if (rows.length) {
+          var md = ["| " + rows[0].join(" | ") + " |", "| " + rows[0].map(function () { return "---"; }).join(" | ") + " |"];
+          rows.slice(1).forEach(function (r) { md.push("| " + r.join(" | ") + " |"); });
+          out.push(md.join("\n"));
+        }
+        return;
+      }
+      if (tag === "BR") { pending += "\n"; return; }
+      if (BLOCKS[tag]) { flush(); blocks(c, out); return; }
+      var holder = document.createElement("span"); holder.appendChild(c.cloneNode(true));
+      pending += inline(holder);
+    });
+    flush();
+  }
+  function htmlToMarkdown(src) {
+    var doc = new DOMParser().parseFromString(src, "text/html");
+    doc.querySelectorAll("script,style,noscript,svg,template,iframe,canvas,object").forEach(function (n) { n.remove(); });
+    var walker = doc.createTreeWalker(doc, NodeFilter.SHOW_COMMENT), comments = [], c;
+    while ((c = walker.nextNode())) comments.push(c);
+    comments.forEach(function (n) { n.parentNode.removeChild(n); });
+    var out = [];
+    var title = norm(doc.title || "");
+    var body = doc.body || doc.documentElement;
+    blocks(body, out);
+    var hasH1 = out.some(function (b) { return /^# /.test(b); });
+    if (title && !hasH1) out.unshift("# " + title);
+    return out.join("\n\n").trim();
+  }
+
+  /* ---------- llms.txt rules ---------- */
+  function parseLinks(text) {
+    var links = [], re = /(!?)\[([^\]\n]*)\]\(([^)\n]*)\)/g, m;
+    while ((m = re.exec(text))) {
+      if (m[1] === "!") continue;
+      var url = m[3].trim().replace(/^<|>$/g, "").split(/\s+/)[0] || "";
+      links.push({ label: m[2].trim(), url: url, raw: m[0], index: m.index });
+    }
+    return links;
+  }
+  var PLACEHOLDER = /\bTODO\b|\bTBD\b|\bFIXME\b|\bXXX\b|PLACEHOLDER|CHANGEME|YOUR[_-]?(URL|LINK|DOMAIN)|\[?(insert|add)[ _-]?(url|link)\]?|^\.\.\.$|^#$/i;
+  function isPlaceholder(url) { return !url || PLACEHOLDER.test(url); }
+  function isValidUrl(url) {
+    if (isPlaceholder(url)) return false;
+    if (/^https?:\/\/[^\s\/$.?#].[^\s]*$/i.test(url)) return true;
+    if (/^[\/.][^\s]*$/.test(url) || /^[\w\-][^\s:]*\.(md|markdown|txt|html?)([#?].*)?$/i.test(url)) return true;
+    return false;
+  }
+  function auditLlms(src) {
+    var rules = [];
+    var lines = src.replace(/\r\n?/g, "\n").split("\n");
+    var firstIdx = -1;
+    for (var i = 0; i < lines.length; i++) if (lines[i].trim()) { firstIdx = i; break; }
+    var h1Idx = -1;
+    for (var j = 0; j < lines.length; j++) if (/^#\s+\S/.test(lines[j].trim())) { h1Idx = j; break; }
+    var h1Ok = h1Idx !== -1 && h1Idx === firstIdx;
+    rules.push(result(1, "H1 title exists", "Misled", h1Ok,
+      h1Idx === -1 ? "No line starts with \"# \", so the file has no H1 title naming the project or site." : (h1Ok ? "H1 title found: \"" + lines[h1Idx].trim().slice(2).trim().slice(0, 70) + "\"." : "An H1 exists (\"" + lines[h1Idx].trim().slice(0, 70) + "\"), but it is not the first content line. Content before it: \"" + lines[firstIdx].trim().slice(0, 60) + "\"."),
+      "Make the first line of llms.txt a single H1 with the project or site name, for example: # Tidepool CLI"));
+
+    var summary = "", k = (h1Idx === -1 ? firstIdx : h1Idx) + 1;
+    for (; k < lines.length; k++) {
+      var t = lines[k].trim();
+      if (!t) continue;
+      if (/^>/.test(t)) { summary = t.replace(/^>\s*/, ""); break; }
+      if (/^#/.test(t) || /^[-*+]\s/.test(t) || /^\d+\.\s/.test(t)) break;
+      summary = t; break;
+    }
+    rules.push(result(2, "Summary line (blockquote or opening paragraph)", "Slowed", !!summary,
+      summary ? "Summary found: \"" + summary.slice(0, 100) + (summary.length > 100 ? "..." : "") + "\"" : "No blockquote (\"> ...\") or opening paragraph follows the title, so agents get no short description of the project before the link list.",
+      "Right after the H1, add a one-paragraph blockquote that says what the project is and who it is for, for example: > Tidepool is a CLI for publishing static sites."));
+
+    var links = parseLinks(src);
+    var valid = links.filter(function (l) { return isValidUrl(l.url); });
+    var sev3 = valid.length === 0 ? "Blocked" : "Slowed";
+    rules.push(result(3, "Valid Markdown links count", sev3, valid.length >= 3,
+      valid.length + " valid Markdown link" + (valid.length === 1 ? "" : "s") + " out of " + links.length + " link" + (links.length === 1 ? "" : "s") + " found. " + (valid.length === 0 ? "With no usable links, agents cannot navigate from llms.txt to any documentation." : (valid.length < 3 ? "Fewer than 3 valid links, so coverage is thin." : "At least 3 valid links.")),
+      "List documentation pages as Markdown links with absolute https:// URLs or root-relative paths, for example: - [Quickstart](https://example.com/docs/quickstart.md): one-line description."));
+
+    var mdLinks = valid.filter(function (l) { return /\.(md|markdown)([#?].*)?$/i.test(l.url) || /\/md\//i.test(l.url); });
+    var nonMd = valid.filter(function (l) { return mdLinks.indexOf(l) === -1; });
+    rules.push(result(4, "Links to .md machine-readable docs", "Slowed", valid.length > 0 && mdLinks.length > 0 && nonMd.length === 0,
+      mdLinks.length === 0 ? "None of the valid links point to a .md file, so agents receive HTML pages instead of clean Markdown." : (nonMd.length ? mdLinks.length + " link" + (mdLinks.length === 1 ? "" : "s") + " point to .md files, but " + nonMd.length + " do not: " + nonMd.map(function (l) { return l.url; }).slice(0, 3).join(", ") + "." : "All " + mdLinks.length + " valid links point to .md files."),
+      "Publish a Markdown mirror for each linked page and point llms.txt at the .md URL, for example /docs/custom-domains.md instead of /docs/custom-domains."));
+
+    var bad = links.filter(function (l) { return isPlaceholder(l.url); });
+    var tokens = src.match(/\bTODO\b|\bTBD\b|\bFIXME\b|PLACEHOLDER|lorem\s+ipsum|\{\{[^}]*\}\}|\[INSERT[^\]]*\]/gi) || [];
+    var badDesc = bad.map(function (l) { return "[" + l.label + "](" + l.url + ")"; });
+    rules.push(result(5, "Empty URLs or placeholder tokens", "Misled", bad.length === 0 && tokens.length === 0,
+      (bad.length || tokens.length) ? (bad.length ? bad.length + " link" + (bad.length === 1 ? "" : "s") + " with an empty or placeholder URL: " + badDesc.join(", ") + ". " : "") + (tokens.length ? "Placeholder tokens in the text: " + tokens.slice(0, 5).join(", ") + "." : "") + " Agents may follow these and fail, or treat unfinished entries as real." : "No empty URLs or placeholder tokens found.",
+      "Replace each empty or placeholder URL with the real documentation URL, or remove the entry until the page exists."));
+    return rules;
+  }
+
+  var LLMS_SKELETON = [
+    "# Project Name",
+    "",
+    "> One or two sentences that describe what the project does and who it is for.",
+    "",
+    "Optional details that help agents understand the project, such as the main concepts or requirements.",
+    "",
+    "## Docs",
+    "",
+    "- [Quickstart](https://example.com/docs/quickstart.md): Install and run the project.",
+    "- [Configuration](https://example.com/docs/configuration.md): All configuration options.",
+    "",
+    "## API",
+    "",
+    "- [API reference](https://example.com/docs/api.md): Endpoints, parameters, and examples.",
+    "",
+    "## Optional",
+    "",
+    "- [Changelog](https://example.com/docs/changelog.md): Release notes.",
+    ""
+  ].join("\n");
+
+  /* ---------- rendering ---------- */
+  function setMode(next) {
+    if (next !== mode) {
+      buffers[mode] = $("source").value;
+      mode = next;
+      $("source").value = buffers[mode];
+    }
+    $("tab-html").setAttribute("aria-selected", String(mode === "html"));
+    $("tab-llms").setAttribute("aria-selected", String(mode === "llms"));
+    $("source-label").textContent = mode === "html" ? "Page HTML source" : "llms.txt content";
+    $("source-kind").textContent = mode === "html" ? "Static HTML" : "Markdown-style llms.txt";
+    $("source").placeholder = mode === "html" ? "Paste the HTML source of one page here, or pick a sample above." : "Paste your llms.txt content here, or click Sample llms.txt above.";
+    $("source-help").textContent = mode === "html" ? "Paste the saved HTML source (View Source or the built output). This tool reads text only and never fetches a URL." : "Paste the contents of your llms.txt file. This tool reads text only and never fetches a URL.";
+    $("rules-status").textContent = mode === "html" ? "8 HTML rules" : "5 llms.txt rules";
+    $("fix-heading").textContent = mode === "html" ? "Clean Markdown Preview" : "Minimal Compliant llms.txt Skeleton";
+    $("fix-hint").textContent = mode === "html" ? "Your HTML with scripts, styles, inline SVG, noscript blocks, and comments removed. Headings, paragraphs, lists, links, and code blocks are kept as Markdown." : "A minimal llms.txt that passes the 5 checks above: an H1 title, a blockquote summary, and sections of Markdown links to .md files. Replace the example names and URLs with your own.";
+    $("copy").textContent = mode === "html" ? "Copy Markdown" : "Copy llms.txt Skeleton";
+  }
+  function markPreset(name) {
+    activePreset = name;
+    document.querySelectorAll("[data-preset]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === name)); });
+  }
+  function renderEmpty() {
+    $("score").innerHTML = "&mdash;<small> / 100</small>";
+    $("score-box").className = "score-box";
+    ["blocked", "misled", "slowed", "passed"].forEach(function (k) { $("c-" + k).textContent = "0"; });
+    $("meter-fill").style.width = "0";
+    $("score-status").textContent = "Waiting for input";
+    $("score-status").className = "pill";
+    $("empty-notice").hidden = false;
+    $("empty-notice").textContent = mode === "html"
+      ? "Nothing to check yet. Paste the HTML source of one page on the left, or click Broken SPA HTML or Clean Agent-Ready HTML, to see the 8 rule checks."
+      : "Nothing to check yet. Paste your llms.txt content on the left, or click Sample llms.txt, to see the 5 rule checks.";
+    $("rules").hidden = true;
+    $("rules").innerHTML = "";
+    if (mode === "html") {
+      lastSnippet = "";
+      $("fix-output").textContent = "The clean Markdown preview appears here after you paste HTML or pick a sample.";
+      $("fix-meta").textContent = "No content yet.";
+      $("copy").disabled = true;
+    } else {
+      lastSnippet = LLMS_SKELETON;
+      $("fix-output").textContent = LLMS_SKELETON;
+      $("fix-meta").textContent = "Skeleton ready to copy.";
+      $("copy").disabled = false;
+    }
+  }
+  function renderRules(rules) {
+    var ol = $("rules");
+    ol.innerHTML = "";
+    rules.forEach(function (r) {
+      var li = document.createElement("li");
+      var sevKey = r.severity.toLowerCase();
+      li.className = "rule" + (r.pass ? "" : " fail-" + sevKey);
+      li.setAttribute("data-rule", String(r.id));
+      li.setAttribute("data-pass", String(r.pass));
+      li.setAttribute("data-severity", r.pass ? "Passed" : r.severity);
+      var top = document.createElement("div"); top.className = "rule-top";
+      var name = document.createElement("span"); name.className = "rule-name"; name.textContent = r.id + ". " + r.name;
+      var badge = document.createElement("span");
+      badge.className = "sev " + (r.pass ? "passed" : sevKey);
+      badge.textContent = r.pass ? "Passed" : r.severity;
+      var cat = document.createElement("span"); cat.className = "hint"; cat.textContent = r.pass ? "(" + r.severity + " if failed)" : "";
+      top.appendChild(name); top.appendChild(badge); if (r.pass) top.appendChild(cat);
+      li.appendChild(top);
+      var why = document.createElement("p"); why.className = "why";
+      var wb = document.createElement("b"); wb.textContent = r.pass ? "Result: " : "Why it failed: ";
+      why.appendChild(wb); why.appendChild(document.createTextNode(r.why));
+      li.appendChild(why);
+      if (!r.pass) {
+        var fix = document.createElement("p"); fix.className = "fix";
+        var fb = document.createElement("b"); fb.textContent = "Fix: ";
+        fix.appendChild(fb); fix.appendChild(document.createTextNode(r.fix));
+        li.appendChild(fix);
+      }
+      ol.appendChild(li);
+    });
+    ol.hidden = false;
+    $("empty-notice").hidden = true;
+  }
+  function run(announce) {
+    var src = $("source").value;
+    buffers[mode] = src;
+    $("copy-status").textContent = "";
+    if (!src.trim()) { renderEmpty(); if (announce) $("announcement").textContent = "Input is empty."; return; }
+    var rules = mode === "html" ? auditHtml(src) : auditLlms(src);
+    var counts = { Blocked: 0, Misled: 0, Slowed: 0, Passed: 0 };
+    var score = 100;
+    rules.forEach(function (r) { if (r.pass) counts.Passed++; else { counts[r.severity]++; score -= WEIGHT[r.severity]; } });
+    score = Math.max(0, Math.min(100, score));
+    $("score").innerHTML = score + "<small> / 100</small>";
+    $("score-box").className = "score-box " + (score >= 85 ? "s-good" : (score >= 50 ? "s-mid" : "s-bad"));
+    $("c-blocked").textContent = counts.Blocked;
+    $("c-misled").textContent = counts.Misled;
+    $("c-slowed").textContent = counts.Slowed;
+    $("c-passed").textContent = counts.Passed;
+    $("meter-fill").style.width = score + "%";
+    var failed = rules.length - counts.Passed;
+    $("score-status").textContent = failed ? failed + " of " + rules.length + " checks failed" : "All " + rules.length + " checks passed";
+    $("score-status").className = "pill " + (counts.Blocked ? "bad" : (failed ? "warn" : "good"));
+    renderRules(rules);
+    if (mode === "html") {
+      var md = htmlToMarkdown(src);
+      lastSnippet = md;
+      $("fix-output").textContent = md || "No readable text was found in this HTML. The body is empty or only contains scripts, so there is nothing to convert to Markdown.";
+      $("fix-meta").textContent = md ? md.length + " characters of Markdown." : "No readable text found.";
+      $("copy").disabled = !md;
+    } else {
+      lastSnippet = LLMS_SKELETON;
+      $("fix-output").textContent = LLMS_SKELETON;
+      $("fix-meta").textContent = "Skeleton ready to copy.";
+      $("copy").disabled = false;
+    }
+    if (announce) $("announcement").textContent = "AX score " + score + " out of 100. " + failed + " checks failed.";
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copySnippet() {
+    if (!lastSnippet) return;
+    var label = mode === "html" ? "Markdown" : "llms.txt skeleton";
+    var done = function (ok) {
+      var s = $("copy-status");
+      s.className = "copy-status" + (ok ? "" : " err");
+      s.textContent = ok ? "Copied " + label + " to clipboard (" + lastSnippet.length + " characters)." : "Copy was blocked by the browser. Select the text above and copy it manually.";
+      $("copy").textContent = ok ? "Copied" : (mode === "html" ? "Copy Markdown" : "Copy llms.txt Skeleton");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { $("copy").textContent = mode === "html" ? "Copy Markdown" : "Copy llms.txt Skeleton"; }, 1800);
+    };
+    // execCommand runs synchronously inside the click, so it keeps the user gesture (works on file:// too).
+    if (fallbackCopy(lastSnippet)) { done(true); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastSnippet).then(function () { done(true); }, function () { done(false); });
+    } else done(false);
+  }
+
+  document.querySelectorAll("[data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); markPreset(null); run(false); });
+  });
+  document.querySelectorAll("[data-preset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = PRESETS[b.getAttribute("data-preset")];
+      setMode(p.mode);
+      $("source").value = p.text;
+      buffers[p.mode] = p.text;
+      markPreset(b.getAttribute("data-preset"));
+      run(true);
+    });
+  });
+  $("source").addEventListener("input", function () {
+    markPreset(null);
+    clearTimeout(inputTimer);
+    inputTimer = setTimeout(function () { run(false); }, 120);
+  });
+  $("run").addEventListener("click", function () { run(true); });
+  $("copy").addEventListener("click", copySnippet);
+
+  setMode("html");
+  renderEmpty();
+})();
+</script>
+</body>
+</html>
