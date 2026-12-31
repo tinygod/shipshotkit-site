@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free App Store Connect Character &amp; Keywords Checker — ShipShotKit</title>
+<meta name="description" content="Free bilingual App Store Connect validator for App Name, Subtitle, Keywords (100 UTF-8 bytes), Promotional Text, Description and What's New. Runs entirely in your browser.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1220'/%3E%3Crect x='7' y='3' width='10' height='18' rx='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="checker-body">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M10 6.5h4" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/></svg></span>ShipShotKit <small>v1.0.0</small></a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="index.html" data-i18n="home">Home</a>
+      <a class="hide-sm" href="checker.html" aria-current="page" data-i18n="navChecker">Free Checker</a>
+      <button type="button" class="btn btn-secondary btn-sm lang-toggle" id="lang-toggle" lang="zh-CN" aria-label="切换到中文">中文</button>
+      <a class="btn btn-primary btn-sm" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener" data-i18n="navBuy">Buy — $49</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="checker-section">
+  <div class="wrap">
+    <div class="checker-head">
+      <span class="kicker" data-i18n="kicker">Free tool · runs in your browser</span>
+      <h1 data-i18n="title">App Store Connect Character &amp; 100 UTF-8 Byte Keywords Live Validator</h1>
+      <p data-i18n="lead">Check the length limits of six App Store Connect metadata fields as you type. Your text stays in this page: it is not uploaded or saved.</p>
+    </div>
+    <div class="checker-toolbar">
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" id="fill-example" data-i18n="fill">Fill Chinese Over-Limit Example</button>
+        <button type="button" class="btn btn-secondary" id="clear-all" data-i18n="clear">Clear All</button>
+      </div>
+      <div class="check-summary" id="summary" role="status" aria-live="polite" aria-atomic="true"><span id="summary-text">6 / 6 passed · 0 fields over limit</span></div>
+    </div>
+    <p class="sample-note" id="sample-note" hidden data-i18n="sample">Loaded a sample for a fictional focus timer app. Only Keywords exceeds its limit.</p>
+    <div class="check-grid">
+      <div class="check-field" id="name-field">
+        <div class="check-label-row"><label for="name" data-i18n="name">App Name</label><span class="check-badge" id="name-badge">Empty</span></div>
+        <textarea id="name" name="name" rows="1" spellcheck="false" autocomplete="off" aria-describedby="name-count name-status" aria-invalid="false" data-placeholder="phName" placeholder="e.g. Cloudleaf Timer"></textarea>
+        <div class="check-meter" aria-hidden="true"><span id="name-bar"></span></div>
+        <div class="check-counts" id="name-count"><span id="name-primary">0 / 30 chars</span></div>
+        <p class="check-status" id="name-status">0 remaining</p>
+      </div>
+      <div class="check-field" id="subtitle-field">
+        <div class="check-label-row"><label for="subtitle" data-i18n="subtitle">Subtitle</label><span class="check-badge" id="subtitle-badge">Empty</span></div>
+        <textarea id="subtitle" name="subtitle" rows="1" spellcheck="false" autocomplete="off" aria-describedby="subtitle-count subtitle-status" aria-invalid="false" data-placeholder="phSubtitle" placeholder="A short description of your app"></textarea>
+        <div class="check-meter" aria-hidden="true"><span id="subtitle-bar"></span></div>
+        <div class="check-counts" id="subtitle-count"><span id="subtitle-primary">0 / 30 chars</span></div>
+        <p class="check-status" id="subtitle-status">0 remaining</p>
+      </div>
+      <div class="check-field check-keywords" id="keywords-field">
+        <div class="check-label-row"><label for="keywords" data-i18n="keywords">Keywords</label><span class="check-badge" id="keywords-badge">Empty</span></div>
+        <textarea id="keywords" name="keywords" rows="3" spellcheck="false" autocomplete="off" aria-describedby="keywords-count keywords-status keywords-note keywords-tip" aria-invalid="false" data-placeholder="phKeywords" placeholder="Separate keywords with commas, e.g. focus,timer,study"></textarea>
+        <p class="check-note" id="keywords-note" data-i18n="keywordNote">Keywords are limited to 100 UTF-8 bytes, not 100 characters. ASCII letters, digits and English commas use 1 byte; common Chinese/CJK characters use 3 bytes; most single emoji use 4 bytes. Full-width Chinese punctuation such as ， and 、 also uses 3 bytes.</p>
+        <div class="check-meter" aria-hidden="true"><span id="keywords-bar"></span></div>
+        <div class="check-counts" id="keywords-count"><span id="keywords-primary">0 / 100 bytes</span><span id="keywords-chars">0 chars</span></div>
+        <p class="check-status" id="keywords-status">0 remaining</p>
+        <p class="check-tip" id="keywords-tip" hidden></p>
+      </div>
+      <div class="check-field" id="promotionalText-field">
+        <div class="check-label-row"><label for="promotionalText" data-i18n="promotionalText">Promotional Text</label><span class="check-badge" id="promotionalText-badge">Empty</span></div>
+        <textarea id="promotionalText" name="promotionalText" rows="3" spellcheck="false" autocomplete="off" aria-describedby="promotionalText-count promotionalText-status" aria-invalid="false" data-placeholder="phPromo" placeholder="Announcements and current news"></textarea>
+        <div class="check-meter" aria-hidden="true"><span id="promotionalText-bar"></span></div>
+        <div class="check-counts" id="promotionalText-count"><span id="promotionalText-primary">0 / 170 chars</span></div>
+        <p class="check-status" id="promotionalText-status">0 remaining</p>
+      </div>
+      <div class="check-field" id="description-field">
+        <div class="check-label-row"><label for="description" data-i18n="description">Description</label><span class="check-badge" id="description-badge">Empty</span></div>
+        <textarea id="description" name="description" rows="5" spellcheck="false" autocomplete="off" aria-describedby="description-count description-status" aria-invalid="false" data-placeholder="phDescription" placeholder="Describe your app"></textarea>
+        <div class="check-meter" aria-hidden="true"><span id="description-bar"></span></div>
+        <div class="check-counts" id="description-count"><span id="description-primary">0 / 4000 chars</span></div>
+        <p class="check-status" id="description-status">0 remaining</p>
+      </div>
+      <div class="check-field" id="whatsNew-field">
+        <div class="check-label-row"><label for="whatsNew" data-i18n="whatsNew">What's New</label><span class="check-badge" id="whatsNew-badge">Empty</span></div>
+        <textarea id="whatsNew" name="whatsNew" rows="5" spellcheck="false" autocomplete="off" aria-describedby="whatsNew-count whatsNew-status" aria-invalid="false" data-placeholder="phWhatsNew" placeholder="Describe changes in this version"></textarea>
+        <div class="check-meter" aria-hidden="true"><span id="whatsNew-bar"></span></div>
+        <div class="check-counts" id="whatsNew-count"><span id="whatsNew-primary">0 / 4000 chars</span></div>
+        <p class="check-status" id="whatsNew-status">0 remaining</p>
+      </div>
+    </div>
+    <p class="disclaimer" data-i18n="counting">Characters are counted as Unicode code points, including spaces and line breaks. A common Chinese character or a basic emoji counts as one character; combined emoji (such as skin-tone or family emoji) and combining accents can contain several code points. This tool checks maximum lengths only and does not check required-field rules. Empty fields count as within limits. Confirm the final values in App Store Connect before submitting.</p>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <div class="checker-cta">
+      <span class="kicker" data-i18n="ctaKicker">After checking your metadata</span>
+      <h2 data-i18n="ctaTitle">ShipShotKit v1.0.0 — $49 One-Time</h2>
+      <p data-i18n="ctaLead">ShipShotKit is a local command-line toolkit that handles the rest of your submission preparation.</p>
+      <ul class="check-list">
+        <li data-i18n="cta1">Batch render 1320 × 2868 px 6.9&quot; screenshots in 5 customizable themes.</li>
+        <li data-i18n="cta2">Validate your project configuration and metadata with the CLI command npm run validate.</li>
+        <li data-i18n="cta3">Build an offline preview page with a 15-point pre-flight checklist.</li>
+      </ul>
+      <div class="checker-cta-terms">
+        <p data-i18n="ctaReq">Requires Node.js 20+ and local Google Chrome / Chromium.</p>
+        <p data-i18n="ctaRefund">14-day refund policy: if the toolkit fails to run as documented and support cannot resolve the issue, contact us within 14 days of purchase for a full refund.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener" data-i18n="buy">Buy on Creem — $49</a>
+        <a class="btn btn-secondary" href="index.html" data-i18n="back">Back to ShipShotKit home</a>
+      </div>
+    </div>
+    <div class="disclaimer"><p data-i18n="disclaimer">ShipShotKit is an independent developer tool and is not affiliated with, endorsed by, or sponsored by Apple Inc. Apple and App Store are trademarks of Apple Inc.</p></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-links">
+      <span>Support: <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></span>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </div>
+    <p class="footer-copy">© 2026 Wang Yongxiang · ShipShotKit</p>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  const T = {"skip":["Skip to content","跳到正文"],"home":["Home","首页"],"navChecker":["Free Checker","免费校验"],"navBuy":["Buy — $49","购买 — $49"],"docTitle":["Free App Store Connect Character & Keywords Checker — ShipShotKit","免费 App Store Connect 字符与关键词校验器 — ShipShotKit"],"kicker":["Free tool · runs in your browser","免费工具 · 在浏览器本地运行"],"title":["App Store Connect Character & 100 UTF-8 Byte Keywords Live Validator","App Store Connect 字符与 100 UTF-8 字节关键词实时校验器"],"lead":["Check the length limits of six App Store Connect metadata fields as you type. Your text stays in this page: it is not uploaded or saved.","输入时实时检查六个 App Store Connect 元数据字段的长度限制。文本只保留在当前页面，不会上传或保存。"],"fill":["Fill Chinese Over-Limit Example","填入中文超限示例"],"clear":["Clear All","清空"],"sample":["Loaded a sample for a fictional focus timer app. Only Keywords exceeds its limit.","已填入一款虚构专注计时应用的示例。只有关键词字段超出限制。"],"name":["App Name","App Name（应用名称）"],"subtitle":["Subtitle","Subtitle（副标题）"],"keywords":["Keywords","Keywords（关键词）"],"promotionalText":["Promotional Text","Promotional Text（推广文本）"],"description":["Description","Description（描述）"],"whatsNew":["What's New","What's New（此版本的新增内容）"],"phName":["e.g. Cloudleaf Timer","例如：云叶计时"],"phSubtitle":["A short description of your app","用一句话介绍你的应用"],"phKeywords":["Separate keywords with commas, e.g. focus,timer,study","用英文逗号分隔关键词，例如：专注,计时,学习"],"phPromo":["Announcements and current news","近期公告或更新消息"],"phDescription":["Describe your app","介绍你的应用"],"phWhatsNew":["Describe changes in this version","说明此版本的改动"],"keywordNote":["Keywords are limited to 100 UTF-8 bytes, not 100 characters. ASCII letters, digits and English commas use 1 byte; common Chinese/CJK characters use 3 bytes; most single emoji use 4 bytes. Full-width Chinese punctuation such as ， and 、 also uses 3 bytes.","关键词限制为 100 个 UTF-8 字节，而不是 100 个字符。英文字母、数字和英文逗号等 ASCII 字符占 1 字节；常用中文及 CJK 字符占 3 字节；大多数单个表情符号占 4 字节。全角标点（如 ，、）同样占 3 字节。"],"counting":["Characters are counted as Unicode code points, including spaces and line breaks. A common Chinese character or a basic emoji counts as one character; combined emoji (such as skin-tone or family emoji) and combining accents can contain several code points. This tool checks maximum lengths only and does not check required-field rules. Empty fields count as within limits. Confirm the final values in App Store Connect before submitting.","字符按 Unicode 码位计数，包括空格和换行。一个常用汉字或基础表情符号计为 1 个字符；组合表情（如肤色表情、家庭表情）和组合重音符号可能包含多个码位。本工具只检查长度上限，不检查必填项，空字段视为未超限。提交前请在 App Store Connect 中确认最终内容。"],"ctaKicker":["After checking your metadata","检查完元数据之后"],"ctaTitle":["ShipShotKit v1.0.0 — $49 One-Time","ShipShotKit v1.0.0 — $49 一次性买断"],"ctaLead":["ShipShotKit is a local command-line toolkit that handles the rest of your submission preparation.","ShipShotKit 是一个本地命令行工具包，帮你完成本地提交前的其余准备工作。"],"cta1":["Batch render 1320 × 2868 px 6.9\" screenshots in 5 customizable themes.","批量生成 1320 × 2868 px 的 6.9 英寸截图，提供 5 套可定制主题。"],"cta2":["Validate your project configuration and metadata with the CLI command npm run validate.","通过命令行 npm run validate 校验项目配置和元数据。"],"cta3":["Build an offline preview page with a 15-point pre-flight checklist.","生成离线预览页，附带 15 项提交前检查清单。"],"ctaReq":["Requires Node.js 20+ and local Google Chrome / Chromium.","需要 Node.js 20+ 和本地 Google Chrome / Chromium。"],"ctaRefund":["14-day refund policy: if the toolkit fails to run as documented and support cannot resolve the issue, contact us within 14 days of purchase for a full refund.","14 天退款政策：如果工具包无法按文档说明运行，且客服无法解决，可在购买后 14 天内联系我们申请全额退款。"],"buy":["Buy on Creem — $49","在 Creem 购买 — $49"],"back":["Back to ShipShotKit home","返回 ShipShotKit 首页"],"disclaimer":["ShipShotKit is an independent developer tool and is not affiliated with, endorsed by, or sponsored by Apple Inc. Apple and App Store are trademarks of Apple Inc.","ShipShotKit 是独立开发者工具，与 Apple Inc. 无关联，也未获其认可或赞助。Apple 和 App Store 是 Apple Inc. 的商标。"]};
+  const fields = [
+    { id: "name", max: 30 },
+    { id: "subtitle", max: 30 },
+    { id: "keywords", max: 100, bytes: true },
+    { id: "promotionalText", max: 170 },
+    { id: "description", max: 4000 },
+    { id: "whatsNew", max: 4000 }
+  ];
+  const encoder = new TextEncoder();
+  const $ = id => document.getElementById(id);
+  let lang = 0;
+  const tr = (en, zh) => lang ? zh : en;
+  const charLabel = n => tr(n + (n === 1 ? " char" : " chars"), n + " 字符");
+  let sampleLoaded = false;
+
+  const sample = {
+    name: "云叶专注计时",
+    subtitle: "用简单的计时器完成专注与休息",
+    keywords: "专注计时器番茄工作法,学习闹钟深度工作,白噪音与习惯养成,时间管理与阅读冥想",
+    promotionalText: "云叶专注计时新增休息提醒，帮助你在学习和工作间隙适当休息。",
+    description: "云叶专注计时是一款用于此示例的虚构应用。设置专注时长和休息时长，开始计时，并查看当天完成的专注记录。",
+    whatsNew: "新增休息结束提醒，并改进了计时页面的显示。"
+  };
+
+  function render() {
+    let failed = 0;
+    document.documentElement.lang = lang ? "zh-CN" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(node => {
+      node.textContent = T[node.dataset.i18n][lang];
+    });
+    document.querySelectorAll("[data-placeholder]").forEach(node => {
+      node.placeholder = T[node.dataset.placeholder][lang];
+    });
+    document.title = T.docTitle[lang];
+    const toggle = $("lang-toggle");
+    toggle.textContent = lang ? "English" : "中文";
+    toggle.lang = lang ? "en" : "zh-CN";
+    toggle.setAttribute("aria-label", lang ? "Switch to English" : "切换到中文");
+    document.querySelector(".nav-links").setAttribute("aria-label", tr("Main", "主导航"));
+
+    for (const f of fields) {
+      const input = $(f.id);
+      const value = input.value;
+      const chars = Array.from(value).length;
+      const bytes = encoder.encode(value).length;
+      const count = f.bytes ? bytes : chars;
+      const over = count - f.max;
+      const bad = over > 0;
+      if (bad) failed++;
+      $(f.id + "-field").classList.toggle("is-over", bad);
+      input.setAttribute("aria-invalid", bad ? "true" : "false");
+      $(f.id + "-bar").style.width = Math.min(100, count / f.max * 100) + "%";
+      $(f.id + "-badge").textContent = bad ? tr("Over limit", "超限") : value.length ? tr("Pass", "通过") : tr("Empty", "空");
+      if (f.bytes) {
+        $(f.id + "-primary").textContent = bytes + " / 100 " + tr("bytes", "字节");
+        $("keywords-chars").textContent = charLabel(chars);
+        if (bad) {
+          $(f.id + "-status").textContent = tr(
+            bytes + " / 100 bytes (" + charLabel(chars) + ") — over by " + over + (over === 1 ? " byte" : " bytes") + ". Common Chinese/CJK characters take 3 UTF-8 bytes each; shorten your keywords to fit within 100 bytes.",
+            bytes + " / 100 字节（" + chars + " 字符）— 超出 " + over + " 字节。常用中文及 CJK 字符每个占 3 个 UTF-8 字节，请删减关键词至 100 字节以内。"
+          );
+        } else {
+          $(f.id + "-status").textContent = tr((-over) + " bytes remaining", "剩余 " + (-over) + " 字节");
+        }
+        let wasted = 0;
+        for (const match of value.matchAll(/, +/g)) wasted += match[0].length - 1;
+        const tip = $("keywords-tip");
+        tip.hidden = wasted === 0;
+        tip.textContent = wasted ? tr(
+          "Tip: each space after a comma uses 1 byte. Removing these spaces saves " + wasted + (wasted === 1 ? " byte" : " bytes") + ". Write focus,timer instead of focus, timer.",
+          "提示：逗号后的每个空格占 1 字节。删除这些空格可节省 " + wasted + " 字节。建议写成 专注,计时，而不是 专注, 计时。"
+        ) : "";
+      } else {
+        $(f.id + "-primary").textContent = count + " / " + f.max + " " + tr("chars", "字符");
+        $(f.id + "-status").textContent = bad
+          ? tr("Over by " + over + (over === 1 ? " character" : " characters"), "超出 " + over + " 个字符")
+          : tr((-over) + " characters remaining", "剩余 " + (-over) + " 个字符");
+      }
+    }
+    const summary = $("summary");
+    summary.classList.toggle("is-over", failed > 0);
+    $("summary-text").textContent = tr(
+      (fields.length - failed) + " / 6 passed · " + failed + (failed === 1 ? " field over limit" : " fields over limit"),
+      (fields.length - failed) + " / 6 通过 · " + failed + " 个字段超限"
+    );
+    $("sample-note").hidden = !sampleLoaded;
+  }
+
+  fields.forEach(f => {
+    const input = $(f.id);
+    const changed = () => { sampleLoaded = false; render(); };
+    input.addEventListener("input", changed);
+    input.addEventListener("change", render);
+    input.addEventListener("compositionend", changed);
+  });
+  $("fill-example").addEventListener("click", () => {
+    fields.forEach(f => { $(f.id).value = sample[f.id]; });
+    sampleLoaded = true;
+    render();
+  });
+  $("clear-all").addEventListener("click", () => {
+    fields.forEach(f => { $(f.id).value = ""; });
+    sampleLoaded = false;
+    render();
+  });
+  $("lang-toggle").addEventListener("click", () => { lang = lang ? 0 : 1; render(); });
+  window.addEventListener("pageshow", render);
+  render();
+})();
+</script>
+</body>
+</html>
