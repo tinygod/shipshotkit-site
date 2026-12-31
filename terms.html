@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Service &amp; Refund Policy — ShipShotKit</title>
-<meta name="description" content="Terms of Service and 14-day refund policy for ShipShotKit v1.0.0 ($49 USD one-time) and ShipShotKit Pro v1.0.0 ($99 USD one-time): licenses, usage restrictions, runtime requirements and refunds.">
+<meta name="description" content="Terms of Service and 14-day refund policy for ShipShotKit ($49), ShipShotKit Pro ($99), n8n B2B Speed-to-Lead &amp; Outbound Starter Kit ($89) and AgentReadyKit ($119): licenses, usage restrictions, runtime requirements and refunds.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1220'/%3E%3Crect x='7' y='3' width='10' height='18' rx='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -24,6 +24,8 @@
 .terms-row li:last-child { margin-bottom: 0; }
 .terms-row a { overflow-wrap: anywhere; }
 .terms-edition code { overflow-wrap: normal; white-space: nowrap; }
+.terms-editions + .terms-editions { margin-top: 20px; }
+.terms-editions:has(#terms-n8n) .terms-edition h3 { font-size: 1.25rem; line-height: 1.3; }
 @media (max-width: 720px) {
  .terms-editions { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 20px; }
  .terms-edition { display: flex; flex-direction: column; grid-row: auto; padding: 20px 16px; }
@@ -46,13 +48,19 @@
 <main id="main" class="legal">
   <div class="wrap legal-inner terms-inner">
     <h1>Terms of Service &amp; Refund Policy</h1>
-    <p class="updated">ShipShotKit v1.0.0 &amp; ShipShotKit Pro v1.0.0 · <a href="https://shipshotkit.asktao.club">shipshotkit.asktao.club</a> · Last updated: January 1, 2027</p>
+    <p class="updated">ShipShotKit · ShipShotKit Pro · n8n B2B Speed-to-Lead &amp; Outbound Starter Kit · AgentReadyKit · All v1.0.0 · <a href="https://shipshotkit.asktao.club">shipshotkit.asktao.club</a> · Last updated: January 1, 2027</p>
     <div class="legal-card">
       <h2>1. The products</h2>
-      <p>ShipShotKit v1.0.0 and ShipShotKit Pro v1.0.0 are downloadable local command-line toolkits that generate app store screenshots, check store metadata, and build an offline preview page. Each edition is delivered as its own ZIP file: <code>shipshotkit-v1.0.0.zip</code> or <code>shipshotkit-pro-v1.0.0.zip</code>. By purchasing or using either edition, you agree to these terms.</p>
+      <p>This page covers four separately sold downloadable toolkits:</p>
+      <ul>
+        <li><strong>ShipShotKit v1.0.0</strong> and <strong>ShipShotKit Pro v1.0.0</strong> are local command-line toolkits that generate app store screenshots, check store metadata, and build an offline preview page. They are delivered as <code>shipshotkit-v1.0.0.zip</code> and <code>shipshotkit-pro-v1.0.0.zip</code>.</li>
+        <li><strong>n8n B2B Speed-to-Lead &amp; Outbound Starter Kit v1.0.0</strong> contains importable n8n workflows and a local offline testing suite. It is delivered as <code>n8n-speed-to-lead-kit-v1.0.0.zip</code>.</li>
+        <li><strong>AgentReadyKit — Docs &amp; Website AX Audit &amp; Generator Kit v1.0.0</strong> is a local command-line toolkit for auditing websites and documentation and generating machine-readable files. It is delivered as <code>agentreadykit-v1.0.0.zip</code>.</li>
+      </ul>
+      <p>Each product is delivered as its own ZIP file. By purchasing or using any of these products, you agree to these terms.</p>
 
-      <h2>2. Editions, prices and payment</h2>
-      <p>Each edition is a separate one-time purchase. There is no subscription. Your purchase grants only the license for the edition you buy.</p>
+      <h2>2. Products, prices and payment</h2>
+      <p>Each product is a separate one-time purchase. There is no subscription. Your purchase grants only the license for the product you buy.</p>
         <div class="terms-editions">
           <section class="terms-edition" aria-labelledby="terms-base">
             <div>
@@ -90,26 +98,79 @@
             <div class="terms-row"><h4>Product page</h4><p><a href="https://www.creem.io/product/prod_4TdhuenVfpUHuhpOlAnlPj" rel="noopener">ShipShotKit Pro on Creem</a></p></div>
           </section>
         </div>
-      <p>Checkout, billing and sales tax/VAT for both editions are handled by Creem, which acts as the Merchant of Record for your purchase.</p>
+      <div class="terms-editions">
+          <section class="terms-edition" aria-labelledby="terms-n8n">
+            <div>
+              <h3 id="terms-n8n">n8n B2B Speed-to-Lead &amp; Outbound Starter Kit</h3>
+              <p class="terms-price"><strong>$89 USD</strong> one-time purchase</p>
+            </div>
+            <div class="terms-row"><h4>License</h4><p>Up to 10 seats: a commercial license for people in your organization or agency. Licensed seats may use, modify and deploy the workflows for unlimited own projects and unlimited client deployments, and deliver deployed workflows to clients as part of your services.</p></div>
+            <div class="terms-row"><h4>Included</h4>
+              <ul>
+                <li>4 import-ready n8n workflow JSONs</li>
+                <li>Idempotent lead deduplication and A/B/C rule-based scoring</li>
+                <li>Human-in-the-loop approval gate before outbound messages are sent</li>
+                <li>24-hour stale-lead checks and Error Trigger guard</li>
+                <li>Offline simulator for Node.js 20+</li>
+              </ul>
+            </div>
+            <div class="terms-row"><h4>Refunds</h4><p>14-day refund policy, as described in section 6.</p></div>
+            <div class="terms-row"><h4>Product page</h4><p><a href="https://www.creem.io/product/prod_13IRTaCPYI0dMmJdrEuvC" rel="noopener">n8n B2B Speed-to-Lead &amp; Outbound Starter Kit on Creem</a></p></div>
+          </section>
+          <section class="terms-edition" aria-labelledby="terms-ax">
+            <div>
+              <h3 id="terms-ax">AgentReadyKit — Docs &amp; Website AX Audit &amp; Generator Kit</h3>
+              <p class="terms-price"><strong>$119 USD</strong> one-time purchase</p>
+            </div>
+            <div class="terms-row"><h4>License</h4><p>Up to 10 seats: a non-exclusive, non-transferable, perpetual commercial license to install and run AgentReadyKit locally and in CI/CD pipelines, for unlimited own websites and client websites, including paid consulting or agency deliverables.</p></div>
+            <div class="terms-row"><h4>Included</h4>
+              <ul>
+                <li>20 configurable offline AX audit rules with Blocked, Misled and Slowed severity levels, and a strict <code>--json</code> CI gate</li>
+                <li>Non-destructive generator for <code>llms.txt</code>, <code>llms-full.txt</code>, clean <code>.md</code> mirrors and 404 route recovery</li>
+                <li>Single-file offline <code>ax-report.html</code></li>
+                <li>GitHub Actions workflow and <code>AGENT_SKILL.md</code></li>
+              </ul>
+            </div>
+            <div class="terms-row"><h4>Refunds</h4><p>14-day refund policy, as described in section 6.</p></div>
+            <div class="terms-row"><h4>Product page</h4><p><a href="https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd" rel="noopener">AgentReadyKit on Creem</a></p></div>
+          </section>
+        </div>
+      <p>Checkout, billing and sales tax/VAT for all four products are handled by Creem, which acts as the Merchant of Record for your purchase.</p>
 
       <h2>3. License</h2>
-      <p>The license for your purchased edition is limited to the number of seats listed above. You may use and distribute the screenshots and preview files generated by either edition in your personal or commercial work.</p>
+      <p>The license for your purchased product is limited to the number of seats and the uses listed above. You may use and distribute the screenshots and preview files generated by ShipShotKit or ShipShotKit Pro, deliver deployed n8n workflows to your clients, and use or deliver the files and audit reports generated by AgentReadyKit, in accordance with the license for that product.</p>
 
       <h2>4. Restrictions</h2>
       <ul>
-        <li>You may not resell, sublicense, share, publish or otherwise redistribute either the ShipShotKit or the ShipShotKit Pro toolkit itself, in whole or in part, original or modified.</li>
-        <li>You may not upload either source package to a public repository or file-sharing site.</li>
-        <li>You may not share your license beyond the seat limit of the edition you purchased.</li>
+        <li>You may not resell, sublicense, share, publish or otherwise redistribute any of the four toolkits themselves, in whole or in part, original or modified.</li>
+        <li>You may not upload any source package to a public repository or file-sharing site.</li>
+        <li>You may not share your license beyond the seat limit of the product you purchased.</li>
       </ul>
 
       <h2>5. Runtime requirements</h2>
-      <p>Both editions require <strong>Node.js 20+</strong> and a <strong>local Google Chrome / Chromium</strong> installation. These are supplied by you and are not included in the download. No <code>npm install</code> step is required. Both toolkits run 100% offline and locally.</p>
+      <ul>
+        <li><strong>ShipShotKit and ShipShotKit Pro:</strong> Node.js 20+ and a local Google Chrome / Chromium installation. No <code>npm install</code> step is required. Both toolkits run 100% offline and locally.</li>
+        <li><strong>n8n B2B Speed-to-Lead &amp; Outbound Starter Kit:</strong> n8n Self-Hosted or n8n Cloud to import and run the workflows, and Node.js 20+ to run the local offline test suite. No <code>npm install</code> step is required.</li>
+        <li><strong>AgentReadyKit:</strong> Node.js 20+. The local CLI runs offline with no <code>npm install</code> step and no external API keys.</li>
+      </ul>
+      <p>You supply these runtime environments. They are not included in the downloads.</p>
 
       <h2>6. 14-day refund policy</h2>
-      <p>Both ShipShotKit and ShipShotKit Pro include a <strong>14-day refund</strong> policy. If the edition you purchased fails to run as documented in its <code>README.md</code> on a supported environment (Node.js 20+ with Google Chrome / Chromium installed), and the problem cannot be resolved with support, email <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a> within <strong>14 days</strong> of purchase and you will receive a full refund. Please include your order details, Node.js version, operating system and the command output so we can try to resolve the issue.</p>
+      <p>All four products — ShipShotKit ($49), ShipShotKit Pro ($99), n8n B2B Speed-to-Lead &amp; Outbound Starter Kit ($89) and AgentReadyKit ($119) — include a <strong>14-day refund</strong> policy. Contact <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a> within <strong>14 days</strong> of purchase for a refund request.</p>
+      <ul>
+        <li><strong>ShipShotKit and ShipShotKit Pro:</strong> If the edition you purchased fails to run as documented in its <code>README.md</code> on Node.js 20+ with Google Chrome / Chromium installed, and the problem cannot be resolved with support, you will receive a full refund.</li>
+        <li><strong>n8n B2B Speed-to-Lead &amp; Outbound Starter Kit:</strong> If the workflows fail to import into a standard n8n Self-Hosted or n8n Cloud instance, or the local scripts fail to run as documented in <code>README.md</code> on Node.js 20+, we will fix the issue or issue a full refund.</li>
+        <li><strong>AgentReadyKit:</strong> If AgentReadyKit fails to run on Node.js 20+ following the instructions in <code>README.md</code>, we will fix the technical issue or provide a full refund.</li>
+      </ul>
+      <p>Please include your order details, the product purchased, Node.js version, operating system and the command output or error message so we can try to resolve the issue.</p>
 
-      <h2>7. Disclaimer</h2>
-      <p>ShipShotKit and ShipShotKit Pro are independent developer tools and are not affiliated with, endorsed by, or sponsored by Apple Inc. or Google LLC. They help you prepare screenshots and metadata, but they do not guarantee App Store or Google Play review approval. Review decisions are made solely by Apple and Google. The software is provided "as is", without warranty of any kind, except as stated in the refund policy above and as required by applicable law.</p>
+      <h2>7. Disclaimers</h2>
+      <ul>
+        <li><strong>ShipShotKit and ShipShotKit Pro</strong> are independent developer tools and are not affiliated with, endorsed by, or sponsored by Apple Inc. or Google LLC. They help you prepare screenshots and metadata, but they do not guarantee App Store or Google Play review approval. Review decisions are made solely by Apple and Google.</li>
+        <li><strong>n8n B2B Speed-to-Lead &amp; Outbound Starter Kit</strong> is an independent product, not affiliated with, endorsed by or sponsored by n8n GmbH. It does not guarantee lead conversion, replies, sales or ROI. All outbound messages require human approval before sending. You are responsible for ensuring that your outbound email and SMS comply with applicable laws and provider rules, including CAN-SPAM, GDPR, consent, opt-out handling and sending rate limits.</li>
+        <li><strong>AgentReadyKit</strong> is an independent local static-analysis and asset-generation tool. Structural agent-experience improvements do not guarantee search engine rankings, AI platform indexing or citations, or traffic from search engines or AI platforms.</li>
+      </ul>
+      <p>All software is provided "as is", without warranty of any kind, except as stated in the refund policy above and as required by applicable law.</p>
 
       <h2>8. Changes</h2>
       <p>Updated terms will be posted on this page with a new date. The terms in effect at the time of your purchase apply to that purchase.</p>
