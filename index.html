@@ -12,11 +12,12 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap nav">
+  <div class="wrap nav index-nav">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M10 6.5h4" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/></svg></span>ShipShotKit <small>v1.0.0</small></a>
     <nav class="nav-links" aria-label="Main">
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#inside">What's inside</a>
+      <a class="nav-pricing" href="#pricing">Pricing</a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a class="nav-checker" href="checker.html">Free Checker</a>
       <a class="btn btn-primary btn-sm" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">Buy — $49</a>
@@ -32,22 +33,22 @@
         <span class="pill">ShipShotKit v1.0.0</span>
         <span class="pill pill-ok">100% offline · zero npm install</span>
       </div>
-      <h1>App Store 6.9&quot; screenshots and pre-flight checks, as one local build step.</h1>
-      <p class="lead">ShipShotKit is a downloadable command-line toolkit for iOS developers. Give it your raw simulator or device screenshots and one JSON config, and it renders <code>1320 × 2868</code> px App Store screenshots in 5 themes, checks App Store Connect character limits, and builds an offline preview page with a 15-point Apple Review pre-flight checklist.</p>
+      <h1>App store screenshots and pre-flight checks, as one local build step.</h1>
+      <p class="lead">ShipShotKit is a downloadable command-line toolkit. Give it your raw simulator or device screenshots and one JSON config, and it renders store screenshots, checks metadata limits, and builds an offline preview page. Start with the iOS edition, or choose Pro for iPhone, iPad and Google Play.</p>
       <div class="price-row">
-        <span class="price">$49 USD</span>
+        <span class="price">$49 / $99 USD</span>
         <span class="price-note">one-time purchase · instant ZIP download · no subscription</span>
       </div>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">Buy ShipShotKit — $49</a>
-        <a class="btn btn-secondary" href="#inside">See what's inside</a>
+        <a class="btn btn-primary" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">ShipShotKit — $49</a>
+        <a class="btn btn-dark" href="https://www.creem.io/product/prod_4TdhuenVfpUHuhpOlAnlPj" rel="noopener">ShipShotKit Pro — $99</a>
       </div>
-      <p class="hero-checker"><a href="checker.html">Try the free App Store Connect character &amp; keyword checker →</a></p>
+      <p class="hero-checker"><a href="checker.html">Try the free App Store Connect character &amp; keyword checker →</a> <a class="hero-compare" href="#pricing">Compare plans</a></p>
       <p class="hero-meta">Requires <strong>Node.js 20+</strong> and a <strong>local Google Chrome / Chromium</strong> installation. Checkout is handled by Creem.</p>
     </div>
     <figure class="hero-figure">
       <img src="assets/01-hero-cover.png" width="1600" height="900" alt="ShipShotKit overview: one JSON config and a raw screen rendered into six 1320 × 2868 px store screenshots" fetchpriority="high">
-      <figcaption>From 1 config + raw screens to 6 strict <code>1320 × 2868</code> px PNGs per language (EN + ZH shown).</figcaption>
+      <figcaption>From 1 config + raw screens to 6 strict <code class="dim">1320 × 2868</code> px PNGs per language (EN + ZH shown).</figcaption>
     </figure>
   </div>
 </section>
@@ -56,14 +57,14 @@
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">What it does</span>
-      <h2>Three local commands</h2>
+      <h2>Three local commands in ShipShotKit ($49)</h2>
       <p>Everything runs on your own machine with Node.js built-in modules and your local Chrome/Chromium. No account, no cloud dashboard, no API keys.</p>
     </div>
     <div class="grid-3">
       <div class="card">
         <span class="cmd">npm run generate</span>
         <h3>6.9&quot; screenshot batch export</h3>
-        <p>Turns 6 raw simulator or device screenshots plus 1 JSON config into 6 <code>1320 × 2868</code> px (iOS 6.9&quot;) PNGs per language, written to <code>output/&lt;lang&gt;/01.png</code>–<code>06.png</code>. Edit a headline in the JSON and regenerate the set.</p>
+        <p>Turns 6 raw simulator or device screenshots plus 1 JSON config into 6 <code class="dim">1320 × 2868</code> px (iOS 6.9&quot;) PNGs per language, written to <code>output/&lt;lang&gt;/01.png</code>–<code>06.png</code>. Edit a headline in the JSON and regenerate the set.</p>
       </div>
       <div class="card">
         <span class="cmd">npm run validate</span>
@@ -89,7 +90,7 @@
     <div class="gallery">
       <figure class="shot">
         <img src="assets/01-hero-cover.png" width="1600" height="900" alt="Overview of ShipShotKit: config and raw screen on the left, six generated store screenshots on the right" loading="lazy">
-        <figcaption><strong>1. Overview.</strong> One config file and raw screens in, six <code>1320 × 2868</code> px store PNGs out.</figcaption>
+        <figcaption><strong>1. Overview.</strong> One config file and raw screens in, six <code class="dim">1320 × 2868</code> px store PNGs out.</figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/02-five-themes.png" width="1600" height="900" alt="The same screenshot rendered in the five built-in themes: minimal-light, midnight-dark, crisp-blue, warm-craft, soft-gradient" loading="lazy">
@@ -119,7 +120,7 @@
         <li><strong>4.28 MB ZIP</strong> — <code>shipshotkit-v1.0.0.zip</code>, 27 clean files, including readable source code.</li>
         <li><strong>Local Node.js 20+ CLI, zero <code>npm install</code></strong> — <code>npm run generate</code>, <code>npm run validate</code>, <code>npm run preview</code> (plus <code>npm run verify</code> to run all three on the sample).</li>
         <li><strong>5 customizable HTML/CSS themes</strong> — <code>minimal-light</code>, <code>midnight-dark</code>, <code>crisp-blue</code>, <code>warm-craft</code>, <code>soft-gradient</code>, selected with <code>--theme=...</code>.</li>
-        <li><strong>Metadata &amp; dimension checks</strong> — App Store Connect character-limit validator, strict <code>1320 × 2868</code> px output, and the 15-point Apple Review pre-flight checklist (<code>templates/preflight-checklist.md</code>).</li>
+        <li><strong>Metadata &amp; dimension checks</strong> — App Store Connect character-limit validator, strict <code class="dim">1320 × 2868</code> px output, and the 15-point Apple Review pre-flight checklist (<code>templates/preflight-checklist.md</code>).</li>
         <li><strong>Multilingual starter templates</strong> — EN/ZH configs plus any UTF-8 language, and a JSON Schema (<code>templates/app-config.schema.json</code>) for editor autocomplete.</li>
         <li><strong>2 working examples</strong> — <code>focus-timer</code> and <code>star-loop</code>, each with EN + ZH config and 6 raw screens, so you can run the full pipeline right after unzipping.</li>
         <li><strong>Docs &amp; license</strong> — <code>README.md</code> (English setup guide with a short Chinese summary) and <code>LICENSE.txt</code>.</li>
@@ -157,12 +158,12 @@
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">Before you buy</span>
-      <h2>What v1.0.0 does not include</h2>
+      <h2>Scope and limitations</h2>
     </div>
     <ul class="limits grid-2">
       <li><strong>Local CLI only.</strong> No desktop GUI app, no Electron wrapper, no cloud dashboard or login.</li>
       <li><strong>No App Store Connect upload.</strong> ShipShotKit never asks for your Apple Developer credentials or API keys.</li>
-      <li><strong>iOS 6.9&quot; (<code>1320 × 2868</code> px) only.</strong> v1.0.0 does not export iPad, Mac or Android sizes.</li>
+      <li><strong>Export sizes depend on the edition.</strong> The $49 edition exports iOS 6.9&quot; (<code class="dim">1320 × 2868</code> px) only. <a href="#pricing">ShipShotKit Pro</a> adds iPad 13&quot;, Google Play Phone and the Google Play Feature Graphic. Neither edition exports Mac sizes.</li>
       <li><strong>No external services.</strong> It runs 100% offline and needs no paid APIs or LLM keys.</li>
     </ul>
   </div>
@@ -175,7 +176,7 @@
       <h2>14-day refund policy</h2>
     </div>
     <div class="refund-box">
-      <p>If ShipShotKit fails to run as documented in its <code>README.md</code> on Node.js 20+ with Google Chrome / Chromium installed, and the problem cannot be resolved with support, email <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a> within <strong>14 days</strong> of purchase for a full refund.</p>
+      <p>If ShipShotKit or ShipShotKit Pro fails to run as documented in its <code>README.md</code> on Node.js 20+ with Google Chrome / Chromium installed, and the problem cannot be resolved with support, email <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a> within <strong>14 days</strong> of purchase for a full refund.</p>
       <p>Full terms: <a href="terms.html">Terms of Service &amp; Refund Policy</a>.</p>
     </div>
   </div>
@@ -190,7 +191,7 @@
     <div class="faq">
       <details open>
         <summary>What exactly do I receive?</summary>
-        <p>A downloadable ZIP, <code>shipshotkit-v1.0.0.zip</code> (4.28 MB, 27 files): the CLI source, 5 CSS themes, a JSON Schema, the 15-point pre-flight checklist, <code>README.md</code>, <code>LICENSE.txt</code>, and two working example projects.</p>
+        <p>Both editions are downloadable ZIP files. The $49 ShipShotKit edition is <code>shipshotkit-v1.0.0.zip</code> (4.28 MB, 27 files): the CLI source, 5 CSS themes, a JSON Schema, the 15-point pre-flight checklist, <code>README.md</code>, <code>LICENSE.txt</code>, and two working example projects. The $99 Pro edition includes the cross-platform features listed under <a href="#pricing">Pricing</a>, including <code>AGENT_SKILL.md</code>.</p>
       </details>
       <details>
         <summary>What do I need to run it?</summary>
@@ -202,7 +203,7 @@
       </details>
       <details>
         <summary>Which screenshot size does it export?</summary>
-        <p>iOS 6.9&quot; at <code>1320 × 2868</code> px only. v1.0.0 does not export iPad, Mac or Android sizes.</p>
+        <p>The $49 edition exports iOS 6.9&quot; at <code class="dim">1320 × 2868</code> px only. The $99 Pro edition exports iOS 6.9&quot; (<code class="dim">1320 × 2868</code>), iPad 13&quot; (<code class="dim">2064 × 2752</code>), Google Play Phone (<code class="dim">1080 × 1920</code>) and the Google Play Feature Graphic (<code class="dim">1024 × 500</code>).</p>
       </details>
       <details>
         <summary>Which languages can I use?</summary>
@@ -214,7 +215,7 @@
       </details>
       <details>
         <summary>Can I use it for client or commercial apps?</summary>
-        <p>Yes. The one-time license covers unlimited personal or commercial apps by one developer or a small studio (up to 5 seats), including client projects. You may not resell, sublicense or redistribute the toolkit itself. See the <a href="terms.html">Terms of Service</a>.</p>
+        <p>Yes. The $49 one-time license covers unlimited personal or commercial apps by one developer or a small studio (up to 5 seats), including client projects. The $99 Pro license covers up to 10 seats and unlimited own and client apps. You may not resell, sublicense or redistribute the toolkit itself. See the <a href="terms.html">Terms of Service</a>.</p>
       </details>
       <details>
         <summary>How do refunds work?</summary>
@@ -228,17 +229,79 @@
   </div>
 </section>
 
-<section id="buy">
-  <div class="wrap">
-    <div class="buy-band">
-      <div>
-        <h2>ShipShotKit v1.0.0 — $49 USD one-time</h2>
-        <p>Instant ZIP download. Requires Node.js 20+ and local Google Chrome / Chromium. 14-day refund policy.</p>
-      </div>
-      <a class="btn btn-primary" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">Buy on Creem — $49</a>
+<section id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap" id="buy">
+    <div class="section-head pricing-head">
+      <span class="kicker">Pricing</span>
+      <h2 id="pricing-title">Choose your edition. Pay once.</h2>
+      <p>Both editions are one-time purchases delivered as an instant ZIP download. No subscription.</p>
+    </div>
+    <div class="plans">
+      <article class="plan" aria-labelledby="plan-base">
+        <div class="plan-top"><span class="plan-tag">iOS edition</span></div>
+        <h3 id="plan-base">ShipShotKit</h3>
+        <p class="plan-desc">For preparing iPhone screenshots and App Store Connect metadata.</p>
+        <div class="plan-price"><span class="plan-amount">$49</span><span class="plan-unit">USD · one-time</span></div>
+        <a class="btn btn-secondary plan-btn" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">Buy ShipShotKit — $49</a>
+        <ul class="plan-list">
+          <li>iOS 6.9&quot; screenshots (<code class="dim">1320 × 2868</code> px)</li>
+          <li>5 customizable HTML/CSS themes</li>
+          <li>App Store Connect character validator</li>
+          <li>15-point Apple Review pre-flight checklist</li>
+          <li>Offline preview</li>
+          <li>Up to 5 seats — personal/studio commercial license</li>
+          <li>14-day refund policy</li>
+        </ul>
+      </article>
+      <article class="plan plan-pro" aria-labelledby="plan-pro">
+        <div class="plan-top"><span class="plan-tag plan-badge">Recommended for Cross-Platform</span></div>
+        <h3 id="plan-pro">ShipShotKit Pro</h3>
+        <p class="plan-desc">For preparing app store assets across iPhone, iPad and Google Play.</p>
+        <div class="plan-price"><span class="plan-amount">$99</span><span class="plan-unit">USD · one-time</span></div>
+        <a class="btn btn-primary plan-btn" href="https://www.creem.io/product/prod_4TdhuenVfpUHuhpOlAnlPj" rel="noopener">Buy ShipShotKit Pro — $99</a>
+        <ul class="plan-list">
+          <li><span>iOS 6.9&quot; (<code class="dim">1320 × 2868</code>), iPad 13&quot; (<code class="dim">2064 × 2752</code>), Google Play Phone (<code class="dim">1080 × 1920</code>) and Google Play Feature Graphic (<code class="dim">1024 × 500</code>)</span></li>
+          <li>8 themes + 4 anti-mold layouts</li>
+          <li><span>Dual-platform <code class="dim">--json</code> metadata validator for App Store Connect and Google Play, including 100 UTF-8 byte iOS Keywords</span></li>
+          <li>25-point dual-platform pre-flight checklist</li>
+          <li><span><code>AGENT_SKILL.md</code> for Cursor / Claude Code / Codex</span></li>
+          <li>Up to 10 seats — unlimited own &amp; client apps</li>
+          <li>14-day refund policy</li>
+        </ul>
+      </article>
+    </div>
+    <p class="pricing-req"><strong>Both editions</strong> require Node.js 20+ and local Google Chrome / Chromium. Zero <code>npm install</code>, 100% offline.</p>
+
+    <h3 class="compare-title" id="compare-title">Compare all features</h3>
+    <div class="compare-wrap">
+      <table class="compare">
+        <caption class="sr-only">Feature comparison between ShipShotKit and ShipShotKit Pro</caption>
+        <colgroup><col class="col-feature"><col><col></colgroup>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">ShipShotKit <span>$49</span></th><th scope="col" class="pro-col">ShipShotKit Pro <span>$99</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>$49 USD, one-time</td><td class="pro-col">$99 USD, one-time</td></tr>
+          <tr><th scope="row">iOS 6.9&quot;</th><td><code class="dim">1320 × 2868</code></td><td class="pro-col"><code class="dim">1320 × 2868</code></td></tr>
+          <tr><th scope="row">iPad 13&quot;</th><td class="none">Not included</td><td class="pro-col"><code class="dim">2064 × 2752</code></td></tr>
+          <tr><th scope="row">Google Play Phone</th><td class="none">Not included</td><td class="pro-col"><code class="dim">1080 × 1920</code></td></tr>
+          <tr><th scope="row">Google Play Feature Graphic</th><td class="none">Not included</td><td class="pro-col"><code class="dim">1024 × 500</code></td></tr>
+          <tr><th scope="row">Themes &amp; layouts</th><td>5 HTML/CSS themes</td><td class="pro-col">8 themes + 4 anti-mold layouts</td></tr>
+          <tr><th scope="row">Metadata validator</th><td>App Store Connect character validator</td><td class="pro-col">Dual-platform <code class="dim">--json</code> validator for App Store Connect and Google Play, including 100 UTF-8 byte iOS Keywords</td></tr>
+          <tr><th scope="row">Pre-flight checklist</th><td>15 points, Apple Review</td><td class="pro-col">25 points, Apple and Google Play</td></tr>
+          <tr><th scope="row">Offline preview</th><td>Included</td><td class="pro-col">Dual-platform offline preview</td></tr>
+          <tr><th scope="row">Coding agent support</th><td class="none">Not included</td><td class="pro-col"><code>AGENT_SKILL.md</code> for Cursor / Claude Code / Codex</td></tr>
+          <tr><th scope="row">License</th><td>Up to 5 seats; personal/studio commercial license</td><td class="pro-col">Up to 10 seats; unlimited own &amp; client apps</td></tr>
+          <tr><th scope="row">Refunds</th><td>14-day refund policy</td><td class="pro-col">14-day refund policy</td></tr>
+          <tr><th scope="row">Requirements</th><td>Node.js 20+ and local Google Chrome / Chromium; zero <code>npm install</code>; 100% offline</td><td class="pro-col">Node.js 20+ and local Google Chrome / Chromium; zero <code>npm install</code>; 100% offline</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td></td><td><a class="btn btn-secondary btn-sm" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">Buy — $49</a></td><td class="pro-col"><a class="btn btn-primary btn-sm" href="https://www.creem.io/product/prod_4TdhuenVfpUHuhpOlAnlPj" rel="noopener">Buy Pro — $99</a></td></tr>
+        </tfoot>
+      </table>
     </div>
     <div class="disclaimer">
-      <p>ShipShotKit is an independent developer tool. It is not affiliated with, endorsed by, or sponsored by Apple Inc. It helps you prepare screenshots and metadata, but does not guarantee App Store approval. Apple and App Store are trademarks of Apple Inc.</p>
+      <p>ShipShotKit is an independent developer tool. It is not affiliated with, endorsed by, or sponsored by Apple Inc. or Google LLC. It helps you prepare screenshots and metadata, but does not guarantee App Store or Google Play approval. Apple and App Store are trademarks of Apple Inc. Google Play is a trademark of Google LLC.</p>
       <p>Payments, billing and sales tax/VAT are handled by Creem, which acts as Merchant of Record for this purchase.</p>
     </div>
   </div>
