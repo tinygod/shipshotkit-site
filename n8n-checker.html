@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Free browser-based checker for n8n webhook fields, duplicate CRM lead keys, and first-response SLA risk.">
+<meta name="color-scheme" content="light">
+<title>Free n8n Webhook Payload &amp; Lead Dedupe / Speed-to-Lead Checker</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f7f8fa;--surface:#fff;--surface-2:#f1f3f7;--ink:#0f172a;--ink-2:#334155;--muted:#52607a;--line:#e2e6ee;--line-strong:#cbd3e1;--accent:#1d4ed8;--accent-hover:#1e40af;--accent-soft:#e8efff;--dark:#0b1220;--ok:#0f766e;--ok-soft:#e6f6f3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.55;color:var(--ink-2);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{color:var(--ink);line-height:1.18;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(2rem,3.7vw,3.15rem);font-weight:750;max-width:1050px;letter-spacing:-.04em}
+h2{font-size:1.23rem;font-weight:700}
+h3{font-size:1rem;font-weight:680}
+p{margin:0}
+code,pre,textarea,kbd{font-family:var(--mono)}
+code{font-size:.87em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:.05em .32em;overflow-wrap:anywhere;color:var(--ink)}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 32px}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.brand-mark{width:29px;height:29px;border-radius:8px;background:var(--dark);display:inline-grid;place-items:center;color:#fff}
+.brand-mark svg{width:17px;height:17px}
+.nav-label{font-size:.86rem;color:var(--muted);font-weight:600}
+.hero{background:linear-gradient(180deg,#fff 0%,var(--bg));padding:34px 0 26px}
+.privacy{display:inline-flex;align-items:center;gap:9px;background:var(--ok-soft);color:#0b5a54;border:1px solid #b7e1d9;border-radius:999px;padding:7px 15px;font-weight:650;font-size:.91rem;margin-bottom:18px}
+.privacy::before{content:"";width:8px;height:8px;border-radius:50%;background:#0f9b8e;flex:none}
+.subtitle{margin-top:14px;color:var(--ink-2);font-size:1.06rem;max-width:1000px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -20px rgba(15,23,42,.16);min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.stack{display:grid;gap:20px;min-width:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section-head h2{display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:.78rem;font-weight:750;flex:none;letter-spacing:0}
+.muted,.hint{color:var(--muted);font-size:.87rem}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 17px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-weight:620;font-size:.9rem;line-height:1.3;text-align:center;text-decoration:none}
+.btn:hover{border-color:#64748b;background:#f8fafc}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:#7b9df5;color:#1e40af}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;box-shadow:0 8px 18px -12px rgba(29,78,216,.8)}
+.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.presets .btn{padding:8px 11px;min-height:40px;font-size:.83rem}
+label,.label{display:block;font-weight:650;color:var(--ink);font-size:.9rem;margin-bottom:8px}
+textarea,input{width:100%;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink);font-size:.9rem}
+textarea{display:block;min-height:410px;height:510px;resize:vertical;padding:15px;background:#0b1220;color:#e2e8f0;border-color:#1e293b;line-height:1.55;font-size:12.5px;tab-size:2;white-space:pre;overflow:auto;caret-color:#fff}
+textarea[aria-invalid="true"],input[aria-invalid="true"]{border-color:#dc2626;box-shadow:0 0 0 1px #dc2626}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.field-note{font-size:.78rem;color:var(--muted);margin-top:8px}
+details{margin-top:12px;font-size:.85rem;color:var(--muted)}
+summary{cursor:pointer;font-weight:620;color:var(--ink-2)}
+details p{margin-top:8px}
+.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
+.response{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.response input{width:100px;height:42px;padding:8px 10px;font-weight:650}
+.time-presets{display:flex;flex-wrap:wrap;gap:6px}
+.time-presets .btn{min-height:40px;padding:6px 11px;font-size:.82rem}
+.run-row{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+#run{flex:1;min-height:48px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;line-height:1.4;background:var(--surface-2);color:var(--ink-2);max-width:100%}
+.good{background:var(--ok-soft);color:#0b665d}
+.warn{background:#fff3d6;color:#925400}
+.bad{background:#feeceb;color:#b42318}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{border:1px solid var(--line);background:#fafbfc;border-radius:11px;padding:13px 14px}
+.stat strong{display:block;font-size:1.8rem;line-height:1.15;color:var(--ink);font-weight:750;letter-spacing:-.03em}
+.stat span{font-size:.8rem;color:var(--muted)}
+.stat.is-good strong{color:var(--ok)}
+.stat.is-bad strong{color:#b42318}
+.notice{padding:12px 14px;border-radius:10px;font-size:.88rem;border:1px solid transparent}
+.notice.good{border-color:#c5e7df}.notice.bad{border-color:#f5c6c2}.notice.warn{border-color:#f1d9a6}
+.list{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.lead{border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+.lead.collision-row{border-color:#ebc77f;background:#fffdf6}
+.lead.invalid-row{border-color:#f0c8c5;background:#fffafa}
+.lead-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:.75rem;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--surface-2);color:var(--ink);font-family:var(--mono)}
+.row.hit{background:#ffedb5;color:#784b00;border:1px solid #e8c66d}
+.row.error{background:#fde0dd;color:#a82118}
+.lead-name{font-weight:650;color:var(--ink);font-size:.9rem;overflow-wrap:anywhere;flex:1;min-width:80px}
+.lead-meta{margin-top:5px;font-size:.79rem;color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap}
+.issues{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.issues li{font-size:.85rem;padding-top:8px;border-top:1px solid #f0d8d5}
+.issues b{color:#a82118}
+.error-context{margin:10px 0 0;padding:12px;background:var(--dark);color:#e2e8f0;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5}
+.dedupe{margin-top:20px}
+.dedupe-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.normalize{display:grid;gap:9px;font-size:.86rem;margin-bottom:16px}
+.normalize>div{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.group{border:1px solid #ecd08f;background:#fffdf5;border-radius:11px;padding:13px}
+.group-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.group-key{font-family:var(--mono);font-size:.82rem;font-weight:650;color:var(--ink);overflow-wrap:anywhere;margin-bottom:7px}
+.originals{list-style:none;padding:0;margin:0;display:grid;gap:5px;font-size:.8rem;color:var(--ink-2)}
+.originals code{white-space:pre-wrap;background:transparent;border:0;padding:0}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+#copy{min-height:38px;padding:6px 12px;font-size:.82rem}
+#code{margin:0;background:var(--dark);color:#dbe6f5;border-radius:12px;padding:16px;font-size:12px;line-height:1.6;height:490px;overflow:auto;white-space:pre;tab-size:2}
+.copy-status{min-height:22px;font-size:.8rem;color:var(--ok);margin-top:6px}
+.sla-body{display:grid;gap:14px;margin-top:16px}
+.sla-main{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px;border-radius:12px}
+.sla-main strong{font-size:1.3rem;line-height:1.25}
+.sla-time{font-size:.9rem;font-weight:600}
+.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.scale div{font-size:.76rem;text-align:center;padding:7px 5px;border-radius:7px;background:var(--surface-2);color:var(--muted);border:1px solid transparent}
+.scale .active.good{border-color:#65b9ad;font-weight:700;color:#075e52;background:var(--ok-soft)}
+.scale .active.warn{border-color:#e2b95e;font-weight:700;background:#fff3d6;color:#854d00}
+.scale .active.bad{border-color:#ed9a94;font-weight:700;background:#feeceb;color:#b42318}
+.age-table{width:100%;border-collapse:collapse;font-size:.82rem;table-layout:fixed}
+.age-table th{text-align:left;color:var(--muted);font-weight:600;padding:7px 5px;border-bottom:1px solid var(--line)}
+.age-table td{padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.age-table th:nth-child(1){width:18%}.age-table th:nth-child(2){width:37%}.age-table th:nth-child(3){width:45%}
+.age-table .pill{font-size:.72rem;padding:2px 7px}
+.cta{margin:20px 0 36px;background:var(--dark);border-color:var(--dark);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center;padding:32px}
+.cta .eyebrow{color:#a9c2ff;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.cta h2{color:#fff;font-size:clamp(1.25rem,2.1vw,1.65rem);line-height:1.3;letter-spacing:-.02em}
+.cta-context{color:#cbd5e1;margin-top:12px;font-size:.9rem}
+.cta-action{display:grid;justify-items:center;gap:12px;text-align:center;min-width:0}
+.cta-action .btn{width:100%;min-height:52px;background:#fff;border-color:#fff;color:#163faf;font-size:.98rem}
+.cta-action .btn:hover{background:#e8efff}
+.cta-subline{font-size:.8rem;color:#cbd5e1}
+footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size:.84rem;color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+.footer-links a{color:var(--ink-2)}
+.live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:980px){.layout,.dedupe-grid{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr);gap:22px}textarea{height:410px}#code{height:360px}}
+@media(max-width:600px){.wrap{padding:0 16px}.nav{min-height:54px}.nav-label{font-size:.76rem}.hero{padding:24px 0 20px}h1{font-size:1.95rem;letter-spacing:-.035em}.privacy{border-radius:12px;align-items:flex-start;font-size:.8rem;padding:8px 11px;line-height:1.45;margin-bottom:16px}.privacy::before{margin-top:5px}.subtitle{font-size:.94rem;margin-top:12px}.card{padding:17px;border-radius:13px}.layout,.stack{gap:14px}.dedupe{margin-top:14px}.section-head{align-items:flex-start;flex-wrap:wrap;gap:8px}h2{font-size:1.1rem}.presets{display:grid;grid-template-columns:minmax(0,1fr);margin:12px 0 16px}.stats{gap:6px}.stat{padding:10px 8px}.stat span{font-size:.73rem;display:block}.stat strong{font-size:1.55rem}.response input{width:86px}.time-presets{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.time-presets .btn{padding:5px 2px;font-size:.77rem}textarea{height:360px;min-height:260px;font-size:12px;padding:12px}#run{width:100%;flex-basis:100%}.run-row{gap:8px}.cta{padding:23px 18px;margin:14px 0 24px}.age-table th:nth-child(1){width:23%}.age-table th:nth-child(2){width:31%}.age-table th:nth-child(3){width:46%}.age-table{font-size:.76rem}.age-table td,.age-table th{padding-left:2px;padding-right:2px}.footer-inner{align-items:flex-start;flex-direction:column}.field-head{flex-wrap:wrap}.lead-meta{white-space:pre-wrap}.scale div{font-size:.7rem;padding:6px 3px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+#sla-panel{margin-top:20px}
+#sla-panel .sla-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto auto 1fr;gap:12px 28px;align-items:start}
+#sla-box{grid-column:1;grid-row:1}
+.scale{grid-column:1;grid-row:2}
+#sla-advice{grid-column:1;grid-row:3}
+#sla-panel .sla-body>div:nth-child(4){grid-column:2;grid-row:1/5;min-width:0}
+#sla-panel .sla-body>p:last-child{grid-column:1;grid-row:4}
+@media(max-width:980px){#sla-panel .sla-body{display:flex;flex-direction:column;align-items:stretch}}
+@media(max-width:600px){#sla-panel{margin-top:14px}}
+
+#code{white-space:pre-wrap;overflow-wrap:anywhere;height:auto;max-height:680px}
+@media(max-width:980px){#code{height:420px}}
+@media(max-width:600px){
+ .group-part{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+ .lead-name{min-width:0}
+ .lead .lead-top .pill{font-size:.7rem;padding:2px 6px}
+ .age-table th:nth-child(1),.age-table th:nth-child(2),.age-table th:nth-child(3){width:auto}
+ .cta-action .btn{padding:10px 8px;font-size:.88rem}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></span>ShipShotKit</a>
+    <span class="nav-label">Free tools / n8n lead checker</span>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="privacy" id="privacy-badge">100% Client-Side · Zero Network Requests · Your JSON never leaves your browser.</div>
+    <h1>Free n8n Webhook Payload &amp; Lead Dedupe / Speed-to-Lead Checker</h1>
+    <p class="subtitle">Paste your webhook JSON to check locally for missing fields, duplicate CRM key collisions, and first-response SLA drop-off risk.</p>
+  </div>
+</section>
+<div class="wrap">
+  <div class="layout">
+    <section class="card" aria-labelledby="input-title">
+      <div class="section-head"><h2 id="input-title">Webhook input</h2><span class="pill">Live updates</span></div>
+      <p class="hint">Try a sample with fictional B2B leads, or paste your own payload. Do not include webhook secrets.</p>
+      <div class="presets" role="group" aria-label="Sample webhook payloads">
+        <button type="button" class="btn" data-preset="clean" aria-pressed="true">Clean Batch (4 leads)</button>
+        <button type="button" class="btn" data-preset="dirty" aria-pressed="false">Dirty &amp; Duplicate Keys (5 leads)</button>
+        <button type="button" class="btn" data-preset="broken" aria-pressed="false">Broken / Missing Fields (3 leads)</button>
+      </div>
+      <div class="field-head"><label for="payload">Webhook JSON</label><span class="hint" id="payload-kind">Object or array</span></div>
+      <textarea id="payload" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="payload-help" placeholder='[{"name":"Alex Morgan","email":"alex@example.com"}]'></textarea>
+      <p class="field-note" id="payload-help">Accepts one JSON object or an array from Typeform, Webflow, Calendly, missed calls, or mapped n8n webhooks.</p>
+      <details>
+        <summary>Supported fields and webhook formats</summary>
+        <p>Required for form and booking leads: <code>name</code> and a valid <code>email</code>. Optional: <code>phone</code> (7–15 digits) and <code>created_at</code> as an ISO 8601 timestamp with <code>Z</code> or a UTC offset.</p>
+        <p>Missed calls (<code>"source": "missed_call"</code> or a Twilio-style <code>From</code> / <code>CallStatus</code> payload) require a phone number; name and email are optional.</p>
+        <p>Supported wrappers: n8n <code>body</code>, Typeform <code>form_response.answers</code>, Webflow <code>payload.data</code> or <code>data</code>, and Calendly invitee <code>payload</code>. Custom Typeform text questions can use the field references <code>name</code>, <code>email</code>, and <code>phone</code>. Other custom fields should be mapped to these names first. Use a <code>created_at</code> field for elapsed-age checks.</p>
+      </details>
+      <hr class="divider">
+      <label for="minutes">Team average first human response time (minutes)</label>
+      <div class="response">
+        <input id="minutes" type="number" min="0" step="any" inputmode="decimal" value="3" aria-describedby="minutes-help">
+        <div class="time-presets" role="group" aria-label="Response time presets">
+          <button type="button" class="btn" data-minutes="3" aria-pressed="true">3 min</button>
+          <button type="button" class="btn" data-minutes="15" aria-pressed="false">15 min</button>
+          <button type="button" class="btn" data-minutes="60" aria-pressed="false">60 min</button>
+          <button type="button" class="btn" data-minutes="180" aria-pressed="false">180 min</button>
+        </div>
+      </div>
+      <p class="field-note" id="minutes-help">Enter zero or any positive number of minutes.</p>
+      <div class="run-row"><button type="button" class="btn primary" id="run">Run Local Check</button></div>
+    </section>
+
+    <div class="stack">
+      <section class="card" id="schema-panel" aria-labelledby="schema-title">
+        <div class="section-head"><h2 id="schema-title"><span class="num">01</span>Schema &amp; Field Health</h2><span class="pill" id="schema-status"></span></div>
+        <p class="hint">Checks each submitted lead. Duplicate detection is separate and does not make a lead field-invalid.</p>
+        <div class="stats">
+          <div class="stat"><strong id="total">0</strong><span>Total leads</span></div>
+          <div class="stat is-good"><strong id="valid">0</strong><span>Valid leads</span></div>
+          <div class="stat"><strong id="issue-count">0</strong><span>Issues found</span></div>
+        </div>
+        <div id="schema-output"></div>
+      </section>
+
+
+    </div>
+  </div>
+
+  <section class="card dedupe" id="dedupe-panel" aria-labelledby="dedupe-title">
+    <div class="section-head"><h2 id="dedupe-title"><span class="num">02</span>CRM Dedupe Collision Detector</h2><span class="pill" id="dedupe-status"></span></div>
+    <p class="hint">Compares the pasted batch only. Two leads may create duplicate CRM contacts if either normalized email or normalized phone matches.</p>
+    <div class="dedupe-grid">
+      <div style="min-width:0">
+        <div class="normalize">
+          <div><strong>Email:</strong> <code>email.trim().toLowerCase()</code></div>
+          <div><strong>Phone:</strong> <code>phone.replace(/\D/g, "")</code></div>
+          <div class="hint">For an 11-digit US phone number starting with 1, the leading 1 is removed. Every other phone number uses its exact digit key. Empty keys are ignored.</div>
+        </div>
+        <div id="dedupe-output"></div>
+      </div>
+      <div style="min-width:0">
+        <div class="code-head"><h3>n8n Code node: normalize and flag duplicates</h3><button type="button" class="btn" id="copy">Copy n8n Code Node</button></div>
+        <pre id="code" tabindex="0" aria-label="n8n Code node JavaScript"></pre>
+        <div class="copy-status" id="copy-status" role="status" aria-live="polite"></div>
+        <p class="hint">Use a Code node in “Run Once for All Items” JavaScript mode. Map custom nested fields to email and phone first. This flags duplicates within the current execution; check your CRM for contacts from earlier runs.</p>
+      </div>
+    </div>
+  </section>
+
+      <section class="card" id="sla-panel" aria-labelledby="sla-title">
+        <div class="section-head"><h2 id="sla-title"><span class="num">03</span>Speed-to-Lead SLA Risk</h2></div>
+        <div class="sla-body">
+          <div id="sla-box" class="sla-main"><strong id="sla-badge"></strong><span class="sla-time" id="sla-time"></span></div>
+          <div class="scale" aria-hidden="true">
+            <div data-level="good">≤5 min</div>
+            <div data-level="warn">Over 5 to 30 min</div>
+            <div data-level="bad">&gt;30 min</div>
+          </div>
+          <p id="sla-advice" class="hint"></p>
+          <div><h3>Lead age from created_at</h3><div id="ages"></div></div>
+          <p class="hint">SLA bands are suggested operating targets, not a prediction of conversion. Lead ages are calculated from your current device time and do not indicate whether a human has already replied.</p>
+        </div>
+      </section>
+
+  <section class="card cta" id="upgrade" aria-labelledby="cta-title">
+    <div>
+      <div class="eyebrow">n8n B2B Speed-to-Lead &amp; Outbound Starter Kit</div>
+      <p class="cta-context" id="cta-context" style="margin:0 0 10px"></p>
+      <h2 id="cta-title">Want the complete 4-workflow n8n setup (Intake &amp; Dedupe + Rule Scoring + Human-Approved Drafts + 24h Stale Guard + Offline Simulator)?</h2>
+    </div>
+    <div class="cta-action">
+      <a class="btn" id="cta" href="https://www.creem.io/product/prod_13IRTaCPYI0dMmJdrEuvC" target="_blank" rel="noopener noreferrer"><span style="white-space:nowrap">Get the n8n Starter Kit ($89 One-Time) ↗</span></a>
+      <p class="cta-subline">10 seats · Zero paid API lock-in · 14-day refund if it fails to run</p>
+    </div>
+  </section>
+  <div class="live" id="announcement" role="status" aria-live="polite"></div>
+</div>
+</main>
+<footer><div class="wrap footer-inner">
+  <div class="footer-links">
+    <a href="mailto:wang.yorick@gmail.com">Support: wang.yorick@gmail.com</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+  </div>
+  <div>© 2026 Wang Yongxiang · ShipShotKit</div>
+</div></footer>
+<script>
+"use strict";
+
+// Shared with the downloadable copy snippet so both use the same normalization.
+function isObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function fieldKey(key) {
+  return key.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+function pick(obj, aliases) {
+  let fallback;
+  for (const alias of aliases) {
+    for (const key of Object.keys(obj)) {
+      if (fieldKey(key) !== alias) continue;
+      const value = obj[key];
+      if (value !== undefined && value !== null && !(typeof value === "string" && value.trim() === "")) return value;
+      if (fallback === undefined) fallback = value;
+    }
+  }
+  return fallback;
+}
+function extractLead(raw) {
+  if (!isObject(raw)) return null;
+  let o = raw;
+  let timestamp;
+  let source = "";
+  let missed = false;
+  for (let depth = 0; depth < 4; depth++) {
+    if (o.created_at !== undefined) timestamp = o.created_at;
+    if (isObject(o.form_response)) {
+      const f = o.form_response;
+      const flat = Object.create(null);
+      if (isObject(f.hidden)) Object.assign(flat, f.hidden);
+      const definitions = isObject(f.definition) && Array.isArray(f.definition.fields) ? f.definition.fields : [];
+      const answers = Array.isArray(f.answers) ? f.answers : [];
+      for (const answer of answers) {
+        if (!isObject(answer)) continue;
+        const field = isObject(answer.field) ? answer.field : {};
+        const def = definitions.find(d => isObject(d) && ((field.id && d.id === field.id) || (field.ref && d.ref === field.ref))) || {};
+        const value = answer.type === "choice" ? undefined : answer[answer.type];
+        const labels = [field.ref, def.ref, def.title, field.id].filter(x => typeof x === "string").map(fieldKey);
+        const label = labels.find(x => /^(name|fullname|firstname|lastname|yourname|contactname|whatisyourname|email|emailaddress|workemail|whatisyourworkemail|whatisyouremail|phone|phonenumber|mobile|company|companyname)$/.test(x));
+        if (answer.type === "email") flat.email = answer.email;
+        else if (answer.type === "phone_number") flat.phone = answer.phone_number;
+        else if (label) flat[label] = value;
+      }
+      if (timestamp === undefined && f.submitted_at !== undefined) timestamp = f.submitted_at;
+      o = flat; source = "Typeform"; break;
+    }
+    if (typeof o.event === "string" && o.event.indexOf("invitee.") === 0 && isObject(o.payload)) {
+      o = o.payload; source = "Calendly"; break;
+    }
+    if (isObject(o.payload) && isObject(o.payload.data)) {
+      if (timestamp === undefined && o.payload.submittedAt !== undefined) timestamp = o.payload.submittedAt;
+      o = o.payload.data; source = "Webflow"; break;
+    }
+    if (isObject(o.data) && (o._id !== undefined || o.publishedPath !== undefined || o.formId !== undefined || Array.isArray(o.schema))) {
+      if (timestamp === undefined && o.submittedAt !== undefined) timestamp = o.submittedAt;
+      o = o.data; source = "Webflow"; break;
+    }
+    if (isObject(o.body)) { o = o.body; continue; }
+    if (isObject(o.json)) { o = o.json; continue; }
+    if (isObject(o.lead)) { o = o.lead; continue; }
+    if (isObject(o.payload)) { o = o.payload; continue; }
+    break;
+  }
+  source = typeof o.source === "string" ? o.source : source;
+  const sourceKey = fieldKey(source);
+  missed = sourceKey === "missedcall" ||
+    ((o.CallSid !== undefined || o.CallStatus !== undefined) && (o.From !== undefined || o.Caller !== undefined));
+  if (missed) source = "missed_call";
+
+  let name = pick(o, ["name", "fullname", "contactname", "yourname", "whatisyourname", "callername", "inviteename"]);
+  if (name === undefined || name === null || (typeof name === "string" && !name.trim())) {
+    const first = pick(o, ["firstname"]);
+    const last = pick(o, ["lastname"]);
+    if (typeof first === "string" || typeof last === "string") {
+      const parts = [first, last].filter(x => typeof x === "string").map(x => x.trim()).filter(Boolean);
+      if (parts.length) name = parts.join(" ");
+    }
+  }
+  const email = pick(o, ["email", "emailaddress", "workemail", "contactemail", "businessemail", "useremail", "youremail", "whatisyourworkemail", "whatisyouremail"]);
+  const phoneAliases = ["phone", "phonenumber", "mobile", "mobilephone", "telephone", "tel", "textremindernumber", "yourphone"];
+  if (missed) phoneAliases.push("from", "caller");
+  const phone = pick(o, phoneAliases);
+  if (timestamp === undefined && o.created_at !== undefined) timestamp = o.created_at;
+  return { name, email, phone, created_at: timestamp, source, missed };
+}
+function normalizeEmail(value) {
+  return typeof value === "string" ? value.trim().toLowerCase() : "";
+}
+function normalizePhone(value) {
+  if (typeof value !== "string") return "";
+  const digits = value.replace(/\D/g, "");
+  return digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits;
+}
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const payload = $("payload");
+  const minutes = $("minutes");
+  let currentRows = [];
+  let announceTimer;
+  let copyTimer;
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function rowBadge(index, kind) {
+    return el("span", "row" + (kind ? " " + kind : ""), "Row #" + (index + 1));
+  }
+  function setPill(id, text, kind) {
+    const node = $(id);
+    node.className = "pill " + (kind || "");
+    node.textContent = text;
+  }
+  function setStats(total, valid, issues) {
+    $("total").textContent = String(total);
+    $("valid").textContent = String(valid);
+    $("issue-count").textContent = String(issues);
+    $("issue-count").parentElement.className = "stat" + (issues && issues !== "—" ? " is-bad" : "");
+  }
+  function ago(mins) {
+    return new Date(Date.now() - mins * 60000).toISOString().replace(/\.\d{3}Z$/, "Z");
+  }
+  function samples(kind) {
+    if (kind === "clean") return [
+      {source:"web_form",name:"Alex Morgan",company:"Northstar Demo Software",email:"alex@example.com",phone:"+1 415 555 0101",created_at:ago(3)},
+      {source:"web_form",name:"Jordan Lee",company:"Bluebird Example Legal",email:"jordan@example.org",phone:"212-555-0102",created_at:ago(4)},
+      {source:"calendly",name:"Sam Rivera",company:"Harbor Demo Consulting",email:"sam@example.net",phone:"646-555-0103",created_at:ago(2)},
+      {source:"missed_call",name:"Taylor Brooks",company:"Meadow Example Services",phone:"+1 (646) 555-0104",created_at:ago(3)}
+    ];
+    if (kind === "dirty") return [
+      {source:"web_form",name:"Alex Morgan",email:"alex@example.com",phone:"+1 (415) 555-0101",created_at:ago(95)},
+      {source:"web_form",name:"Jordan Lee",email:"jordan@example.org",phone:"212-555-0102",created_at:ago(20)},
+      {source:"web_form",name:"Alex Morgan",email:"  ALEX@EXAMPLE.COM  ",phone:"628-555-0199",created_at:ago(18)},
+      {source:"missed_call",name:"Alex Morgan",phone:"4155550101",created_at:ago(70)},
+      {source:"web_form",name:"Alex Morgan",email:"Alex@Example.com",phone:"1-415-555-0101",created_at:ago(2)}
+    ];
+    return [
+      {source:"web_form",name:"Alex Morgan",phone:"415-555-0101",created_at:ago(40)},
+      {source:"web_form",email:"jordan@@example",phone:"212-555-0102",created_at:ago(12)},
+      {}
+    ];
+  }
+
+  function locateError(s) {
+    let i = 0;
+    function fail(expected) {
+      const actual = i >= s.length ? "end of input" : JSON.stringify(s[i]);
+      const err = new Error("Expected " + expected + ", found " + actual + ".");
+      err.pos = i;
+      throw err;
+    }
+    function ws() { while (i < s.length && /[ \t\r\n]/.test(s[i])) i++; }
+    function string() {
+      i++;
+      while (i < s.length) {
+        const c = s[i++];
+        if (c === '"') return;
+        if (c.charCodeAt(0) < 32) { i--; fail("an escaped control character inside the string"); }
+        if (c === "\\") {
+          const esc = s[i];
+          if (esc === "u") {
+            i++;
+            for (let n = 0; n < 4; n++) {
+              if (i >= s.length || !/[a-fA-F0-9]/.test(s[i])) fail("four hexadecimal digits in a Unicode escape");
+              i++;
+            }
+          } else if (esc !== undefined && '"\\/bfnrt'.includes(esc)) i++;
+          else fail("a valid character escape");
+        }
+      }
+      fail("a closing double quote");
+    }
+    function value() {
+      ws();
+      const c = s[i];
+      if (c === '"') { string(); return; }
+      if (c === "{") {
+        i++; ws();
+        if (s[i] === "}") { i++; return; }
+        while (true) {
+          ws();
+          if (s[i] === "}") fail("a double-quoted property name; remove any trailing comma");
+          if (s[i] !== '"') fail("a double-quoted property name, such as \"email\"");
+          string(); ws();
+          if (s[i] !== ":") fail("':' after the property name");
+          i++; value(); ws();
+          if (s[i] === "}") { i++; return; }
+          if (s[i] !== ",") fail("',' or '}' after the property value");
+          i++;
+        }
+      }
+      if (c === "[") {
+        i++; ws();
+        if (s[i] === "]") { i++; return; }
+        while (true) {
+          ws();
+          if (s[i] === "]") fail("another array value; remove any trailing comma");
+          value(); ws();
+          if (s[i] === "]") { i++; return; }
+          if (s[i] !== ",") fail("',' or ']' after the array value");
+          i++;
+        }
+      }
+      for (const literal of ["true", "false", "null"]) {
+        if (s.startsWith(literal, i)) { i += literal.length; return; }
+      }
+      const number = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+      number.lastIndex = i;
+      const match = number.exec(s);
+      if (match) { i += match[0].length; return; }
+      fail("a JSON value (object, array, double-quoted string, number, true, false, or null)");
+    }
+    try {
+      value(); ws();
+      if (i < s.length) fail("end of input after one JSON value");
+    } catch (err) {
+      if (typeof err.pos === "number") return {pos:err.pos,message:err.message};
+      return {pos:Math.min(i,s.length),message:"The JSON could not be parsed here. Check nesting, brackets, and quoting."};
+    }
+    return {pos:Math.min(i,s.length),message:"Check the JSON syntax near this position."};
+  }
+
+  function parseTimestamp(value) {
+    if (typeof value !== "string") return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?(Z|[+-]\d{2}:\d{2})$/i.exec(value.trim());
+    if (!m) return null;
+    const year=+m[1], month=+m[2], day=+m[3], hour=+m[4], minute=+m[5], second=+(m[6] || 0);
+    const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+    const days = [31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+    if (month < 1 || month > 12 || day < 1 || day > days[month-1] || hour > 23 || minute > 59 || second > 59) return null;
+    const tz=m[7];
+    if (tz.toUpperCase() !== "Z" && (+tz.slice(1,3)>23 || +tz.slice(4,6)>59)) return null;
+    const time=Date.parse(value.trim());
+    return Number.isFinite(time) ? time : null;
+  }
+  function missing(v) { return v === undefined || v === null || (typeof v === "string" && v.trim() === ""); }
+  function validEmail(v) {
+    if (typeof v !== "string") return false;
+    const s=normalizeEmail(v);
+    if (s.length>254) return false;
+    const parts=s.split("@");
+    if(parts.length!==2) return false;
+    const [local,domain]=parts;
+    if(!local || local.length>64 || local.startsWith(".") || local.endsWith(".") || local.includes("..") || /[\s<>(),;:\\"\[\]]/.test(local)) return false;
+    const labels=domain.split(".");
+    return labels.length>=2 && labels.every(l=>l.length>0 && l.length<=63 && /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(l)) && labels[labels.length-1].length>=2;
+  }
+  function inspect(raw,index) {
+    const lead=extractLead(raw);
+    const issues=[];
+    function add(field,message,fix){issues.push({field,message,fix});}
+    if(!lead) {
+      add("payload","Lead must be a JSON object.","Use an object with name and email, or remove this array item.");
+      return {index,lead:null,issues,email:"",phone:""};
+    }
+    if(!lead.missed || !missing(lead.name)) {
+      if(missing(lead.name)) add("name","Missing name.","Add the contact's name, for example \"name\": \"Alex Morgan\".");
+      else if(typeof lead.name!=="string") add("name","Name must be a string.","Map this field to a text value in n8n.");
+    }
+    if(!lead.missed || !missing(lead.email)) {
+      if(missing(lead.email)) add("email","Missing email.","Map the form's email answer to \"email\", for example \"alex@example.com\".");
+      else if(typeof lead.email!=="string") add("email","Email must be a string.","Map this field to a text email address such as \"alex@example.com\".");
+      else if(!validEmail(lead.email)) add("email","Invalid email format: "+JSON.stringify(lead.email)+".","Use one @ and a domain with a dot, for example \"alex@example.com\", with no internal spaces.");
+    }
+    if(lead.missed && missing(lead.phone)) add("phone","Missing phone number for this missed call.","Add the caller's number as a string, for example \"phone\": \"+1 415 555 0101\".");
+    else if(!missing(lead.phone)) {
+      if(typeof lead.phone!=="string") add("phone","Phone must be a string.","Store the phone number in quotes to preserve country codes and leading digits.");
+      else {
+        const digits=lead.phone.replace(/\D/g,"");
+        if(digits.length<7 || digits.length>15 || !/^\+?[0-9\s().-]+$/.test(lead.phone.trim())) add("phone","Invalid phone number: "+JSON.stringify(lead.phone)+".","Use 7–15 digits with optional +, spaces, parentheses, dots, or hyphens. Move extensions to a separate field.");
+      }
+    }
+    let timestamp=null;
+    if(lead.created_at!==undefined) {
+      timestamp=parseTimestamp(lead.created_at);
+      if(timestamp===null) add("created_at","Invalid or missing-timezone timestamp.","Use an ISO 8601 timestamp with a timezone, for example \"2027-01-01T09:30:00Z\", or remove the optional field.");
+    }
+    return {
+      index,lead,issues,timestamp,
+      email:validEmail(lead.email)?normalizeEmail(lead.email):"",
+      phone:(typeof lead.phone==="string" && /^\+?[0-9\s().-]+$/.test(lead.phone.trim()) && lead.phone.replace(/\D/g,"").length>=7 && lead.phone.replace(/\D/g,"").length<=15)?normalizePhone(lead.phone):""
+    };
+  }
+  function level(value) {
+    if(value<=5) return {key:"good",label:"On Target (≤5 min)"};
+    if(value<=30) return {key:"warn",label:"At Risk (6–30 min)"};
+    return {key:"bad",label:"High Drop-Off Risk (>30 min)"};
+  }
+  function readMinutes() {
+    const raw=minutes.value.trim();
+    if(minutes.validity.badInput || raw==="") return null;
+    const n=Number(raw);
+    return Number.isFinite(n)&&n>=0 ? n : null;
+  }
+  function duration(ms) {
+    const total=Math.floor(ms/60000);
+    if(total<1) return "Less than 1 min";
+    const d=Math.floor(total/1440),h=Math.floor((total%1440)/60),m=total%60;
+    return [d?d+" d":"",h?h+" h":"",m?m+" min":""].filter(Boolean).join(" ");
+  }
+  let lastSla=null;
+  let payloadError=false;
+
+  function renderSla() {
+    const n=readMinutes();
+    minutes.setAttribute("aria-invalid",String(n===null));
+    document.querySelectorAll("[data-minutes]").forEach(b=>b.setAttribute("aria-pressed",String(n!==null && Number(b.dataset.minutes)===n)));
+    lastSla=n===null?null:level(n);
+    $("sla-box").className="sla-main "+(lastSla?lastSla.key:"notice");
+    if(!lastSla) {
+      $("sla-badge").textContent="Enter a valid response time";
+      $("sla-time").textContent="";
+      $("sla-advice").textContent="Response time must be zero or a positive number of minutes. Clear the field and enter a value, or choose a quick preset.";
+    } else {
+      $("sla-badge").textContent=lastSla.label;
+      $("sla-time").textContent=n+" min average first response";
+      const advice={
+        good:"Your entered response time is within the 5-minute target. Keep routing new leads to a named owner.",
+        warn:"Your entered response time is above 5 minutes and at most 30 minutes. Consider an immediate internal alert and a backup owner.",
+        bad:"Your entered response time exceeds 30 minutes. Assign a human owner when the lead arrives and add reminders for uncontacted leads."
+      };
+      $("sla-advice").textContent=advice[lastSla.key];
+    }
+    document.querySelectorAll("[data-level]").forEach(d=>{
+      d.className=lastSla && d.dataset.level===lastSla.key ? "active "+lastSla.key : "";
+    });
+    const out=$("ages");
+    out.replaceChildren();
+    if(payloadError) {
+      out.append(el("p","hint","Lead ages are unavailable until the JSON input is fixed."));
+      return;
+    }
+    const rows=currentRows.filter(r=>r.lead && r.lead.created_at!==undefined);
+    if(!rows.length) {
+      out.append(el("p","hint","No created_at timestamps found. Add an ISO 8601 timestamp to see each lead's elapsed age."));
+      return;
+    }
+    const now=Date.now();
+    const table=el("table","age-table");
+    const head=el("thead");
+    const tr=el("tr");
+    ["Lead","Elapsed age","Age-based SLA"].forEach(t=>tr.append(el("th","",t)));
+    head.append(tr);table.append(head);
+    const body=el("tbody");
+    let stale=0;
+    for(const r of rows){
+      const row=el("tr");
+      const a=el("td"),b=el("td"),c=el("td");
+      a.append(rowBadge(r.index));
+      if(r.timestamp===null){
+        b.textContent="Invalid timestamp";
+        c.append(el("span","pill bad","Cannot calculate"));
+      }else if(r.timestamp>now){
+        b.textContent="In the future";
+        c.append(el("span","pill warn","Check timestamp or clock"));
+        b.append(el("div","lead-meta","Ahead by "+duration(r.timestamp-now).replace("Less than 1 min","less than 1 min")));
+      }else{
+        const elapsed=now-r.timestamp;
+        const l=level(elapsed/60000);
+        if(elapsed>=86400000) stale++;
+        b.textContent=duration(elapsed)+" ago";
+        const detail=el("div","lead-meta",r.lead.created_at);
+        b.append(detail);
+        c.append(el("span","pill "+l.key,l.label));
+      }
+      row.append(a,b,c);body.append(row);
+    }
+    table.append(body);out.append(table);
+    if(stale) out.append(el("p","field-note",stale+" lead"+(stale===1?" is":"s are")+" at least 24 hours old. Confirm whether a human has followed up."));
+  }
+
+  function renderSyntaxError(text) {
+    const info=locateError(text);
+    const before=text.slice(0,info.pos);
+    const line=before.split("\n").length;
+    const start=before.lastIndexOf("\n")+1;
+    const column=info.pos-start+1;
+    const box=el("div","notice bad");
+    box.id="syntax-error";
+    box.append(el("strong","","JSON syntax error at line "+line+", column "+column+" (position "+info.pos+", zero-based)."));
+    box.append(el("p","",info.message));
+    let end=text.indexOf("\n",info.pos);
+    if(end<0)end=text.length;
+    const from=Math.max(start,info.pos-45);
+    const to=Math.min(end,info.pos+65);
+    const excerpt=(from>start?"…":"")+text.slice(from,to)+(to<end?"…":"");
+    const caret=" ".repeat(info.pos-from+(from>start?1:0))+"^";
+    box.append(el("pre","error-context",excerpt+"\n"+caret));
+    const fix=el("p","field-note","Fix: use double quotes around property names and strings, separate values with commas, remove trailing commas, and close every { and [. Results will update as you type.");
+    fix.style.color="#7f231c";
+    box.append(fix);
+    return box;
+  }
+
+  function inputError(node,context) {
+    payloadError=true;
+    currentRows=[];
+    payload.setAttribute("aria-invalid","true");
+    setStats("—","—","—");
+    setPill("schema-status","Cannot check input","bad");
+    $("schema-output").replaceChildren(node);
+    setPill("dedupe-status","Unavailable","");
+    $("dedupe-output").replaceChildren(el("div","notice warn","Duplicate detection is unavailable until the input is a valid JSON object or array."));
+    renderSla();
+    updateCta(context);
+  }
+  function updateCta(text) {
+    $("cta-context").textContent=text;
+  }
+
+  function run(announce) {
+    try {
+      const text=payload.value;
+      if(!text.trim()){
+        $("payload-kind").textContent="Object or array";
+        const empty=el("div","notice warn");
+        empty.id="input-error";
+        empty.textContent="Input is empty. Paste a JSON object or array, or choose one of the sample buttons.";
+        inputError(empty,"Start with a webhook payload to see which leads need attention.");
+        if(announce) announceResult("Input is empty.");
+        return;
+      }
+      let data;
+      try{data=JSON.parse(text);}
+      catch(err){
+        $("payload-kind").textContent="Invalid JSON";
+        const node=renderSyntaxError(text);
+        inputError(node,"The current input needs a syntax fix before its leads can be checked.");
+        if(announce) announceResult("JSON syntax error. See Schema and Field Health.");
+        return;
+      }
+      if(!isObject(data)&&!Array.isArray(data)){
+        $("payload-kind").textContent="Unsupported JSON";
+        const node=el("div","notice bad","Unsupported JSON root. Paste a lead object, such as {\"name\": \"Alex Morgan\", \"email\": \"alex@example.com\"}, or an array of lead objects. The current root is "+(data===null?"null":typeof data)+".");
+        node.id="input-error";
+        inputError(node,"Provide a lead object or an array to check your webhook data.");
+        if(announce)announceResult("Unsupported JSON root.");
+        return;
+      }
+      payload.setAttribute("aria-invalid","false");
+      payloadError=false;
+      $("payload-kind").textContent=Array.isArray(data)?"JSON array":"Single JSON object";
+      const items=Array.isArray(data)?data:[data];
+      currentRows=items.map(inspect);
+      const groups=new Map();
+      for(const r of currentRows){
+        for(const type of ["email","phone"]){
+          const key=r[type];
+          if(!key)continue;
+          const id=type+":"+key;
+          if(!groups.has(id))groups.set(id,{type,key,rows:[]});
+          groups.get(id).rows.push(r);
+        }
+      }
+      const collisions=Array.from(groups.values()).filter(g=>g.rows.length>1);
+      const colliding=new Set();
+      collisions.forEach(g=>g.rows.forEach(r=>colliding.add(r.index)));
+      const issueCount=currentRows.reduce((sum,r)=>sum+r.issues.length,0);
+      const validCount=currentRows.filter(r=>r.issues.length===0).length;
+      setStats(currentRows.length,validCount,issueCount);
+      setPill("schema-status",issueCount?(currentRows.length-validCount)+" invalid "+(currentRows.length-validCount===1?"lead":"leads"):(items.length?"All fields valid":"Empty array"),issueCount?"bad":(items.length?"good":""));
+      const schema=$("schema-output");
+      schema.replaceChildren();
+      if(!items.length)schema.append(el("div","notice warn","The JSON array contains no leads. Add at least one lead object or choose a sample."));
+      else {
+        const list=el("ul","list");
+        for(const r of currentRows){
+          const hit=colliding.has(r.index);
+          const li=el("li","lead"+(r.issues.length?" invalid-row":hit?" collision-row":""));
+          const top=el("div","lead-top");
+          top.append(rowBadge(r.index,r.issues.length?"error":hit?"hit":""));
+          const name=r.lead && typeof r.lead.name==="string" && r.lead.name.trim()?r.lead.name.trim():"Unnamed lead";
+          top.append(el("span","lead-name",name));
+          top.append(el("span","pill "+(r.issues.length?"bad":hit?"warn":"good"),r.issues.length?r.issues.length+" "+(r.issues.length===1?"issue":"issues"):hit?"Valid · duplicate":"Valid"));
+          li.append(top);
+          if(r.lead){
+            const parts=[];
+            if(r.email)parts.push(r.email);
+            if(r.phone)parts.push("Phone: "+r.phone);
+            if(parts.length)li.append(el("div","lead-meta",parts.join("  ·  ")));
+          }
+          if(r.issues.length){
+            const issues=el("ul","issues");
+            for(const issue of r.issues){
+              const item=el("li");
+              item.dataset.field=issue.field;
+              item.append(el("code","",issue.field),document.createTextNode(" "),el("b","",issue.message));
+              item.append(el("div","","Fix: "+issue.fix));
+              issues.append(item);
+            }
+            li.append(issues);
+          }
+          list.append(li);
+        }
+        schema.append(list);
+      }
+      const dedupe=$("dedupe-output");
+      dedupe.replaceChildren();
+      setPill("dedupe-status",collisions.length?collisions.length+" collision "+(collisions.length===1?"group":"groups"):"No collisions",collisions.length?"warn":"good");
+      if(!collisions.length){
+        dedupe.append(el("div","notice good",items.length?"No duplicate normalized keys found in this batch.":"There are no leads to compare."));
+      }else{
+        const list=el("ul","list");
+        list.style.marginTop="0";
+        for(const g of collisions){
+          const li=el("li","group");
+          li.dataset.type=g.type;
+          const head=el("div","group-head");
+          head.append(el("strong","",g.type==="email"?"Email match":"Phone match"));
+          g.rows.forEach((r,i)=>{
+            const part=el("span","group-part");
+            part.style.display="inline-flex";
+            part.style.alignItems="center";
+            part.style.gap="6px";
+            part.style.whiteSpace="nowrap";
+            if(i)part.append(el("span","","&"));
+            part.append(rowBadge(r.index,"hit"));
+            head.append(part);
+          });
+          li.append(head,el("div","group-key",(g.type==="email"?"email:":"phone:")+g.key));
+          const originals=el("ul","originals");
+          g.rows.forEach(r=>{
+            const item=el("li");
+            const original=r.lead[g.type];
+            item.append(document.createTextNode("Row #"+(r.index+1)+": "),el("code","",JSON.stringify(original)));
+            if(g.type==="phone"){
+              const digits=original.replace(/\D/g,"");
+              if(digits!==g.key)item.append(document.createTextNode(" → "+digits+" → "+g.key));
+            }
+            originals.append(item);
+          });
+          li.append(originals);list.append(li);
+        }
+        dedupe.append(list);
+        dedupe.append(el("p","field-note","Fix: check both normalized keys against your CRM before creating a contact. Update or review the existing contact instead of creating another one. Verify shared office phone numbers before merging different people."));
+      }
+      const skipped=currentRows.filter(r=>r.lead && ((!missing(r.lead.email)&&!r.email)||(!missing(r.lead.phone)&&!r.phone))).length;
+      if(skipped)dedupe.append(el("p","field-note","Invalid email or phone values were excluded from duplicate matching. Correct the fields listed in Schema & Field Health."));
+      renderSla();
+      updateContextualCta();
+      if(announce)announceResult(items.length+" leads checked, "+validCount+" valid, "+issueCount+" issues, "+collisions.length+" collision groups.");
+    }catch(err){
+      inputError(el("div","notice bad","This payload could not be checked. Reduce its size or simplify deeply nested data, then try again."),"The current input could not be checked.");
+    }
+  }
+  function updateContextualCta(){
+    if(payloadError)return;
+    if(!currentRows.length){
+      updateCta("Add a lead to check your webhook data.");
+      return;
+    }
+    const issues=currentRows.reduce((n,r)=>n+r.issues.length,0);
+    const collisions=document.querySelectorAll("#dedupe-output .group").length;
+    let text;
+    if(issues && collisions)text="This batch has "+issues+" field "+(issues===1?"issue":"issues")+" and "+collisions+" duplicate key "+(collisions===1?"group":"groups")+". Automate validation and CRM lookups before creating contacts.";
+    else if(issues)text="This batch has "+issues+" field "+(issues===1?"issue":"issues")+". Route incomplete leads to an error queue before they reach your CRM.";
+    else if(collisions)text="This batch has "+collisions+" duplicate key "+(collisions===1?"group":"groups")+". The starter kit checks incoming leads against previously accepted contacts.";
+    else if(lastSla && lastSla.key!=="good")text="Your fields are valid, but your entered response time is above 5 minutes. Route leads to a human owner and remind the team about stale leads.";
+    else text="This batch has valid fields and no duplicate keys. Apply the same intake checks automatically as new webhook leads arrive.";
+    updateCta(text);
+  }
+  function announceResult(text){
+    clearTimeout(announceTimer);
+    announceTimer=setTimeout(()=>{$("announcement").textContent=text;},30);
+  }
+  function loadPreset(kind){
+    const data=samples(kind);
+    payload.value=JSON.stringify(data,null,2);
+    payload.scrollTop=0;
+    document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===kind)));
+    run(true);
+  }
+
+  const code="// n8n Code node: JavaScript, Run Once for All Items\n// Map custom nested fields to email and phone before this node.\nconst seen = new Map();\nconst isObject = v => v !== null && typeof v === \"object\" && !Array.isArray(v);\n\nfunction getLead(input) {\n  let o = input;\n  for (let i = 0; i \u003c 4 && isObject(o); i++) {\n    if (isObject(o.form_response)) {\n      // Typeform: name answers must use the field reference \"name\".\n      const f = o.form_response;\n      const lead = { ...(f.hidden || {}) };\n      for (const a of (f.answers || [])) {\n        const ref = String(a.field?.ref || \"\").toLowerCase();\n        if (a.type === \"email\") lead.email = a.email;\n        if (a.type === \"phone_number\") lead.phone = a.phone_number;\n        if ([\"name\", \"email\", \"phone\"].includes(ref)) lead[ref] = a[a.type];\n      }\n      return lead;\n    }\n    if (String(o.event || \"\").startsWith(\"invitee.\") && isObject(o.payload))\n      return o.payload; // Calendly\n    if (isObject(o.payload) && isObject(o.payload.data))\n      return o.payload.data; // Webflow\n    if (isObject(o.data) && (o._id || o.formId || o.publishedPath || o.schema))\n      return o.data; // Legacy Webflow\n    const nested = [o.body, o.json, o.lead, o.payload].find(isObject);\n    if (!nested) break;\n    o = nested;\n  }\n  return o;\n}\n\nreturn $input.all().map((item, index) => {\n  const lead = getLead(item.json);\n  if (!isObject(lead)) {\n    return { json: { isInvalid: true }, pairedItem: { item: index } };\n  }\n  const fields = Object.fromEntries(\n    Object.entries(lead).map(([k, v]) => [k.toLowerCase().replace(/[^a-z0-9]/g, \"\"), v])\n  );\n  const first = (...keys) => keys.map(k => fields[k])\n    .find(v => typeof v === \"string\" && v.trim() !== \"\") || \"\";\n\n  const email = first(\"email\", \"emailaddress\", \"workemail\", \"contactemail\",\n    \"businessemail\", \"useremail\", \"youremail\").trim().toLowerCase();\n  const missed = lead.source === \"missed_call\" ||\n    ((lead.CallSid !== undefined || lead.CallStatus !== undefined) &&\n      (lead.From !== undefined || lead.Caller !== undefined));\n  const phone = first(\"phone\", \"phonenumber\", \"mobile\", \"mobilephone\",\n    \"telephone\", \"tel\", \"textremindernumber\", \"yourphone\",\n    ...(missed ? [\"from\", \"caller\"] : []));\n  let phoneKey = phone.replace(/\\D/g, \"\");\n  if (phoneKey.length === 11 && phoneKey.startsWith(\"1\"))\n    phoneKey = phoneKey.slice(1); // Remove US country code\n\n  const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\n  const validPhone = phoneKey.length >= 7 && phoneKey.length \u003c= 15 &&\n    /^\\+?[0-9\\s().-]+$/.test(phone.trim());\n  const emailKey = validEmail ? email : \"\";\n  if (!validPhone) phoneKey = \"\";\n\n  const keys = [];\n  if (emailKey) keys.push(\"email:\" + emailKey);\n  if (phoneKey) keys.push(\"phone:\" + phoneKey);\n  const matches = keys.filter(k => seen.has(k)).map(k => seen.get(k));\n  for (const key of keys) if (!seen.has(key)) seen.set(key, index + 1);\n\n  return {\n    json: {\n      ...item.json,\n      normalizedEmail: email,\n      normalizedPhone: phoneKey,\n      isDuplicate: matches.length > 0,\n      duplicateOf: [...new Set(matches)]\n    },\n    pairedItem: { item: index }\n  };\n});";
+  $("code").textContent=code;
+
+  function fallbackCopy(text){
+    const previous=document.activeElement;
+    const area=document.createElement("textarea");
+    area.value=text;
+    area.setAttribute("readonly","");
+    area.style.position="fixed";
+    area.style.top="0";
+    area.style.left="0";
+    area.style.width="1px";
+    area.style.height="1px";
+    area.style.minHeight="0";
+    area.style.opacity="0";
+    document.body.append(area);
+    let copied=false;
+    try{
+      area.focus();
+      area.select();
+      area.setSelectionRange(0,text.length);
+      copied=document.execCommand("copy");
+    }catch(err){copied=false;}
+    area.remove();
+    if(previous && typeof previous.focus==="function")previous.focus({preventScroll:true});
+    return copied;
+  }
+  $("copy").addEventListener("click",async()=>{
+    const text=$("code").textContent;
+    let copied=false;
+    try{
+      if(navigator.clipboard && typeof navigator.clipboard.writeText==="function"){
+        await navigator.clipboard.writeText(text);
+        copied=true;
+      }
+    }catch(err){copied=false;}
+    if(!copied)copied=fallbackCopy(text);
+    clearTimeout(copyTimer);
+    $("copy").textContent=copied?"Copied!":"Copy n8n Code Node";
+    $("copy-status").textContent=copied?"Copied! Paste the code into an n8n Code node.":"Copy failed. Select the code above and copy it manually.";
+    $("copy-status").style.color=copied?"var(--ok)":"#b42318";
+    copyTimer=setTimeout(()=>{
+      $("copy").textContent="Copy n8n Code Node";
+      $("copy-status").textContent="";
+    },2500);
+  });
+
+  document.querySelectorAll("[data-preset]").forEach(button=>button.addEventListener("click",()=>loadPreset(button.dataset.preset)));
+  document.querySelectorAll("[data-minutes]").forEach(button=>button.addEventListener("click",()=>{
+    minutes.value=button.dataset.minutes;
+    renderSla();
+    updateContextualCta();
+  }));
+  payload.addEventListener("input",()=>{
+    document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed","false"));
+    run(false);
+  });
+  minutes.addEventListener("input",()=>{renderSla();updateContextualCta();});
+  minutes.addEventListener("change",()=>{renderSla();updateContextualCta();});
+  $("run").addEventListener("click",()=>run(true));
+  loadPreset("clean");
+  setInterval(()=>{
+    // Refresh elapsed ages without rewriting content unnecessarily.
+    if(currentRows.some(r=>r.lead && r.lead.created_at!==undefined))renderSla();
+  },30000);
+})();
+</script>
+</body>
+</html>
