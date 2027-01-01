@@ -197,6 +197,13 @@ Refund applies when:
 - MCPGuardKit fails to run on Node.js 20+ as documented
 - All-Access Bundle kits or unified `npm run verify` fail as documented and support cannot resolve the issue
 
+## Engineering Guides
+
+- 24-Point MCP Server Security & Tool-Contract Checklist: https://shipshotkit.asktao.club/mcp-security-checklist.html
+  Practical 24-rule pre-flight checklist (`SEC-01`–`SEC-06`, `PERM-01`–`PERM-06`, `INJ-01`–`INJ-06`, `SCH-01`–`SCH-06`) for auditing MCP tools/list JSON and mcp.json. Links the free local MCP checker and MCPGuardKit ($129).
+- Practical llms.txt & Coding Agent Experience (AX) Guide: https://shipshotkit.asktao.club/llms-txt-guide.html
+  Step-by-step guide for root `llms.txt` / `llms-full.txt`, clean `.md` mirrors, 404 route recovery, robots allowances, and the 20-rule AX reference (`AX-01`–`AX-20`). Includes the self-audit note (`45/100 → 85/100`, Blocked `4 → 0`) plus free AX checker and AgentReadyKit ($119) links.
+
 ## Policies & Support
 
 - Terms of Service & Refund Policy: https://shipshotkit.asktao.club/terms.html

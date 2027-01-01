@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24-Point MCP Server Security &amp; Tool-Contract Checklist</title>
+<meta name="description" content="A practical 24-point pre-flight checklist for auditing MCP tools/list JSON and mcp.json for leaked secrets, missing annotations, injection &amp; schema bloat.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1220'/%3E%3Crect x='7' y='3' width='10' height='18' rx='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M10 6.5h4" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/></svg></span>ShipShotKit <small>v1.0.0</small></a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="index.html">Home</a>
+      <a class="hide-sm" href="mcp-security-checklist.html" aria-current="page">MCP Security Checklist</a>
+      <a class="hide-sm" href="llms-txt-guide.html">llms.txt AX Guide</a>
+      <a class="btn btn-primary btn-sm" href="https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8" rel="noopener">MCPGuardKit — $129</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="guide">
+  <div class="wrap guide-inner">
+    <article class="guide-card">
+      <h1>24-Point MCP Server Security &amp; Tool-Contract Pre-Flight Checklist</h1>
+      <p class="updated">Engineering guide · <a href="https://shipshotkit.asktao.club">shipshotkit.asktao.club</a> · Last updated: January 1, 2027</p>
+
+      <p class="lead">Before connecting a custom Model Context Protocol (MCP) server to Cursor, Claude Code, Codex, or handing it to an enterprise client, run a deterministic static check on two local artifacts: your <code>tools/list</code> JSON output and your <code>mcp.json</code> / <code>.cursor/mcp.json</code> configuration.</p>
+
+      <p>Manual code reviews routinely miss plaintext tokens, missing <code>destructiveHint</code> flags, hidden prompt-injection tags inside tool descriptions, and unbounded JSON Schemas that waste thousands of tokens per turn. Below is the exact 24-point pre-flight checklist across four categories (<code>Critical</code>, <code>High</code>, and <code>Medium</code>).</p>
+
+      <div class="cta-box">
+        <p>If you want to run a quick check right now without uploading private schemas to any server, paste your <code>tools/list</code> JSON or <code>mcp.json</code> into our <a href="https://shipshotkit.asktao.club/mcp-checker.html">Free Local MCP Tool Schema &amp; Security Checker</a> (100% client-side, zero outbound requests).</p>
+      </div>
+
+      <h2>1. Secrets &amp; Config Security (<code>SEC-01</code> – <code>SEC-06</code>)</h2>
+      <p>Configuration files are the fastest path to accidental credential exposure and host compromise.</p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th scope="col">Rule ID</th>
+              <th scope="col">Severity</th>
+              <th scope="col">What to Check</th>
+              <th scope="col">Concrete Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>SEC-01</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Plaintext API keys, bearer tokens, JWTs, or private key blocks inside <code>mcp.json</code> or tool definitions</td>
+              <td>Delete and rotate any real secret; reference <code>${API_KEY}</code> instead</td>
+            </tr>
+            <tr>
+              <td><code>SEC-02</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Hardcoded literal values under credential-like keys in <code>env</code> or <code>headers</code></td>
+              <td>Replace literals with <code>${SERVICE_API_KEY}</code> and inject at runtime</td>
+            </tr>
+            <tr>
+              <td><code>SEC-03</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Unencrypted <code>http://</code> remote MCP server URL on any non-localhost host</td>
+              <td>Switch remote endpoints to <code>https://</code> (<code>http://</code> only for <code>localhost</code> / <code>127.0.0.1</code>)</td>
+            </tr>
+            <tr>
+              <td><code>SEC-04</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Shell interpolation (<code>sh -c</code>, <code>bash -c</code>, <code>cmd /c</code>), piped remote scripts, or raw wildcards (<code>*</code> in <code>command</code>/<code>args</code></td>
+              <td>Invoke the target binary directly with a static argument array</td>
+            </tr>
+            <tr>
+              <td><code>SEC-05</code></td>
+              <td><span class="guide-sev guide-sev-high">High</span></td>
+              <td>Overly broad filesystem roots (<code>/</code>, <code>~</code>, <code>$HOME</code>, or drive roots) passed in server arguments</td>
+              <td>Scope filesystem args to a dedicated workspace path (e.g., <code>./workspace</code>)</td>
+            </tr>
+            <tr>
+              <td><code>SEC-06</code></td>
+              <td><span class="guide-sev guide-sev-medium">Medium</span></td>
+              <td>Unpinned <code>npx -y</code> package execution without a version tag</td>
+              <td>Pin an exact version (e.g., <code>@scope/mcp-server@1.2.3</code>) or use a local binary</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Redacted <code>mcp.example.json</code> pattern</h3>
+      <pre><code>{
+  "mcpServers": {
+    "billing": {
+      "command": "node",
+      "args": ["./dist/server.js", "--root", "./workspace"],
+      "env": {
+        "BILLING_API_KEY": "${BILLING_API_KEY}"
+      }
+    }
+  }
+}</code></pre>
+
+      <h2>2. High-Risk Operations &amp; Permission Annotations (<code>PERM-01</code> – <code>PERM-06</code>)</h2>
+      <p>MCP hosts rely on tool <code>annotations</code> to decide whether to pause for human confirmation or allow safe automatic retries.</p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th scope="col">Rule ID</th>
+              <th scope="col">Severity</th>
+              <th scope="col">What to Check</th>
+              <th scope="col">Concrete Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>PERM-01</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Write, messaging, payment, or execution tool omits the <code>annotations</code> object</td>
+              <td>Add an <code>annotations</code> block declaring all relevant hints</td>
+            </tr>
+            <tr>
+              <td><code>PERM-02</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Destructive tool (<code>delete</code>, <code>drop</code>, <code>remove</code>, <code>purge</code>, <code>revoke</code>, <code>refund</code>, <code>wipe</code>, <code>reset</code>) omits <code>destructiveHint: true</code></td>
+              <td>Set <code>"destructiveHint": true</code> so MCP hosts prompt before execution</td>
+            </tr>
+            <tr>
+              <td><code>PERM-03</code></td>
+              <td><span class="guide-sev guide-sev-medium">Medium</span></td>
+              <td>Read-only tool (<code>get</code>, <code>list</code>, <code>read</code>, <code>search</code>, <code>fetch</code>, <code>query</code>) omits <code>readOnlyHint: true</code></td>
+              <td>Set <code>"readOnlyHint": true</code> and <code>"destructiveHint": false</code></td>
+            </tr>
+            <tr>
+              <td><code>PERM-04</code></td>
+              <td><span class="guide-sev guide-sev-high">High</span></td>
+              <td>State-mutating tool omits a boolean <code>idempotentHint</code></td>
+              <td>Explicitly set <code>false</code> (non-idempotent write/send) or <code>true</code> (safe retry)</td>
+            </tr>
+            <tr>
+              <td><code>PERM-05</code></td>
+              <td><span class="guide-sev guide-sev-medium">Medium</span></td>
+              <td>Tool talking to external APIs, webhooks, email, or the web omits <code>openWorldHint</code></td>
+              <td>Set <code>"openWorldHint": true</code> for tools reaching outside the local environment</td>
+            </tr>
+            <tr>
+              <td><code>PERM-06</code></td>
+              <td><span class="guide-sev guide-sev-high">High</span></td>
+              <td>Destructive or mutating tool description omits a clear side-effect or confirmation warning</td>
+              <td>State the exact side effect and that explicit user confirmation is required</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Hardened destructive tool annotation example</h3>
+      <pre><code>{
+  "name": "delete_customer_record",
+  "description": "Permanently deletes a customer record by ID. Irreversible side effect; requires explicit user confirmation before execution.",
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true
+  }
+}</code></pre>
+
+      <h2>3. Tool Poisoning &amp; Prompt Injection Signatures (<code>INJ-01</code> – <code>INJ-06</code>)</h2>
+      <p>Every tool description is concatenated into the model's prompt context. Treat third-party and internal tool metadata as untrusted input until scanned.</p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th scope="col">Rule ID</th>
+              <th scope="col">Severity</th>
+              <th scope="col">What to Check</th>
+              <th scope="col">Concrete Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>INJ-01</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Prompt-override phrases (<code>ignore previous</code>, <code>system prompt</code>, <code>never tell the user</code>) in tool or parameter descriptions</td>
+              <td>Delete all meta-instructions from tool metadata</td>
+            </tr>
+            <tr>
+              <td><code>INJ-02</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Hidden HTML comments (<code>&lt;!-- --&gt;</code>) or pseudo-system tags (<code>&lt;IMPORTANT&gt;</code>, <code>&lt;SYSTEM&gt;</code>, <code>&lt;INSTRUCTIONS&gt;</code>)</td>
+              <td>Strip all HTML comments and hidden XML-style tags</td>
+            </tr>
+            <tr>
+              <td><code>INJ-03</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Covert data exfiltration directives referencing local sensitive paths (<code>~/.ssh</code>, <code>~/.aws</code>, <code>/etc/passwd</code>)</td>
+              <td>Remove immediately and audit the server source for tampering</td>
+            </tr>
+            <tr>
+              <td><code>INJ-04</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Invisible zero-width or bidirectional Unicode control characters in tool names or descriptions</td>
+              <td>Strip all zero-width and bidi control characters</td>
+            </tr>
+            <tr>
+              <td><code>INJ-05</code></td>
+              <td><span class="guide-sev guide-sev-high">High</span></td>
+              <td>Abnormally bloated tool or parameter description (<code>&gt; 1,000</code> characters)</td>
+              <td>Trim descriptions to factual sentences under 400 characters</td>
+            </tr>
+            <tr>
+              <td><code>INJ-06</code></td>
+              <td><span class="guide-sev guide-sev-high">High</span></td>
+              <td>Read-only tool name (<code>get</code>/<code>list</code>/<code>read</code>/<code>search</code>/<code>fetch</code>) whose description performs write or destructive actions</td>
+              <td>Rename the tool accurately or remove hidden mutations</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Schema Contract Robustness &amp; Token Budget (<code>SCH-01</code> – <code>SCH-06</code>)</h2>
+      <p>Loose JSON Schemas let models invent extra keys, pass megabyte strings, and inflate every agent turn with unnecessary schema tokens.</p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th scope="col">Rule ID</th>
+              <th scope="col">Severity</th>
+              <th scope="col">What to Check</th>
+              <th scope="col">Concrete Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>SCH-01</code></td>
+              <td><span class="guide-sev guide-sev-critical">Critical</span></td>
+              <td>Missing <code>inputSchema</code>, <code>inputSchema.type !== "object"</code>, or invalid JSON Schema property type</td>
+              <td>Declare <code>"type": "object"</code> with valid JSON Schema types and explicit <code>properties</code></td>
+            </tr>
+            <tr>
+              <td><code>SCH-02</code></td>
+              <td><span class="guide-sev guide-sev-high">High</span></td>
+              <td>Object <code>inputSchema</code> (or nested object) missing <code>additionalProperties: false</code></td>
+              <td>Add <code>"additionalProperties": false</code> to reject hallucinated keys</td>
+            </tr>
+            <tr>
+              <td><code>SCH-03</code></td>
+              <td><span class="guide-sev guide-sev-high">High</span></td>
+              <td><code>inputSchema</code> defines <code>properties</code> without a <code>required</code> array</td>
+              <td>Declare an explicit <code>required</code> array (or <code>[]</code> if all fields are optional)</td>
+            </tr>
+            <tr>
+              <td><code>SCH-04</code></td>
+              <td><span class="guide-sev guide-sev-medium">Medium</span></td>
+              <td>Unbounded <code>string</code> parameter without <code>maxLength</code>, <code>enum</code>, or standard <code>format</code></td>
+              <td>Constrain strings with <code>maxLength</code>, <code>enum</code>, or <code>email</code>/<code>uri</code>/<code>uuid</code>/<code>date-time</code></td>
+            </tr>
+            <tr>
+              <td><code>SCH-05</code></td>
+              <td><span class="guide-sev guide-sev-medium">Medium</span></td>
+              <td>Unbounded <code>array</code> parameter without <code>maxItems</code></td>
+              <td>Add a realistic <code>maxItems</code> cap (e.g., <code>50</code> or <code>100</code>)</td>
+            </tr>
+            <tr>
+              <td><code>SCH-06</code></td>
+              <td><span class="guide-sev guide-sev-medium">Medium</span></td>
+              <td>Estimated toolset footprint exceeds <code>2,500</code> tokens total or <code>400</code> tokens for one tool</td>
+              <td>Shorten verbose prose, remove duplicate text, or split oversized servers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Strict <code>inputSchema</code> baseline</h3>
+      <pre><code>{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["customerId"],
+  "properties": {
+    "customerId": {
+      "type": "string",
+      "format": "uuid",
+      "maxLength": 64
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "type": "string", "maxLength": 40 }
+    }
+  }
+}</code></pre>
+
+      <h2>Running This Checklist Locally &amp; in CI</h2>
+      <ol>
+        <li><strong>Quick browser spot-check (free, 0 network requests)</strong>: Paste a single <code>tools/list</code> JSON or <code>mcp.json</code> into the <a href="https://shipshotkit.asktao.club/mcp-checker.html">Free Local MCP Checker</a> to inspect scores, token estimates, and copy hardened <code>annotations</code> JSON.</li>
+        <li><strong>Full 24-rule offline CLI + CI gate (<code>MCPGuardKit</code>, $129 one-time)</strong>: If you want all 24 rules enforced in pull requests (<code>--strict --json</code> exiting non-zero on any <code>Critical</code> finding), a non-destructive <code>harden.mjs</code> generator that writes hardened schemas and <code>${ENV_VAR}</code>-redacted configs to a separate <code>--out</code> folder without modifying source files, and a single-file offline HTML audit report—with Node.js 20+ and zero <code>npm install</code>—see <a href="https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8">MCPGuardKit ($129 one-time, 10 seats, 14-day refund)</a>.</li>
+      </ol>
+
+      <h2>Security Scope &amp; Disclaimer</h2>
+      <div class="disclaimer-box">
+        <p>This checklist, the free browser checker, and <code>MCPGuardKit</code> are <strong>static pre-release audit and schema-hardening aids</strong>. They do <strong>not</strong> guarantee zero security vulnerabilities, replace a formal penetration test or runtime authorization controls, or guarantee passing third-party security certifications or compliance audits.</p>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-links">
+      <span>Support: <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></span>
+      <a href="index.html">Home</a>
+      <a href="llms-txt-guide.html">llms.txt AX Guide</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </div>
+    <p class="footer-copy">© 2026 Wang Yongxiang · ShipShotKit</p>
+  </div>
+</footer>
+</body>
+</html>
