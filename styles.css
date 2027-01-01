@@ -358,7 +358,9 @@ code.dim { white-space: nowrap; }
 .tool-icon-teal { background: var(--ok-soft); color: var(--ok); }
 .tool-icon-ink { background: #eef2f7; color: var(--ink); }
 .tool-icon svg { width: 24px; height: 24px; }
-.tools-grid { align-items: stretch; }
+.tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.tool-icon-mcp { background: #eef2ff; color: #3730a3; }
+.kit-card-mcp { border-top-color: #3730a3; }
 .bundle-banner { margin: 0 0 28px; padding: 28px 30px; border: 1px solid var(--line-strong); border-top: 4px solid var(--ink); border-radius: var(--radius); background: linear-gradient(180deg, #f8fafc 0%, #fff 100%); box-shadow: var(--shadow); }
 .bundle-banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
 .bundle-save { font-size: .88rem; font-weight: 700; color: var(--ok); }

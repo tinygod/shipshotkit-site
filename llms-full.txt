@@ -1,6 +1,6 @@
 # ShipShotKit & Indie Dev AI Automation Kits — Full Reference
 
-> Expanded Markdown reference for agents and developers covering the five offline Node.js 20+ kits sold at https://shipshotkit.asktao.club/, the three free zero-network-request browser tools, exact Creem product URLs, runtime requirements, and refund/license terms.
+> Expanded Markdown reference for agents and developers covering the six offline Node.js 20+ kits sold at https://shipshotkit.asktao.club/, the four free zero-network-request browser tools, exact Creem product URLs, runtime requirements, and refund/license terms.
 
 Base URL: https://shipshotkit.asktao.club/
 
@@ -11,21 +11,22 @@ Last updated: 2027-01-01
 
 ## Summary
 
-ShipShotKit is a product hub for indie developers and AI automation builders. It sells five downloadable, one-time-purchase kits that run locally with zero `npm install`, and hosts three free in-browser tools that perform checks without network requests or uploads.
+ShipShotKit is a product hub for indie developers and AI automation builders. It sells six downloadable, one-time-purchase kits that run locally with zero `npm install`, and hosts four free in-browser tools that perform checks without network requests or uploads.
 
-The five paid products are:
+The six paid products are:
 
 1. Indie Dev & AI Automation All-Access Bundle — $249 one-time ($356 value / Save $107), 10 seats
 2. ShipShotKit — $49 one-time, 5 seats
 3. ShipShotKit Pro — $99 one-time, 10 seats
 4. n8n B2B Speed-to-Lead & Outbound Starter Kit — $89 one-time, 10 seats
 5. AgentReadyKit — $119 one-time, 10 seats
+6. MCPGuardKit — $129 one-time, 10 seats
 
 There is no subscription. Each purchase is delivered as an instant ZIP download after Creem checkout.
 
 ## Free Browser Tools (Zero Network Requests)
 
-All three tools run 100% client-side. No installation, account, or upload is required.
+All four tools run 100% client-side. No installation, account, or upload is required.
 
 ### App Store Connect Character & Keywords Checker
 
@@ -47,6 +48,14 @@ All three tools run 100% client-side. No installation, account, or upload is req
 - Purpose: Audit static HTML and `llms.txt` for agent-experience (AX) signals in-browser.
 - Behavior: Zero network requests during the audit; funnels to AgentReadyKit ($119).
 - Related paid kit: AgentReadyKit
+
+
+### MCP Tool-Contract & mcp.json Checker
+
+- URL: https://shipshotkit.asktao.club/mcp-checker.html
+- Purpose: Catch leaked secrets, missing write-tool annotations, tool poisoning phrases, and token bloat in MCP tools/list JSON or mcp.json configs.
+- Behavior: Fully offline in the browser with 0 network requests; funnels to MCPGuardKit ($129).
+- Related paid kit: MCPGuardKit
 
 ## Paid Offline Developer Kits
 
@@ -134,6 +143,24 @@ All three tools run 100% client-side. No installation, account, or upload is req
 - Refund: 14-day refund if AgentReadyKit fails to run on Node.js 20+ following `README.md` and the issue cannot be fixed
 - Disclaimer: Does not guarantee search engine or AI platform rankings, indexing, citations, or traffic
 
+
+### MCPGuardKit — Local MCP Server & Tool-Contract Audit Kit
+
+- Price: $129 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8
+- Delivery: `mcpguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 offline MCP security and tool-contract rules
+  - Strict `--json` CI gate (`--strict --json`)
+  - Non-destructive `harden` generator
+  - Single-file offline HTML report
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive commercial license for licensed seats to install and run locally and in CI/CD for unlimited own and client MCP server projects, including paid consulting or agency deliverables
+- Refund: 14-day refund via wang.yorick@gmail.com if MCPGuardKit fails to run on Node.js 20+ following `README.md` and the issue cannot be fixed
+- Disclaimer: Static pre-flight audit toolkit. Does not guarantee zero security vulnerabilities, does not replace penetration testing, and is not affiliated with Anthropic, Cursor, OpenAI, or GitHub
+
 ## Exact Creem Product URLs
 
 - All-Access Bundle: https://www.creem.io/product/prod_3uZBcV4cPJKgFbhtuFsrzS
@@ -141,6 +168,7 @@ All three tools run 100% client-side. No installation, account, or upload is req
 - ShipShotKit Pro: https://www.creem.io/product/prod_4TdhuenVfpUHuhpOlAnlPj
 - n8n B2B Speed-to-Lead & Outbound Starter Kit: https://www.creem.io/product/prod_13IRTaCPYI0dMmJdrEuvC
 - AgentReadyKit: https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd
+- MCPGuardKit: https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8
 
 ## Shared Runtime Notes
 
@@ -152,20 +180,21 @@ All three tools run 100% client-side. No installation, account, or upload is req
 
 ## License Restrictions (All Products)
 
-- Do not resell, sublicense, share, publish, or otherwise redistribute any of the five products themselves, in whole or in part, original or modified.
+- Do not resell, sublicense, share, publish, or otherwise redistribute any of the six products themselves, in whole or in part, original or modified.
 - Do not upload any source package to a public repository or file-sharing site.
 - Do not share a license beyond the seat limit of the product purchased.
 - Generated outputs (screenshots, previews, deployed workflows, audit reports, generated markdown) may be used and delivered under the license of the purchased product.
 
 ## 14-Day Refund Policy
 
-All five products include a 14-day refund policy. Contact wang.yorick@gmail.com within 14 days of purchase and include order details, product purchased, Node.js version, operating system, and command output or error message.
+All six products include a 14-day refund policy. Contact wang.yorick@gmail.com within 14 days of purchase and include order details, product purchased, Node.js version, operating system, and command output or error message.
 
 Refund applies when:
 
 - ShipShotKit / ShipShotKit Pro fail to run as documented with Node.js 20+ and Chrome/Chromium, and support cannot resolve the issue
 - n8n kit workflows fail to import into standard n8n, or local scripts fail to run as documented on Node.js 20+
 - AgentReadyKit fails to run on Node.js 20+ as documented
+- MCPGuardKit fails to run on Node.js 20+ as documented
 - All-Access Bundle kits or unified `npm run verify` fail as documented and support cannot resolve the issue
 
 ## Policies & Support
