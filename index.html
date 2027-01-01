@@ -60,7 +60,7 @@
   <div class="wrap">
     <div class="free-tools-head">
       <h2 id="tools-title">Free Browser Tools</h2>
-      <p>All three tools run 100% client-side in your browser. No installation or account required.</p>
+      <p>All four tools run 100% client-side in your browser. No installation or account required.</p>
     </div>
     <div class="grid-3 tools-grid">
       <a class="tool-card" href="checker.html">
@@ -87,6 +87,14 @@
           <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
         </span>
       </a>
+      <a class="tool-card" href="./mcp-checker.html">
+        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14v7H5z"/><path d="M8 12h2.5M13.5 12H16"/><path d="M12 5.5v3M12 15.5v3"/></svg></span>
+        <span class="tool-content">
+          <span class="tool-title">Free MCP Tool-Contract &amp; <code class="dim">mcp.json</code> Checker</span>
+          <span class="tool-desc">Catches leaked secrets, missing write-tool annotations, tool poisoning phrases, and token bloat in-browser with 0 network requests.</span>
+          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
+        </span>
+      </a>
     </div>
   </div>
 </section>
@@ -107,7 +115,7 @@
       <div class="card">
         <span class="cmd">npm run validate</span>
         <h3>Metadata validator</h3>
-        <p>Checks App Store Connect character limits: App Name (≤30), Subtitle (≤30), Keywords (≤100), Promotional Text (≤170), Description (≤4000) and What's New (≤4000). Flags placeholder text and missing images, and exits with a non-zero code when a field overflows.</p>
+        <p>Checks App Store Connect character limits: App Name (≤30), Subtitle (≤30), Keywords (≤100 UTF-8 bytes), Promotional Text (≤170), Description (≤4000) and What's New (≤4000). Flags placeholder text and missing images, and exits with a non-zero code when a field overflows.</p>
       </div>
       <div class="card">
         <span class="cmd">npm run preview</span>
@@ -369,9 +377,9 @@
     <div class="section-head">
       <span class="kicker">Sold separately</span>
       <h2 id="more-kits-title">More Local Developer Kits</h2>
-      <p>Two standalone toolkits for sales automation and documentation readiness. Each is a one-time purchase with no subscription.</p>
+      <p>Three standalone toolkits for sales automation, documentation readiness, and MCP security. Each is a one-time purchase with no subscription.</p>
     </div>
-    <div class="grid-2 kits-grid">
+    <div class="grid-3 kits-grid">
       <article class="kit-card" aria-labelledby="kit-n8n">
         <div class="kit-top">
           <div class="kit-category"><span class="pill">n8n automation</span></div>
@@ -417,8 +425,31 @@
           <p class="kit-note">AgentReadyKit does not guarantee search engine or AI platform rankings or traffic.</p>
         </div>
       </article>
+      <article class="kit-card kit-card-mcp" aria-labelledby="kit-mcp">
+        <div class="kit-top">
+          <div class="kit-category"><span class="pill">Product #6 · MCP security</span></div>
+          <h3 id="kit-mcp">MCPGuardKit — Local MCP Server &amp; Tool-Contract Audit Kit</h3>
+          <p class="kit-price"><strong>$129</strong> <span>One-Time</span></p>
+          <p class="kit-desc">24-rule offline MCP security &amp; tool-contract auditor (<code>--strict --json</code> CI gate), non-destructive <code>harden</code> generator, and single-file offline HTML report.</p>
+        </div>
+        <ul class="check-list kit-list">
+          <li><strong>24 offline MCP security &amp; tool-contract rules</strong> with a strict <code>--json</code> CI gate.</li>
+          <li><strong>Non-destructive <code>harden</code> generator</strong> for safer annotations and contracts.</li>
+          <li><strong>Single-file offline HTML report</strong> for local review and sharing.</li>
+          <li><strong>Pure Node.js 20+</strong> CLI, with zero <code>npm install</code>.</li>
+          <li><strong>10 seats</strong> · <span class="nowrap">14-day refund</span>.</li>
+        </ul>
+        <div class="kit-bottom">
+          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
+          <div class="kit-actions">
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8" rel="noopener" aria-label="Buy MCPGuardKit — $129">Buy MCPGuardKit — $129</a>
+            <a class="btn btn-secondary" href="./mcp-checker.html">Try Free MCP Checker</a>
+          </div>
+          <p class="kit-note">Static pre-flight audit kit. Does not guarantee zero security vulnerabilities and does not replace penetration testing. Not affiliated with Anthropic, Cursor, OpenAI, or GitHub.</p>
+        </div>
+      </article>
     </div>
-    <p class="kits-terms">Each toolkit is licensed separately. See the <a href="terms.html">Terms of Service &amp; Refund Policy</a> for all five products, including the All-Access Bundle.</p>
+    <p class="kits-terms">Each toolkit is licensed separately. See the <a href="terms.html">Terms of Service &amp; Refund Policy</a> for all six products, including the All-Access Bundle.</p>
   </div>
 </section>
 
