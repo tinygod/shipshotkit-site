@@ -1,0 +1,176 @@
+# ShipShotKit & Indie Dev AI Automation Kits — Full Reference
+
+> Expanded Markdown reference for agents and developers covering the five offline Node.js 20+ kits sold at https://shipshotkit.asktao.club/, the three free zero-network-request browser tools, exact Creem product URLs, runtime requirements, and refund/license terms.
+
+Base URL: https://shipshotkit.asktao.club/
+
+Site: https://shipshotkit.asktao.club/
+Support: wang.yorick@gmail.com
+Merchant of Record: Creem (checkout, billing, and sales tax/VAT)
+Last updated: 2027-01-01
+
+## Summary
+
+ShipShotKit is a product hub for indie developers and AI automation builders. It sells five downloadable, one-time-purchase kits that run locally with zero `npm install`, and hosts three free in-browser tools that perform checks without network requests or uploads.
+
+The five paid products are:
+
+1. Indie Dev & AI Automation All-Access Bundle — $249 one-time ($356 value / Save $107), 10 seats
+2. ShipShotKit — $49 one-time, 5 seats
+3. ShipShotKit Pro — $99 one-time, 10 seats
+4. n8n B2B Speed-to-Lead & Outbound Starter Kit — $89 one-time, 10 seats
+5. AgentReadyKit — $119 one-time, 10 seats
+
+There is no subscription. Each purchase is delivered as an instant ZIP download after Creem checkout.
+
+## Free Browser Tools (Zero Network Requests)
+
+All three tools run 100% client-side. No installation, account, or upload is required.
+
+### App Store Connect Character & Keywords Checker
+
+- URL: https://shipshotkit.asktao.club/checker.html
+- Purpose: Live validation of App Store Connect metadata field lengths and Keywords measured as 100 UTF-8 bytes.
+- Behavior: Text stays in the page; bilingual EN/ZH UI.
+- Related paid kit: ShipShotKit / ShipShotKit Pro
+
+### n8n Webhook Payload & Lead Dedupe / Speed-to-Lead Checker
+
+- URL: https://shipshotkit.asktao.club/n8n-checker.html
+- Purpose: Validate webhook payloads, find duplicate leads, and surface response-time / speed-to-lead risks.
+- Behavior: Fully offline in the browser; zero uploads.
+- Related paid kit: n8n B2B Speed-to-Lead & Outbound Starter Kit
+
+### Website & llms.txt AX Checker
+
+- URL: https://shipshotkit.asktao.club/ax-checker.html
+- Purpose: Audit static HTML and `llms.txt` for agent-experience (AX) signals in-browser.
+- Behavior: Zero network requests during the audit; funnels to AgentReadyKit ($119).
+- Related paid kit: AgentReadyKit
+
+## Paid Offline Developer Kits
+
+### Indie Dev & AI Automation All-Access Bundle
+
+- Price: $249 USD one-time ($356 value / Save $107)
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_3uZBcV4cPJKgFbhtuFsrzS
+- Delivery: `indie-dev-ai-bundle-v1.0.0.zip`
+- Includes: ShipShotKit v1.0.0 + ShipShotKit Pro v1.0.0 + n8n B2B Speed-to-Lead & Outbound Starter Kit v1.0.0 + AgentReadyKit v1.0.0
+- Bundle extras: unified `npm run verify` and `BUNDLE_AGENT_SKILL.md` for Cursor, Claude Code, and Codex
+- Scope: Covers only the four bundled v1.0.0 kits; does not promise unannounced future products or later major versions
+- Requirements: Node.js 20+; local Google Chrome / Chromium for screenshot kits; n8n Self-Hosted or n8n Cloud to import workflows; zero `npm install`; 100% offline for local CLI/simulator entry points
+- License: Non-exclusive commercial license across unlimited own and client projects for licensed seats, under the same usage rules as separate kit purchases
+- Refund: 14-day refund if bundled kits or unified `npm run verify` fail to run as documented and support cannot resolve the issue
+
+### ShipShotKit
+
+- Price: $49 USD one-time
+- Seats: 5 (personal/studio commercial license)
+- Creem URL: https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3
+- Delivery: `shipshotkit-v1.0.0.zip`
+- Feature breakdown:
+  - Local CLI commands for generate / validate / preview
+  - iOS 6.9" App Store screenshots at 1320 × 2868 px
+  - 5 customizable HTML/CSS themes
+  - App Store Connect character validator
+  - 15-point Apple Review pre-flight checklist
+  - Offline preview page
+  - Does not export iPad, Google Play, or Mac sizes
+- Requirements: Node.js 20+ and local Google Chrome / Chromium; zero `npm install`; 100% offline; optional `CHROME_PATH` if Chrome is not auto-detected; on Linux, CJK fonts (for example Noto Sans CJK) may be needed for Chinese text
+- License: Non-exclusive personal and small studio commercial license for one developer or small studio; generated screenshots and preview files may be used and distributed
+- Refund: 14-day refund if the toolkit fails to run as documented in `README.md` on Node.js 20+ with Chrome/Chromium and support cannot resolve the issue
+
+### ShipShotKit Pro
+
+- Price: $99 USD one-time
+- Seats: 10 (unlimited own and client apps)
+- Creem URL: https://www.creem.io/product/prod_4TdhuenVfpUHuhpOlAnlPj
+- Delivery: `shipshotkit-pro-v1.0.0.zip`
+- Feature breakdown:
+  - iOS 6.9" (1320 × 2868), iPad 13" (2064 × 2752), Google Play Phone (1080 × 1920), Google Play Feature Graphic (1024 × 500)
+  - 8 themes + 4 anti-mold layouts
+  - Dual-platform `--json` metadata validator for App Store Connect and Google Play, including 100 UTF-8 byte iOS Keywords
+  - 25-point dual-platform pre-flight checklist
+  - Dual-platform offline preview
+  - `AGENT_SKILL.md` for Cursor / Claude Code / Codex
+  - Neither edition exports Mac sizes
+- Requirements: Node.js 20+ and local Google Chrome / Chromium; zero `npm install`; 100% offline
+- License: Non-exclusive commercial license for unlimited own apps and client apps within the seat limit; generated files may be used and distributed
+- Refund: 14-day refund if the edition fails to run as documented and support cannot resolve the issue
+
+### n8n B2B Speed-to-Lead & Outbound Starter Kit
+
+- Price: $89 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_13IRTaCPYI0dMmJdrEuvC
+- Delivery: `n8n-speed-to-lead-kit-v1.0.0.zip`
+- Feature breakdown:
+  - 4 import-ready n8n workflow JSONs for n8n Self-Hosted and n8n Cloud
+  - Idempotent lead deduplication
+  - A/B/C rule-based scoring
+  - Human-in-the-loop approval gate before outbound messages are sent
+  - 24-hour stale-lead checks and Error Trigger guard
+  - Offline simulator on Node.js 20+
+- Requirements: n8n Self-Hosted or n8n Cloud to import and run workflows; Node.js 20+ for the local offline test suite; zero `npm install`
+- License: Commercial license for licensed seats to use, modify, and deploy workflows for unlimited own projects and unlimited client deployments, and to deliver deployed workflows to clients as part of services
+- Refund: 14-day refund if workflows fail to import into standard n8n Self-Hosted/Cloud or local scripts fail to run as documented on Node.js 20+
+- Disclaimer: Independent product, not affiliated with n8n GmbH. No guarantee of conversions or ROI. You are responsible for outbound email/SMS compliance (including consent, opt-out, and provider rules).
+
+### AgentReadyKit — Docs & Website AX Audit & Generator Kit
+
+- Price: $119 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd
+- Delivery: `agentreadykit-v1.0.0.zip`
+- Feature breakdown:
+  - 20 configurable offline AX audit rules with Blocked, Misled, and Slowed severity levels
+  - Strict `--json` CI gate
+  - Non-destructive generator for `llms.txt`, `llms-full.txt`, clean `.md` mirrors, and 404 route recovery
+  - Single-file offline report as `ax-report.html`
+  - GitHub Actions workflow and `AGENT_SKILL.md`
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license to install and run locally and in CI/CD for unlimited own and client websites, including paid consulting or agency deliverables
+- Refund: 14-day refund if AgentReadyKit fails to run on Node.js 20+ following `README.md` and the issue cannot be fixed
+- Disclaimer: Does not guarantee search engine or AI platform rankings, indexing, citations, or traffic
+
+## Exact Creem Product URLs
+
+- All-Access Bundle: https://www.creem.io/product/prod_3uZBcV4cPJKgFbhtuFsrzS
+- ShipShotKit: https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3
+- ShipShotKit Pro: https://www.creem.io/product/prod_4TdhuenVfpUHuhpOlAnlPj
+- n8n B2B Speed-to-Lead & Outbound Starter Kit: https://www.creem.io/product/prod_13IRTaCPYI0dMmJdrEuvC
+- AgentReadyKit: https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd
+
+## Shared Runtime Notes
+
+- All local CLIs and simulators target Node.js 20+ and require zero `npm install`.
+- ShipShotKit and ShipShotKit Pro additionally require a local Google Chrome / Chromium installation.
+- The n8n kit additionally requires n8n Self-Hosted or n8n Cloud to import and run workflows.
+- Runtime environments (Node.js, Chrome/Chromium, n8n) are supplied by the buyer and are not included in the downloads.
+- All kits are designed to run offline for their documented local entry points.
+
+## License Restrictions (All Products)
+
+- Do not resell, sublicense, share, publish, or otherwise redistribute any of the five products themselves, in whole or in part, original or modified.
+- Do not upload any source package to a public repository or file-sharing site.
+- Do not share a license beyond the seat limit of the product purchased.
+- Generated outputs (screenshots, previews, deployed workflows, audit reports, generated markdown) may be used and delivered under the license of the purchased product.
+
+## 14-Day Refund Policy
+
+All five products include a 14-day refund policy. Contact wang.yorick@gmail.com within 14 days of purchase and include order details, product purchased, Node.js version, operating system, and command output or error message.
+
+Refund applies when:
+
+- ShipShotKit / ShipShotKit Pro fail to run as documented with Node.js 20+ and Chrome/Chromium, and support cannot resolve the issue
+- n8n kit workflows fail to import into standard n8n, or local scripts fail to run as documented on Node.js 20+
+- AgentReadyKit fails to run on Node.js 20+ as documented
+- All-Access Bundle kits or unified `npm run verify` fail as documented and support cannot resolve the issue
+
+## Policies & Support
+
+- Terms of Service & Refund Policy: https://shipshotkit.asktao.club/terms.html
+- Support email: wang.yorick@gmail.com
+- Concise agent index: https://shipshotkit.asktao.club/llms.txt
+- Home: https://shipshotkit.asktao.club/
