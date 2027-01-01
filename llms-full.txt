@@ -1,6 +1,6 @@
 # ShipShotKit & Indie Dev AI Automation Kits — Full Reference
 
-> Expanded Markdown reference for agents and developers covering the eleven paid products sold at https://shipshotkit.asktao.club/ (nine standalone Node.js 20+ kits and two bundles), the eight free zero-network-request browser tools, five English engineering guides, exact Creem product URLs, runtime requirements, and refund/license terms.
+> Expanded Markdown reference for agents and developers covering the twelve paid products sold at https://shipshotkit.asktao.club/ (ten standalone Node.js 20+ kits and two bundles), the nine free zero-network-request browser tools, eight English engineering guides, exact Creem product URLs, runtime requirements, and refund/license terms.
 
 Base URL: https://shipshotkit.asktao.club/
 
@@ -13,9 +13,9 @@ Bundle comparison: https://shipshotkit.asktao.club/bundles.html
 
 ## Summary
 
-ShipShotKit is a product hub for indie developers and AI automation builders. It sells eleven downloadable, one-time-purchase products (nine standalone kits and two bundles) that run locally with zero `npm install`, and hosts eight free in-browser tools that perform checks without network requests or uploads.
+ShipShotKit is a product hub for indie developers and AI automation builders. It sells twelve downloadable, one-time-purchase products (ten standalone kits and two bundles) that run locally with zero `npm install`, and hosts nine free in-browser tools that perform checks without network requests or uploads.
 
-The eleven paid products are:
+The twelve paid products are:
 
 1. Indie Dev & AI Automation All-Access Bundle — $249 one-time ($356 value / Save $107), 10 seats
 2. ShipShotKit — $49 one-time, 5 seats
@@ -28,12 +28,13 @@ The eleven paid products are:
 9. APIGuardKit — $149 one-time, 10 seats
 10. Complete Indie & AI Engineering All-Access Bundle v2 — $399 one-time ($922 value / Save $523), 10 seats
 11. AuthGuardKit — $149 one-time, 10 seats
+12. RAGGuardKit — $149 one-time, 10 seats
 
 There is no subscription. Each purchase is delivered as an instant ZIP download after Creem checkout.
 
 ## Free Browser Tools (Zero Network Requests)
 
-All eight tools run 100% client-side. No installation, account, or upload is required.
+All nine tools run 100% client-side. No installation, account, or upload is required.
 
 ### App Store Connect Character & Keywords Checker
 
@@ -91,6 +92,13 @@ All eight tools run 100% client-side. No installation, account, or upload is req
 - Purpose: Decode JWTs and inspect session cookie flags and OAuth PKCE parameters without uploading them.
 - Behavior: Fully offline in the browser with 0 network requests or uploads.
 - Related paid kit: AuthGuardKit ($149)
+
+### RAG Prompt Injection, ACL & Citation Checker
+
+- URL: https://shipshotkit.asktao.club/rag-checker.html
+- Purpose: Inspect retrieved RAG chunks and answers for indirect prompt injection, cross-tenant ACL leaks, fabricated citations, and exposed PII.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: RAGGuardKit ($149)
 
 ## Paid Offline Developer Kits
 
@@ -257,7 +265,7 @@ All eight tools run 100% client-side. No installation, account, or upload is req
 - Delivery: `complete-indie-ai-bundle-v2.0.0.zip`
 - Includes: ShipShotKit v1.0.0 + ShipShotKit Pro v1.0.0 + n8n B2B Speed-to-Lead & Outbound Starter Kit v1.0.0 + AgentReadyKit v1.0.0 + MCPGuardKit v1.0.0 + WebhookGuardKit v1.0.0 + LLMGuardKit v1.0.0 + APIGuardKit v1.0.0
 - Bundle extras: unified verification with `node verify-all.mjs --parallel`
-- Scope: Fixed eight-kit v2.0.0 package; AuthGuardKit is sold separately. Does not include unannounced future products
+- Scope: Fixed eight-kit v2.0.0 package; AuthGuardKit and RAGGuardKit are sold separately. Does not include unannounced future products
 - Comparison: https://shipshotkit.asktao.club/bundles.html
 - Requirements: Node.js 20+; local Google Chrome / Chromium for screenshot kits; n8n Self-Hosted or n8n Cloud to import workflows; zero `npm install`
 - License: 10-seat commercial license for unlimited own and client projects; the bundle seat limit supersedes lower seat limits in individual included kits
@@ -281,6 +289,25 @@ All eight tools run 100% client-side. No installation, account, or upload is req
 - Refund: 14-day refund via wang.yorick@gmail.com if AuthGuardKit fails to run on Node.js 20+ following `README.md`
 - Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
 
+### RAGGuardKit — Local RAG Indirect Injection, ACL & Citation Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_5rMwbOzkpA9xckOhmM2Baj
+- Delivery: `ragguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - RAG indirect prompt injection, multi-tenant ACL, citation grounding, and PII checks
+  - Deterministic local 127.0.0.1 regression with $0 CI API cost
+  - Naive 7/100 → Hardened 100/100 on the bundled vulnerable example
+  - Non-destructive guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/rag-checker.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if RAGGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
 ## Exact Creem Product URLs
 
 - All-Access Bundle: https://www.creem.io/product/prod_3uZBcV4cPJKgFbhtuFsrzS
@@ -295,6 +322,7 @@ All eight tools run 100% client-side. No installation, account, or upload is req
 - APIGuardKit: https://www.creem.io/product/prod_2qTxZgzvTbNTueDs9ij1KI
 - Complete Indie & AI Engineering All-Access Bundle v2: https://www.creem.io/product/prod_3cqwCsUDyAYl5RzEKKleso
 - AuthGuardKit: https://www.creem.io/product/prod_2cjM4tZx5YTtrl9uzhMFOY
+- RAGGuardKit: https://www.creem.io/product/prod_5rMwbOzkpA9xckOhmM2Baj
 
 ## Shared Runtime Notes
 
@@ -306,14 +334,14 @@ All eight tools run 100% client-side. No installation, account, or upload is req
 
 ## License Restrictions (All Products)
 
-- Do not resell, sublicense, share, publish, or otherwise redistribute any of the eleven products themselves, in whole or in part, original or modified.
+- Do not resell, sublicense, share, publish, or otherwise redistribute any of the twelve products themselves, in whole or in part, original or modified.
 - Do not upload any source package to a public repository or file-sharing site.
 - Do not share a license beyond the seat limit of the product purchased.
 - Generated outputs (screenshots, previews, deployed workflows, audit reports, generated markdown, guard middleware) may be used and delivered under the license of the purchased product.
 
 ## 14-Day Refund Policy
 
-All eleven products include a 14-day refund policy. Contact wang.yorick@gmail.com within 14 days of purchase and include order details, product purchased, Node.js version, operating system, and command output or error message.
+All twelve products include a 14-day refund policy. Contact wang.yorick@gmail.com within 14 days of purchase and include order details, product purchased, Node.js version, operating system, and command output or error message.
 
 Refund applies when:
 
@@ -322,7 +350,7 @@ Refund applies when:
 - AgentReadyKit fails to run on Node.js 20+ as documented
 - MCPGuardKit fails to run on Node.js 20+ as documented
 - WebhookGuardKit fails to run on Node.js 20+ as documented
-- LLMGuardKit, APIGuardKit, or AuthGuardKit fails to run on Node.js 20+ as documented
+- LLMGuardKit, APIGuardKit, AuthGuardKit, or RAGGuardKit fails to run on Node.js 20+ as documented
 - All-Access Bundle kits or unified `npm run verify` fail as documented and support cannot resolve the issue
 
 ## Engineering Guides
@@ -338,6 +366,12 @@ Refund applies when:
   Run 28 deterministic offline LLM regression tests for prompt injection, PII leaks, JSON drift, and tool-argument guards without model API spend.
 - Offline REST & AI API Security Testing on 127.0.0.1: https://shipshotkit.asktao.club/api-security-testing-guide.html
   Test REST and AI APIs locally for authorization bypass, wildcard CORS, 429 rate limits, idempotency conflicts, and error leaks.
+- n8n B2B Speed-to-Lead & Webhook Deduplication Guide: https://shipshotkit.asktao.club/n8n-speed-to-lead-guide.html
+  Normalize lead webhooks, stop duplicate CRM contacts with idempotent keys, handle retries safely, and enforce human approval before sending.
+- App Store Connect 100-Byte Keyword Limit & UTF-8 ASO Guide: https://shipshotkit.asktao.club/app-store-keyword-bytes-guide.html
+  Why UTF-8 character counters silently truncate CJK and emoji keywords, and how to validate all six App Store Connect metadata fields.
+- JWT, Session Cookie, OAuth PKCE & RBAC Local Testing Guide: https://shipshotkit.asktao.club/jwt-oauth-pkce-security-guide.html
+  Catch JWT alg:none, algorithm confusion, weak session cookies, OAuth CSRF/PKCE downgrades, and cross-tenant IDOR locally on 127.0.0.1.
 
 ## Directories
 
