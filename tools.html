@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Browser Tools &amp; Engineering Guides | ShipShotKit</title>
+<meta name="description" content="Eight free client-side developer tools for App Store metadata, n8n leads, llms.txt, MCP, webhooks, LLM, API and authentication security, plus five engineering guides.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1220'/%3E%3Crect x='7' y='3' width='10' height='18' rx='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="canonical" href="https://shipshotkit.asktao.club/tools.html">
+<style>
+/* ShipShotKit — static product site. Self-contained, no external assets. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #52607a;
+  --line: #e2e6ee;
+  --line-strong: #cbd3e1;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #e8efff;
+  --dark: #0b1220;
+  --ok: #0f766e;
+  --ok-soft: #e6f6f3;
+  --warn-soft: #fff7e6;
+  --warn-line: #f1d9a6;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 12px 32px -16px rgba(15, 23, 42, .18);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  background: var(--bg);
+  overflow-wrap: break-word;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 3px solid #93b4ff; outline-offset: 2px; border-radius: 6px; }
+code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: .08em .38em; color: var(--ink); overflow-wrap: anywhere; }
+h1, h2, h3 { color: var(--ink); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .6em; }
+h1 { font-size: clamp(2rem, 4.6vw, 3.25rem); font-weight: 750; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 720; }
+h3 { font-size: 1.12rem; font-weight: 680; letter-spacing: -.01em; }
+p { margin: 0 0 1em; }
+
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 10; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 5; background: rgba(255, 255, 255, .92); backdrop-filter: saturate(160%) blur(8px); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; color: var(--ink); text-decoration: none; font-size: 1.08rem; letter-spacing: -.01em; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--dark); display: inline-grid; place-items: center; flex: none; }
+.brand-mark svg { width: 18px; height: 18px; }
+.brand small { font-weight: 600; color: var(--muted); font-size: .78rem; border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 7px; }
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links a { color: var(--ink-2); text-decoration: none; font-size: .95rem; font-weight: 550; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 680; font-size: 1rem; text-decoration: none; border: 1px solid transparent; transition: background .15s, border-color .15s, transform .05s; text-align: center; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px -10px rgba(29, 78, 216, .7); }
+.btn-primary:hover { background: var(--accent-hover); color: #fff; }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+.btn-sm { min-height: 40px; padding: 0 16px; font-size: .93rem; border-radius: 10px; }
+.nav-links .btn-primary { color: #fff; }
+
+/* Hero */
+.hero { padding: 64px 0 40px; background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; }
+.eyebrow { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 650; padding: 4px 11px; border-radius: 999px; background: var(--accent-soft); color: #1e3a8a; border: 1px solid #cfdcff; }
+.pill-ok { background: var(--ok-soft); color: #0b5a54; border-color: #bfe6df; }
+.lead { font-size: 1.15rem; color: var(--ink-2); max-width: 36em; }
+.price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin: 22px 0 18px; }
+.price { font-size: 2.3rem; font-weight: 780; color: var(--ink); letter-spacing: -.03em; line-height: 1; }
+.price-note { color: var(--muted); font-size: .98rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-meta { margin-top: 18px; font-size: .92rem; color: var(--muted); }
+.hero-figure { margin: 0; }
+.hero-figure img, .shot img { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
+.hero-figure figcaption, .shot figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+
+/* Sections */
+section { padding: 64px 0; }
+section + section { border-top: 1px solid var(--line); }
+.section-head { max-width: 720px; margin-bottom: 32px; }
+.section-head p { color: var(--muted); font-size: 1.05rem; }
+.kicker { display: block; font-size: .8rem; font-weight: 720; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.card h3 { margin-bottom: .45em; }
+.card p:last-child { margin-bottom: 0; }
+.card .cmd { display: inline-block; margin-bottom: 12px; font-family: var(--mono); font-size: .85rem; background: var(--dark); color: #dbeafe; border-radius: 8px; padding: 4px 10px; }
+.step-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 750; font-size: .92rem; margin-bottom: 12px; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.shot { margin: 0; }
+.shot figcaption strong { color: var(--ink); }
+
+/* Deliverables */
+.deliver { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; align-items: start; }
+.check-list { list-style: none; padding: 0; margin: 0; }
+.check-list li { position: relative; padding: 10px 0 10px 32px; border-bottom: 1px solid var(--line); }
+.check-list li:last-child { border-bottom: 0; }
+.check-list li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 14px; height: 8px; border-left: 2.5px solid var(--ok); border-bottom: 2.5px solid var(--ok); transform: rotate(-45deg); }
+.check-list strong { color: var(--ink); }
+.tree { margin: 0; padding: 18px 20px; background: var(--dark); color: #d6deeb; border-radius: var(--radius); font-family: var(--mono); font-size: .84rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+.tree .c { color: #7f8ea8; }
+.req { margin-top: 20px; background: var(--warn-soft); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: 16px 20px; color: #5b4310; }
+.req strong { color: #3f2e08; }
+.req p { margin: 0; }
+
+.limits { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.limits li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.limits strong { color: var(--ink); }
+
+/* Refund / FAQ */
+.refund-box { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: var(--radius); padding: 24px 26px; }
+.refund-box p:last-child { margin-bottom: 0; }
+.faq { display: grid; gap: 12px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; }
+.faq summary { cursor: pointer; font-weight: 660; color: var(--ink); padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.3rem; color: var(--muted); flex: none; line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding-bottom: 16px; margin: 0; }
+
+.buy-band { background: var(--dark); color: #cbd5e1; border-radius: 20px; padding: 44px 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.buy-band h2 { color: #fff; margin-bottom: .3em; }
+.buy-band p { margin: 0; }
+.buy-band .btn-primary { background: #fff; color: var(--ink); box-shadow: none; }
+.buy-band .btn-primary:hover { background: #e8efff; color: var(--ink); }
+.disclaimer { margin-top: 28px; font-size: .9rem; color: var(--muted); }
+.disclaimer p { margin: 0 0 .6em; }
+
+/* Legal pages */
+.legal { padding: 56px 0 72px; }
+.legal-inner { max-width: 780px; }
+.legal h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.legal .updated { color: var(--muted); font-size: .95rem; margin-bottom: 28px; }
+.legal h2 { font-size: 1.3rem; margin-top: 2em; }
+.legal ul { padding-left: 1.25em; }
+.legal li { margin-bottom: .45em; }
+.legal-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 32px 28px; }
+
+/* Footer */
+.site-footer { background: #fff; border-top: 1px solid var(--line); padding: 32px 0; font-size: .95rem; color: var(--muted); }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.footer-links a { color: var(--ink-2); text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.footer-copy { margin: 0; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid, .deliver { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .buy-band { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .nav { min-height: 58px; flex-wrap: wrap; padding: 10px 0; }
+  .nav-links { gap: 14px; }
+  .nav-links .hide-sm { display: none; }
+  .hero { padding: 40px 0 32px; }
+  section { padding: 48px 0; }
+  .grid-2, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .cta-row .btn { width: 100%; }
+  .buy-band { padding: 32px 22px; }
+  .buy-band .btn { width: 100%; }
+  .legal-card { padding: 4px 20px 22px; }
+  .card { padding: 20px; }
+  .tree { font-size: .76rem; padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+
+/* Free metadata checker entry */
+.nav-checker { font-weight: 650; white-space: nowrap; }
+.hero-checker { margin: 14px 0 0; font-size: .97rem; font-weight: 620; }
+button.btn { font-family: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* Free metadata checker */
+.checker-section { padding: 36px 0 48px; background: linear-gradient(180deg, #ffffff 0%, var(--bg) 280px); }
+.checker-head { max-width: 900px; margin-bottom: 22px; }
+.checker-head h1 { font-size: clamp(1.75rem, 3.4vw, 2.55rem); margin-bottom: .4em; }
+.checker-head p { margin: 0; color: var(--muted); }
+.checker-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.check-summary { display: inline-flex; align-items: center; background: var(--ok-soft); color: var(--ok); border: 1px solid #bfe6df; border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: .98rem; }
+.check-summary.is-over { background: #fef2f2; color: #b91c1c; border-color: #f5c2c2; }
+.sample-note { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+.check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.check-field { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+.check-field.is-over { border-color: #dc2626; background: #fffafa; box-shadow: 0 0 0 1px #dc2626; }
+.check-label-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.check-label-row label { color: var(--ink); font-weight: 680; font-size: 1rem; }
+.check-badge { flex: none; border-radius: 999px; padding: 2px 10px; background: var(--ok-soft); color: var(--ok); font-size: .78rem; font-weight: 680; line-height: 1.6; }
+.check-field.is-over .check-badge { background: #fee2e2; color: #b91c1c; }
+.check-field textarea { display: block; width: 100%; min-height: 48px; resize: vertical; font: inherit; font-size: 16px; line-height: 1.5; color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; }
+#name, #subtitle { min-height: 48px; }
+.check-field textarea::placeholder { color: #64748b; opacity: 1; }
+.check-field textarea:focus { outline: 3px solid #bfdbfe; outline-offset: 0; border-color: var(--accent); }
+.check-field.is-over textarea { border-color: #dc2626; }
+.check-field.is-over textarea:focus { outline-color: #fecaca; border-color: #b91c1c; }
+.check-note { margin: 10px 0 0; font-size: .88rem; line-height: 1.55; color: var(--muted); }
+.check-meter { height: 5px; margin: 12px 0 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.check-meter span { display: block; width: 0; height: 100%; background: var(--accent); border-radius: inherit; }
+.check-field.is-over .check-meter span { background: #dc2626; }
+.check-counts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-family: var(--mono); font-size: .88rem; font-weight: 650; color: var(--ink-2); line-height: 1.5; }
+.check-status { margin: 2px 0 0; font-size: .86rem; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.check-field.is-over .check-counts, .check-field.is-over .check-status { color: #b91c1c; }
+.check-field.is-over .check-status { font-weight: 650; }
+.check-tip { margin: 10px 0 0; padding: 8px 12px; background: var(--warn-soft); border: 1px solid var(--warn-line); border-radius: 10px; color: #6b4e0e; font-size: .88rem; line-height: 1.5; }
+.checker-cta { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 36px 40px; box-shadow: var(--shadow); }
+.checker-cta-terms { margin: 18px 0 24px; color: var(--muted); font-size: .94rem; }
+.checker-cta-terms p { margin-bottom: 6px; }
+.lang-toggle { white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .nav-checker { color: var(--accent); }
+  .site-header .nav { gap: 8px; padding-left: 18px; padding-right: 18px; }
+  .checker-section { padding: 24px 0 36px; }
+  .checker-toolbar .cta-row { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+  .checker-toolbar .cta-row .btn { width: auto; flex: 1 1 auto; min-height: 44px; padding: 8px 12px; font-size: .92rem; }
+  .check-summary { width: 100%; justify-content: center; padding: 8px 12px; text-align: center; }
+  .check-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .check-field { padding: 16px; }
+  .checker-cta { padding: 24px 20px; }
+}
+@media (max-width: 480px) {
+  .checker-body .brand small, body > .site-header .brand small { display: none; }
+  .brand { gap: 8px; font-size: 1rem; white-space: nowrap; }
+  .nav-links { gap: 10px; flex-wrap: wrap; margin-left: auto; }
+  .nav-links a { white-space: nowrap; }
+  .nav-links .btn-sm { padding: 0 11px; }
+}
+@media (max-width: 350px) {
+  .site-header .nav { flex-wrap: wrap; }
+}
+
+/* Two-tier pricing */
+#pricing { scroll-margin-top: 68px; }
+#buy { scroll-margin-top: 132px; }
+.btn-dark { background: var(--dark); color: #fff; }
+.btn-dark:hover { background: #1e293b; color: #fff; }
+.hero-checker { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.index-nav .nav-links .nav-pricing { color: var(--ink); font-weight: 680; }
+
+#pricing { background: #fff; }
+.pricing-head { max-width: none; margin-left: auto; margin-right: auto; text-align: center; }
+.pricing-head p { margin-bottom: 0; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: 24px; row-gap: 0; align-items: stretch; }
+.plan { display: grid; grid-template-rows: subgrid; grid-row: span 6; min-width: 0; padding: 32px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 20px; box-shadow: var(--shadow); }
+.plan-pro { border: 1px solid var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 20px 44px -24px rgba(29, 78, 216, .45); background: linear-gradient(180deg, #f5f8ff 0%, #fff 240px); }
+.plan-top { min-height: 32px; margin-bottom: 18px; display: flex; align-items: center; }
+.plan-tag { display: inline-flex; align-items: center; min-height: 30px; padding: 3px 12px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); font-size: .82rem; font-weight: 700; line-height: 1.4; }
+.plan-badge { background: var(--accent); color: #fff; }
+.plan h3 { margin: 0 0 8px; font-size: 1.5rem; }
+.plan-desc { margin: 0 0 20px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.plan-price { display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; gap: 4px 10px; margin-bottom: 22px; }
+.plan-amount { color: var(--ink); font-size: 3.4rem; line-height: 1; font-weight: 780; letter-spacing: -.045em; }
+.plan-unit { color: var(--muted); font-size: .95rem; }
+.plan-btn { width: 100%; padding: 10px 16px; line-height: 1.35; }
+.plan-list { list-style: none; padding: 22px 0 0; margin: 26px 0 0; border-top: 1px solid var(--line); display: grid; align-content: start; gap: 13px; font-size: .97rem; line-height: 1.55; }
+.plan-list li { position: relative; min-width: 0; padding-left: 29px; overflow-wrap: anywhere; }
+.plan-list li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 11px; height: 6px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); }
+.plan-list code, .compare code { background: transparent; border: 0; padding: 0; font-size: .9em; overflow-wrap: normal; }
+.pricing-req { margin: 22px 0 0; padding: 14px 20px; border-radius: 12px; background: var(--surface-2); color: var(--ink-2); text-align: center; font-size: .94rem; }
+.pricing-req strong { color: var(--ink); }
+
+.compare-title { margin: 48px 0 18px; font-size: 1.35rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.compare-wrap { width: 100%; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+.compare { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .94rem; line-height: 1.45; }
+.compare .col-feature { width: 28%; }
+.compare th, .compare td { padding: 12px 20px; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.compare thead th { background: var(--surface-2); color: var(--ink); font-size: 1rem; padding-top: 18px; padding-bottom: 18px; }
+.compare thead span { display: block; margin-top: 2px; color: var(--muted); font-size: .86rem; font-weight: 550; }
+.compare tbody th { color: var(--ink); font-weight: 650; }
+.compare .pro-col { background: #f5f8ff; }
+.compare thead .pro-col { background: var(--accent-soft); color: var(--accent-hover); }
+.compare .none { color: var(--muted); }
+.compare tfoot td { border-bottom: 0; padding-top: 18px; padding-bottom: 18px; vertical-align: middle; }
+.compare tfoot .btn { width: 100%; line-height: 1.3; padding: 8px 10px; }
+
+.checker-cta .plans { margin-top: 24px; }
+.checker-cta .plan { box-shadow: none; }
+.checker-cta .plan-pro { box-shadow: 0 0 0 1px var(--accent); }
+.checker-cta-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .95rem; font-weight: 620; }
+
+@media (max-width: 720px) {
+  #pricing { scroll-margin-top: 112px; }
+  #buy { scroll-margin-top: 160px; }
+  .plans { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 18px; }
+  .plan { display: flex; flex-direction: column; grid-row: auto; padding: 24px 20px; border-radius: 16px; }
+  .plan-top { margin-bottom: 14px; }
+  .plan-price { margin-bottom: 18px; }
+  .plan-amount { font-size: 2.9rem; }
+  .plan-list { margin-top: 20px; padding-top: 18px; gap: 11px; }
+  .compare-title { margin-top: 36px; }
+  .compare { font-size: .78rem; line-height: 1.4; }
+  .compare .col-feature { width: 27%; }
+  .compare th, .compare td { padding: 10px 8px; }
+  .compare thead th { font-size: .82rem; padding-top: 12px; padding-bottom: 12px; }
+  .compare thead span { font-size: .76rem; }
+  .compare tfoot td { padding-top: 12px; padding-bottom: 12px; }
+  .compare tfoot .btn { font-size: .76rem; padding: 6px 4px; border-radius: 8px; min-height: 40px; }
+  .pricing-req { text-align: left; padding: 12px 14px; font-size: .88rem; }
+  .checker-body .checker-cta { padding: 0; background: transparent; border: 0; box-shadow: none; }
+  .checker-cta .plan { box-shadow: var(--shadow); }
+  .checker-cta .plan-pro { box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+}
+
+/* Homepage navigation with the additional Pricing link */
+@media (max-width: 600px) {
+  .site-header .index-nav {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+  .index-nav .nav-links { display: contents; }
+  .index-nav > .brand { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; font-size: 1rem; gap: 8px; }
+  .index-nav .nav-links > .btn { grid-column: 2; grid-row: 1; }
+  .index-nav .nav-links > .nav-pricing { grid-column: 1; grid-row: 2; min-height: 30px; display: flex; align-items: center; }
+  .index-nav .nav-links > .nav-checker { grid-column: 2; grid-row: 2; min-height: 30px; display: flex; align-items: center; }
+  .index-nav .nav-links a:not(.btn) { font-size: .92rem; }
+}
+
+code.dim { white-space: nowrap; }
+.plan-list li, .compare th, .compare td { overflow-wrap: break-word; }
+@media (max-width: 600px) {
+  .site-header .index-nav { grid-template-columns: auto 1fr auto; }
+  .index-nav > .brand { grid-column: 1 / 3; }
+  .index-nav .nav-links > .btn { grid-column: 3; }
+  .index-nav .nav-links > .nav-pricing { grid-column: 1; }
+  .index-nav .nav-links > .nav-checker { grid-column: 2 / 4; padding-left: 8px; }
+}
+
+/* Free browser tools and additional developer kits */
+.free-tools { padding: 36px 0 40px; background: var(--surface); scroll-margin-top: 80px; }
+.free-tools-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 20px; }
+.free-tools-head h2 { margin: 0; font-size: clamp(1.4rem, 2.5vw, 1.75rem); }
+.free-tools-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+.tool-card { display: flex; gap: 16px; min-width: 0; padding: 22px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--ink-2); text-decoration: none; transition: border-color .15s, background .15s, box-shadow .15s; }
+.tool-card:hover { background: var(--surface); border-color: var(--accent); color: var(--ink-2); box-shadow: var(--shadow); }
+.tool-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); }
+.tool-icon-teal { background: var(--ok-soft); color: var(--ok); }
+.tool-icon-ink { background: #eef2f7; color: var(--ink); }
+.tool-icon svg { width: 24px; height: 24px; }
+.tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.tool-icon-mcp { background: #eef2ff; color: #3730a3; }
+.kit-card-mcp { border-top-color: #3730a3; }
+.tool-icon-webhook { background: #ecfdf5; color: #047857; }
+.kit-card-webhook { border-top-color: #047857; }
+.bundle-banner { margin: 0 0 28px; padding: 28px 30px; border: 1px solid var(--line-strong); border-top: 4px solid var(--ink); border-radius: var(--radius); background: linear-gradient(180deg, #f8fafc 0%, #fff 100%); box-shadow: var(--shadow); }
+.bundle-banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.bundle-save { font-size: .88rem; font-weight: 700; color: var(--ok); }
+.bundle-banner-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, .9fr); gap: 24px 32px; align-items: center; }
+.bundle-copy h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.2; }
+.bundle-price { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; }
+.bundle-price strong { font-size: 2.5rem; line-height: 1; letter-spacing: -.03em; color: var(--ink); font-weight: 780; }
+.bundle-price span { color: var(--muted); font-size: 1rem; font-weight: 600; }
+.bundle-desc { margin: 0; color: var(--ink-2); font-size: .97rem; line-height: 1.55; }
+.bundle-cta { display: grid; gap: 10px; justify-items: stretch; }
+.bundle-btn { width: 100%; text-align: center; }
+.bundle-cta-note { margin: 0; font-size: .82rem; color: var(--muted); text-align: center; }
+.tool-content { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tool-title { display: block; color: var(--ink); font-size: 1.06rem; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+.tool-desc { display: block; color: var(--muted); font-size: .93rem; line-height: 1.5; margin-bottom: 16px; }
+.tool-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.tool-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-tags .pill { font-size: .76rem; padding: 2px 9px; }
+.tool-open { font-size: .9rem; font-weight: 680; color: var(--accent); white-space: nowrap; }
+
+.more-kits { scroll-margin-top: 80px; }
+.kits-grid { grid-template-rows: auto auto auto; row-gap: 0; }
+.kit-card { min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 3; background: var(--surface); border: 1px solid var(--line-strong); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+.kit-card-ax { border-top-color: var(--ok); }
+.kit-top h3 { font-size: 1.45rem; line-height: 1.25; margin: 14px 0 18px; }
+.kit-price { display: flex; align-items: baseline; gap: 10px; margin: 0 0 16px; }
+.kit-price strong { font-size: 2.6rem; line-height: 1; letter-spacing: -.03em; color: var(--ink); font-weight: 780; }
+.kit-price span { color: var(--muted); font-size: 1rem; font-weight: 600; }
+.kit-desc { color: var(--ink-2); font-size: .97rem; margin: 0 0 20px; }
+.kit-list { border-top: 1px solid var(--line); padding: 8px 0 16px; font-size: .94rem; line-height: 1.5; }
+.kit-list li { padding: 9px 0 9px 30px; border: 0; }
+.kit-list li::before { top: 13px; width: 11px; height: 6px; border-width: 2px; }
+.kit-bottom { display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 18px; }
+.kit-license { margin: 0 0 16px; font-size: .9rem; color: var(--ink-2); line-height: 1.5; }
+.kit-license strong { color: var(--ink); }
+.kit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.kit-actions .btn { padding: 10px 18px; font-size: .94rem; line-height: 1.3; }
+.kit-note { margin: auto 0 0; font-size: .83rem; line-height: 1.5; color: var(--muted); }
+.kits-terms { margin: 24px 0 0; text-align: center; font-size: .93rem; color: var(--muted); }
+
+.nav-extra, .index-nav .nav-links a { white-space: nowrap; }
+@media (min-width: 1040px) {
+ .site-header .index-nav .nav-links { gap: 16px; }
+ .site-header .index-nav .nav-links a:not(.btn) { font-size: .9rem; }
+}
+@media (max-width: 1039px) {
+ .index-nav .nav-links > .nav-extra { display: none; }
+}
+
+@media (max-width: 1040px) {
+ .tools-grid { grid-template-columns: minmax(0, 1fr); }
+ .bundle-banner-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 860px) {
+ .kits-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 20px; }
+ .kit-card { display: flex; flex-direction: column; grid-row: auto; }
+}
+@media (max-width: 720px) {
+ .free-tools { padding: 32px 0; scroll-margin-top: 110px; }
+ .more-kits { scroll-margin-top: 110px; }
+ .tool-card { flex-direction: column; gap: 12px; padding: 18px; }
+ .tool-icon { width: 38px; height: 38px; }
+ .kit-card { padding: 24px 18px; }
+ .kit-top h3 { font-size: 1.3rem; }
+ .kit-actions { flex-direction: column; }
+ .kit-actions .btn { width: 100%; }
+ .bundle-banner { padding: 22px 18px; }
+ .bundle-price strong { font-size: 2.1rem; }
+}
+
+/* Engineering guide pages */
+.guide { padding: 56px 0 72px; }
+.guide-inner { max-width: 860px; }
+.guide h1 { font-size: clamp(1.85rem, 3.8vw, 2.55rem); margin-bottom: .45em; }
+.guide .lead { color: var(--ink-2); font-size: 1.05rem; margin-bottom: 1.2em; }
+.guide .updated { color: var(--muted); font-size: .95rem; margin-bottom: 28px; }
+.guide-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 28px 28px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+.guides-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.guides-list a { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 650; }
+.guides-list a:hover { border-color: var(--accent); color: var(--accent-hover); }
+.guides-list span { display: block; margin-top: 4px; color: var(--muted); font-weight: 500; font-size: .94rem; }
+@media (max-width: 720px) { .guide { padding: 40px 0 56px; } .guide-card { padding: 4px 16px 20px; } }
+
+/* Hub pages: tools.html and bundles.html */
+.hub-hero { padding: 56px 0 40px; background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); border-bottom: 1px solid var(--line); }
+.hub-hero h1 { max-width: 20em; }
+.hub-hero .lead { max-width: 44em; }
+.hub-hero .hero-meta { margin: 16px 0 0; }
+.hub-hero .hero-meta a { font-weight: 620; }
+.hub-section { padding: 56px 0; }
+.hub-section + .hub-section { border-top: 1px solid var(--line); }
+.hub-card { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+.hub-card h3 { margin: 12px 0 8px; font-size: 1.14rem; }
+.hub-card h3 a { color: var(--ink); text-decoration: none; }
+.hub-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.hub-card p { color: var(--muted); font-size: .96rem; margin: 0 0 16px; }
+.hub-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 750; font-size: .9rem; }
+.hub-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; font-size: .92rem; }
+.hub-foot .paid { color: var(--muted); }
+.hub-foot .paid a { font-weight: 620; }
+.hub-foot .tool-open { white-space: nowrap; text-decoration: none; }
+.hub-foot .tool-open:hover { text-decoration: underline; }
+.hub-path { display: inline-block; font-family: var(--mono); font-size: .8rem; color: var(--muted); margin-bottom: 2px; }
+.bundle-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; background: var(--surface); border: 1px solid var(--line-strong); border-left: 4px solid var(--ink); border-radius: var(--radius); padding: 22px 26px; }
+.bundle-strip h2 { font-size: 1.3rem; margin: 0 0 6px; }
+.bundle-strip p { margin: 0; color: var(--muted); }
+.plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.plan { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+.plan h2 { font-size: 1.35rem; margin: 0 0 8px; }
+.plan .plan-sub { margin: 0 0 18px; color: var(--muted); font-size: .97rem; }
+.plan .plan-value { margin: -8px 0 20px; color: var(--ink-2); font-size: .95rem; }
+.plan .plan-value s { color: var(--muted); }
+.plan .btn { width: 100%; }
+.plan-note { margin: 10px 0 0; text-align: center; font-size: .84rem; color: var(--muted); }
+.plan .plan-list { flex: 1; }
+.terms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.hub-note { margin-top: 22px; background: var(--warn-soft); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: 16px 20px; color: #5b4310; }
+.hub-note p { margin: 0 0 .5em; }
+.hub-note p:last-child { margin: 0; }
+.hub-disclaimer { margin-top: 22px; padding: 16px 18px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; color: var(--ink-2); font-size: .93rem; }
+.hub-disclaimer p { margin: 0 0 .6em; }
+.hub-disclaimer p:last-child { margin: 0; }
+@media (max-width: 860px) { .plan-grid, .terms-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .hub-hero { padding: 36px 0 28px; }
+  .hub-section { padding: 44px 0; }
+  .hub-card, .plan { padding: 20px 18px; }
+  .bundle-strip { padding: 20px 18px; }
+  .bundle-strip .btn { width: 100%; }
+  .compare { font-size: .82rem; }
+  .compare th, .compare td { padding: 10px 10px; }
+}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Free Browser Tools and Engineering Guides",
+  "description": "Eight free, client-side developer tools that run in your browser with zero outbound requests, plus five engineering guides.",
+  "url": "https://shipshotkit.asktao.club/tools.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "ShipShotKit",
+    "url": "https://shipshotkit.asktao.club/"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "Free browser tools",
+    "numberOfItems": 8,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "WebApplication",
+          "name": "App Store Connect Metadata and 100 UTF-8 Byte Keywords Checker",
+          "url": "https://shipshotkit.asktao.club/checker.html",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "WebApplication",
+          "name": "n8n Lead Payload, Dedupe and SLA Checker",
+          "url": "https://shipshotkit.asktao.club/n8n-checker.html",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Agent Experience and llms.txt Local Checker",
+          "url": "https://shipshotkit.asktao.club/ax-checker.html",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "WebApplication",
+          "name": "MCP Tool Schema and Security Checker",
+          "url": "https://shipshotkit.asktao.club/mcp-checker.html",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Billing Webhook Signature, Replay and Idempotency Checker",
+          "url": "https://shipshotkit.asktao.club/webhook-checker.html",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "WebApplication",
+          "name": "LLM Prompt Injection, PII Leak and JSON Output Checker",
+          "url": "https://shipshotkit.asktao.club/llm-checker.html",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "item": {
+          "@type": "WebApplication",
+          "name": "API Headers, CORS and OpenAPI Security Checker",
+          "url": "https://shipshotkit.asktao.club/api-checker.html",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "item": {
+          "@type": "WebApplication",
+          "name": "JWT, Session Cookie and OAuth PKCE Checker",
+          "url": "https://shipshotkit.asktao.club/jwt-checker.html",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      }
+    ]
+  },
+  "hasPart": [
+    {
+      "@type": "TechArticle",
+      "headline": "Practical llms.txt and Coding Agent Experience (AX) Guide",
+      "url": "https://shipshotkit.asktao.club/llms-txt-guide.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "24-Point MCP Server Security and Tool-Contract Checklist",
+      "url": "https://shipshotkit.asktao.club/mcp-security-checklist.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Test Stripe and Creem Billing Webhooks Locally (No ngrok)",
+      "url": "https://shipshotkit.asktao.club/billing-webhooks-guide.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Offline LLM Prompt-Injection, PII and JSON CI Testing",
+      "url": "https://shipshotkit.asktao.club/llm-prompt-security-guide.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Offline REST and AI API Security Testing on 127.0.0.1",
+      "url": "https://shipshotkit.asktao.club/api-security-testing-guide.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M10 6.5h4" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/></svg></span>ShipShotKit <small>v1.0.0</small></a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="index.html">Home</a>
+      <a href="tools.html" aria-current="page">Free Tools</a>
+      <a href="bundles.html">Bundles</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hub-hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pill">8 free tools</span><span class="pill pill-ok">Runs in your browser</span><span class="pill">0 outbound requests</span></div>
+    <h1>Free Browser Tools and Engineering Guides</h1>
+    <p class="lead">Eight free, single-page developer tools for app store metadata, lead automation, agent experience, and production security checks. Each one runs entirely on your device, with no login, no upload, and no external scripts. Every tool links to the offline kit that covers the same area in depth.</p>
+    <p class="hero-meta"><a href="bundles.html">Compare $249 &amp; $399 All-Access Bundles</a></p>
+  </div>
+</section>
+
+<section class="hub-section" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Free tools</span>
+      <h2 id="tools-title">All 8 free browser tools</h2>
+      <p>Open a tool, paste or type your input, and read the result. Nothing leaves your browser.</p>
+    </div>
+    <div class="grid-2">
+      <article class="hub-card">
+        <span class="hub-num" aria-hidden="true">1</span>
+        <h3><a href="/checker.html">App Store Connect Metadata and 100 UTF-8 Byte Keywords Checker</a></h3>
+        <span class="hub-path">/checker.html</span>
+        <p>Count App Store name, subtitle, and keyword characters, and check the keywords field against the 100 UTF-8 byte limit before you submit.</p>
+        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">ShipShotKit $49</a> · <a href="https://www.creem.io/product/prod_4TdhuenVfpUHuhpOlAnlPj" rel="noopener">Pro $99</a></span><a class="tool-open" href="/checker.html">Open free tool</a></div>
+      </article>
+      <article class="hub-card">
+        <span class="hub-num" aria-hidden="true">2</span>
+        <h3><a href="/n8n-checker.html">n8n Lead Payload, Dedupe and SLA Checker</a></h3>
+        <span class="hub-path">/n8n-checker.html</span>
+        <p>Paste a sample lead webhook payload to check required fields, duplicate detection keys, and speed-to-lead response timing.</p>
+        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_13IRTaCPYI0dMmJdrEuvC" rel="noopener">n8n Speed-to-Lead Kit $89</a></span><a class="tool-open" href="/n8n-checker.html">Open free tool</a></div>
+      </article>
+      <article class="hub-card">
+        <span class="hub-num" aria-hidden="true">3</span>
+        <h3><a href="/ax-checker.html">Agent Experience and llms.txt Local Checker</a></h3>
+        <span class="hub-path">/ax-checker.html</span>
+        <p>Check one HTML page or an llms.txt file for how coding agents read your site, with a 0 to 100 score and Blocked, Misled, and Slowed findings.</p>
+        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd" rel="noopener">AgentReadyKit $119</a></span><a class="tool-open" href="/ax-checker.html">Open free tool</a></div>
+      </article>
+      <article class="hub-card">
+        <span class="hub-num" aria-hidden="true">4</span>
+        <h3><a href="/mcp-checker.html">MCP Tool Schema and Security Checker</a></h3>
+        <span class="hub-path">/mcp-checker.html</span>
+        <p>Paste an MCP tools/list response or server config to spot leaked secrets, missing tool annotations, and oversized or unsafe schemas.</p>
+        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8" rel="noopener">MCPGuardKit $129</a></span><a class="tool-open" href="/mcp-checker.html">Open free tool</a></div>
+      </article>
+      <article class="hub-card">
+        <span class="hub-num" aria-hidden="true">5</span>
+        <h3><a href="/webhook-checker.html">Billing Webhook Signature, Replay and Idempotency Checker</a></h3>
+        <span class="hub-path">/webhook-checker.html</span>
+        <p>Verify Stripe, Creem, and GitHub style HMAC-SHA256 signatures locally with WebCrypto, and review replay window and idempotency fields.</p>
+        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_4nF4T6mHLC8phcJLUM8KeX" rel="noopener">WebhookGuardKit $139</a></span><a class="tool-open" href="/webhook-checker.html">Open free tool</a></div>
+      </article>
+      <article class="hub-card">
+        <span class="hub-num" aria-hidden="true">6</span>
+        <h3><a href="/llm-checker.html">LLM Prompt Injection, PII Leak and JSON Output Checker</a></h3>
+        <span class="hub-path">/llm-checker.html</span>
+        <p>Scan prompts and model outputs for prompt-injection patterns, exposed personal data, and JSON output that drifts from the expected shape.</p>
+        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_3cnRf0ompPcpsGu9VGNX8Y">LLMGuardKit $149</a></span><a class="tool-open" href="/llm-checker.html">Open free tool</a></div>
+      </article>
+      <article class="hub-card">
+        <span class="hub-num" aria-hidden="true">7</span>
+        <h3><a href="/api-checker.html">API Headers, CORS and OpenAPI Security Checker</a></h3>
+        <span class="hub-path">/api-checker.html</span>
+        <p>Check HTTP security headers, CORS rules, and an OpenAPI document for common API security gaps before release.</p>
+        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_2qTxZgzvTbNTueDs9ij1KI">APIGuardKit $149</a></span><a class="tool-open" href="/api-checker.html">Open free tool</a></div>
+      </article>
+      <article class="hub-card">
+        <span class="hub-num" aria-hidden="true">8</span>
+        <h3><a href="/jwt-checker.html">JWT, Session Cookie and OAuth PKCE Checker</a></h3>
+        <span class="hub-path">/jwt-checker.html</span>
+        <p>Decode JWT headers and payloads, and check session cookie flags and OAuth state and S256 PKCE parameters in your browser.</p>
+        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_2cjM4tZx5YTtrl9uzhMFOY" rel="noopener">AuthGuardKit $149</a></span><a class="tool-open" href="/jwt-checker.html">Open free tool</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="hub-section" id="guides" aria-labelledby="guides-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Engineering guides</span>
+      <h2 id="guides-title">5 engineering guides</h2>
+      <p>Practical, step-by-step guides that pair with the free tools above.</p>
+    </div>
+    <ul class="guides-list">
+      <li><a href="/llms-txt-guide.html">Practical llms.txt and Coding Agent Experience (AX) Guide<span>llms.txt, clean Markdown mirrors, 404 route recovery, and 20 static-site AX checks in CI.</span></a></li>
+      <li><a href="/mcp-security-checklist.html">24-Point MCP Server Security and Tool-Contract Checklist<span>Pre-flight checks for MCP tools/list JSON and mcp.json: leaked secrets, missing annotations, injection, and schema bloat.</span></a></li>
+      <li><a href="/billing-webhooks-guide.html">Test Stripe and Creem Billing Webhooks Locally (No ngrok)<span>Offline HMAC-SHA256 verification, 300-second replay defense, idempotency locks, and local billing tests.</span></a></li>
+      <li><a href="/llm-prompt-security-guide.html">Offline LLM Prompt-Injection, PII and JSON CI Testing<span>Deterministic offline regression tests for prompt injection, PII leaks, JSON drift, and tool-argument guards.</span></a></li>
+      <li><a href="/api-security-testing-guide.html">Offline REST and AI API Security Testing on 127.0.0.1<span>Local tests for auth bypass, wildcard CORS, 429 rate limits, idempotency conflicts, and error leaks.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="hub-section" id="bundles" aria-labelledby="bundles-title">
+  <div class="wrap">
+    <div class="bundle-strip">
+      <div>
+        <h2 id="bundles-title">Need the full offline kits?</h2>
+        <p>The $249 bundle includes 4 launch and growth kits. The $399 Complete Bundle v2 includes all 8 kits, adding 4 production security kits.</p>
+      </div>
+      <a class="btn btn-secondary" href="bundles.html">Compare $249 &amp; $399 All-Access Bundles</a>
+    </div>
+    <div class="hub-disclaimer">
+      <p>The free tools are static, local pre-checks. They help catch common issues, but they do not guarantee correctness, security, or approval by any platform or app store.</p>
+      <p>Independent developer tools. Not affiliated with, endorsed by, or sponsored by Apple, Google, n8n, Stripe, Creem, GitHub, or any AI model provider.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-links">
+      <span>Support: <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></span>
+      <a href="index.html">Home</a>
+      <a href="tools.html">Free Tools</a>
+      <a href="bundles.html">Bundles</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </div>
+    <p class="footer-copy">© 2026 Wang Yongxiang · ShipShotKit</p>
+  </div>
+</footer>
+</body>
+</html>
