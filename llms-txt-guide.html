@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical llms.txt &amp; Coding Agent Experience (AX) Guide</title>
+<meta name="description" content="Step-by-step engineering guide to implementing llms.txt, clean .md mirrors, 404 route recovery, and 20 static-site Agent Experience (AX) checks in CI.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1220'/%3E%3Crect x='7' y='3' width='10' height='18' rx='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M10 6.5h4" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/></svg></span>ShipShotKit <small>v1.0.0</small></a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="index.html">Home</a>
+      <a class="hide-sm" href="mcp-security-checklist.html">MCP Security Checklist</a>
+      <a class="hide-sm" href="llms-txt-guide.html" aria-current="page">llms.txt AX Guide</a>
+      <a class="btn btn-primary btn-sm" href="https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd" rel="noopener">AgentReadyKit — $119</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="guide">
+  <div class="wrap guide-inner">
+    <article class="guide-card">
+      <h1>Practical <code>llms.txt</code> &amp; Coding Agent Experience (AX) Implementation Guide</h1>
+      <p class="updated">Engineering guide · <a href="https://shipshotkit.asktao.club">shipshotkit.asktao.club</a> · Last updated: January 1, 2027</p>
+
+      <p class="lead">Most documentation sites are tested in a desktop browser with JavaScript enabled. When a coding agent (Cursor, Claude Code, Codex, or an automated CLI fetcher) retrieves your raw HTML, it skips visual layout and hits four concrete failure modes: empty client-side SPA shells, high markup-to-text noise, missing <code>/llms.txt</code> entry points, and dead-end <code>404.html</code> pages when a model guesses a URL.</p>
+
+      <p>Fixing Agent Experience (AX) does not require rewriting your frontend framework. You can solve it as a static build step that emits machine-readable artifacts alongside your existing HTML.</p>
+
+      <div class="cta-box">
+        <p>To spot-check a single HTML page or <code>llms.txt</code> file right now with zero network uploads, use our <a href="https://shipshotkit.asktao.club/ax-checker.html">Free Local AX &amp; <code>llms.txt</code> Browser Checker</a> (100% client-side, 0 outbound requests).</p>
+      </div>
+
+      <h2>1. The Three AX Failure Classes</h2>
+      <p>A practical static AX audit groups issues by how severely they disrupt an agent's read loop:</p>
+      <ul>
+        <li><strong><code>Blocked</code> (weight 10)</strong>: Prevents an agent from discovering, reading, or recovering documentation (missing <code>llms.txt</code>, broken links inside <code>llms.txt</code>, missing <code>.md</code> mirrors, empty SPA shells with <code>&lt; 60</code> chars of static text, <code>robots.txt</code> blocking <code>/</code> or <code>/llms.txt</code>, dead-end <code>404.html</code>, or <code>.md</code> mirrors containing raw <code>&lt;script&gt;</code>/<code>&lt;style&gt;</code> tags).</li>
+        <li><strong><code>Misled</code> (weight 5)</strong>: Ambiguous or missing metadata that causes wrong summaries or missed setup steps (missing <code>&lt;title&gt;</code>, missing <code>&lt;meta name="description"&gt;</code>, missing or duplicate <code>&lt;h1&gt;</code>, unreadable quickstart/pricing page, missing <code>llms-full.txt</code>, missing <code>&lt;html lang="..."&gt;</code>, or leftover <code>TODO</code>/<code>Lorem Ipsum</code> placeholders).</li>
+        <li><strong><code>Slowed</code> (weight 2)</strong>: Structural friction that wastes tokens and round-trips (text-to-markup ratio <code>&lt; 12%</code> or inline script/style overhead <code>&gt; 40%</code>, skipped heading levels like <code>&lt;h1&gt;</code> to <code>&lt;h4&gt;</code>, missing <code>&lt;main&gt;</code>/<code>&lt;article&gt;</code> landmark, unfenced code blocks in <code>.md</code> mirrors, missing <code>robots.txt</code>, or dead relative internal links).</li>
+      </ul>
+
+      <h2>2. Step-by-Step Implementation for Static Docs Sites</h2>
+
+      <h3>Step 1: Ship a Valid Root <code>/llms.txt</code> (and <code>/llms-full.txt</code>)</h3>
+      <p>Place <code>/llms.txt</code> at your site root so an agent can map your entire documentation tree in one request. Include an <code># H1</code> title, a short summary line, and valid Markdown links that resolve to real files—ideally pointing to clean <code>.md</code> mirrors:</p>
+      <pre><code># ExampleKit Documentation
+
+&gt; Offline static build tools for engineering teams.
+
+## Core Guides
+- [Quickstart](/docs/quickstart.md): Install, run first check, and wire into CI.
+- [CLI Reference](/docs/cli.md): Flags for --dir, --json, and --strict.
+- [Pricing &amp; License](/pricing.md): Seat counts and refund terms.</code></pre>
+      <p>Also emit a consolidated <code>/llms-full.txt</code> (<code>&gt;= 200</code> characters) combining key documentation pages for agents that prefer a single-fetch context dump.</p>
+
+      <h3>Step 2: Emit Clean Sibling <code>.md</code> Mirrors Without Touching Source HTML</h3>
+      <p>For every primary HTML page (<code>index.html</code>, <code>docs/quickstart.html</code>), generate a clean sibling Markdown file (<code>index.md</code>, <code>docs/quickstart.md</code>) during your build:</p>
+      <ul>
+        <li>Extract core content from <code>&lt;main&gt;</code> or <code>&lt;article&gt;</code> landmarks so navigation chrome and footers are dropped cleanly.</li>
+        <li>Strip all raw <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code> tags.</li>
+        <li>Preserve <code>&lt;pre&gt;</code> code blocks as fenced Markdown blocks so CLI commands and config snippets stay intact.</li>
+      </ul>
+
+      <h3>Step 3: Turn <code>404.html</code> Into a Route-Recovery Page</h3>
+      <p>Coding agents frequently guess paths like <code>/docs</code>, <code>/api</code>, or <code>/pricing.md</code>. Instead of returning a blank "Not Found" page, ensure <code>404.html</code> includes at least two valid internal links to real routes (such as <code>/</code> and <code>/llms.txt</code>) so the agent recovers in one step:</p>
+      <pre><code>&lt;main&gt;
+  &lt;h1&gt;Page Not Found&lt;/h1&gt;
+  &lt;p&gt;Use these verified entry points to locate documentation:&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Home &amp;amp; Overview&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/llms.txt"&gt;Machine-Readable Index (llms.txt)&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/main&gt;</code></pre>
+
+      <h3>Step 4: Verify <code>robots.txt</code> Allows Documentation Paths</h3>
+      <p>Ensure your root <code>/robots.txt</code> does not accidentally disallow <code>/</code>, <code>/docs</code>, or <code>/llms.txt</code> for wildcard or documentation crawlers:</p>
+      <pre><code>User-agent: *
+Allow: /
+Allow: /llms.txt</code></pre>
+
+      <h2>3. Complete 20-Rule Static AX Pre-Flight Reference (<code>AX-01</code> – <code>AX-20</code>)</h2>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th scope="col">Severity</th>
+              <th scope="col">Rule IDs</th>
+              <th scope="col">What Gets Verified</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Blocked (7)</strong></td>
+              <td><code>AX-01</code>, <code>AX-02</code>, <code>AX-03</code>, <code>AX-04</code>, <code>AX-05</code>, <code>AX-06</code>, <code>AX-07</code></td>
+              <td>Root <code>llms.txt</code> present; all relative <code>llms.txt</code> links resolve locally; sibling <code>.md</code> mirror per primary HTML page; static text <code>&gt;= 60</code> chars (no empty SPA shells); <code>robots.txt</code> allows <code>/</code> and <code>/llms.txt</code>; <code>404.html</code> has <code>&gt;= 2</code> valid internal recovery links; <code>.md</code> mirrors contain zero <code>&lt;script&gt;</code>/<code>&lt;style&gt;</code> tags</td>
+            </tr>
+            <tr>
+              <td><strong>Misled (7)</strong></td>
+              <td><code>AX-08</code>, <code>AX-09</code>, <code>AX-10</code>, <code>AX-11</code>, <code>AX-12</code>, <code>AX-13</code>, <code>AX-14</code></td>
+              <td><code>&lt;title&gt;</code> (5–120 chars) on every HTML page; <code>&lt;meta name="description"&gt;</code> (<code>&gt;= 20</code> chars); unique <code>&lt;h1&gt;</code> per primary page; readable quickstart/docs/pricing page (<code>&gt;= 120</code> chars + code/plan details); root <code>llms-full.txt</code> (<code>&gt;= 200</code> chars); <code>&lt;html lang="..."&gt;</code> declared; zero <code>TODO</code>/<code>Lorem Ipsum</code> placeholders</td>
+            </tr>
+            <tr>
+              <td><strong>Slowed (6)</strong></td>
+              <td><code>AX-15</code>, <code>AX-16</code>, <code>AX-17</code>, <code>AX-18</code>, <code>AX-19</code>, <code>AX-20</code></td>
+              <td>Text-to-markup ratio <code>&gt;= 12%</code> and inline script/style <code>&lt; 40%</code>; sequential heading hierarchy (<code>h1 -&gt; h2 -&gt; h3</code>); <code>&lt;main&gt;</code> or <code>&lt;article&gt;</code> landmark; fenced code blocks preserved in <code>.md</code> mirrors; root <code>robots.txt</code> present; zero dead relative internal <code>href</code> links</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Concrete Self-Audit Result (<code>shipshotkit.asktao.club</code>)</h2>
+      <p>When we ran our own 20-rule audit (<code>AgentReadyKit</code>) against an earlier static build of <code>shipshotkit.asktao.club</code> before adding <code>llms.txt</code>, <code>.md</code> mirrors, and route recovery, the site scored <strong><code>45/100</code> with <code>4</code> Blocked findings</strong>. After generating the missing root index, mirrors, and <code>404.html</code> recovery links—without rewriting our existing HTML templates—re-running the same tool moved the score to <strong><code>85/100</code> with <code>0</code> Blocked findings</strong>.</p>
+      <p><em>(Note: This before/after figure is a self-measurement on our own static site using the same <code>AgentReadyKit</code> rule set; it measures local structural readiness, not search traffic or third-party AI citations.)</em></p>
+
+      <h2>Automate All 20 Rules Offline</h2>
+      <ol>
+        <li><strong>Single-page browser check (free, 0 outbound requests)</strong>: Test any HTML page (8 rules) or <code>llms.txt</code> (5 rules) locally in the <a href="https://shipshotkit.asktao.club/ax-checker.html">Free AX &amp; <code>llms.txt</code> Local Checker</a>.</li>
+        <li><strong>Full-folder CLI + generator (<code>AgentReadyKit</code>, $119 one-time)</strong>: Run all 20 rules across your <code>dist/</code> folder with <code>--strict --json</code> in CI, generate <code>llms.txt</code>, <code>llms-full.txt</code>, sibling <code>.md</code> mirrors, and a <code>404-recovery-snippet.html</code> into a separate <code>--out</code> directory without touching source HTML, and export a single-file <code>ax-report.html</code>—100% offline on Node.js 20+ with zero <code>npm install</code>. See <a href="https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd">AgentReadyKit ($119 one-time, 10 seats, 14-day refund)</a>.</li>
+      </ol>
+
+      <h2>Scope &amp; Disclaimer</h2>
+      <div class="disclaimer-box">
+        <p>Implementing <code>llms.txt</code>, clean <code>.md</code> mirrors, and static AX checks makes your documentation cleaner and easier for coding agents to parse, but <strong>does not guarantee AI citations, LLM inclusion, search engine rankings, or traffic</strong>.</p>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-links">
+      <span>Support: <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></span>
+      <a href="index.html">Home</a>
+      <a href="mcp-security-checklist.html">MCP Security Checklist</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </div>
+    <p class="footer-copy">© 2026 Wang Yongxiang · ShipShotKit</p>
+  </div>
+</footer>
+</body>
+</html>

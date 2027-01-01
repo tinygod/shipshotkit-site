@@ -22,6 +22,11 @@ All kits run locally with zero `npm install`. Screenshot kits need local Chrome/
 - [AgentReadyKit](https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd): $119 one-time, 10 seats. Offline AX audit (20 rules) plus generators for `llms.txt`, `llms-full.txt`, `.md` mirrors, and `ax-report.html`. Requires Node.js 20+; zero `npm install`.
 - [MCPGuardKit](https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8): $129 one-time, 10 seats. Offline MCP security & tool-contract auditor (24 rules) with `--strict --json` CI gate, non-destructive `harden` generator, and single-file offline HTML report. Requires Node.js 20+; zero `npm install`.
 
+## Engineering Guides
+
+- [24-Point MCP Server Security & Tool-Contract Checklist](https://shipshotkit.asktao.club/mcp-security-checklist.html): Practical `SEC`/`PERM`/`INJ`/`SCH` pre-flight rules for MCP tools/list JSON and mcp.json, with free local checker and MCPGuardKit links.
+- [Practical llms.txt & Coding Agent Experience (AX) Guide](https://shipshotkit.asktao.club/llms-txt-guide.html): Step-by-step `llms.txt`, `.md` mirrors, 404 recovery, and 20-rule AX reference with free local checker and AgentReadyKit links.
+
 ## Policies & Support
 
 - [Terms of Service & Refund Policy](https://shipshotkit.asktao.club/terms.html): Licenses, seat limits, runtime requirements, and 14-day refund terms for all six products.
