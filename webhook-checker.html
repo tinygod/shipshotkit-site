@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<meta name="color-scheme" content="light">
+<title>Free Local Webhook Signature, Replay &amp; Idempotency Checker</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f7f8fa;--surface:#fff;--surface-2:#f1f3f7;--ink:#0f172a;--ink-2:#334155;--muted:#52607a;--line:#e2e6ee;--line-strong:#cbd3e1;--accent:#1d4ed8;--accent-hover:#1e40af;--accent-soft:#e8efff;--dark:#0b1220;--ok:#0f766e;--ok-soft:#e6f6f3;--crit:#b91c1c;--crit-soft:#fef2f2;--high:#b45309;--high-soft:#fffbeb;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.55;color:var(--ink-2);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{color:var(--ink);line-height:1.18;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(1.75rem,3.4vw,2.65rem);font-weight:750;letter-spacing:-.035em}
+h2{font-size:1.15rem;font-weight:700}
+p{margin:0}
+code,pre,textarea,input{font-family:var(--mono)}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1220px;margin:0 auto;padding:0 24px}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);text-decoration:none;font-size:1rem}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--dark);display:inline-grid;place-items:center;color:#fff;font-family:var(--mono);font-size:.78rem;font-weight:800}
+.back-link{font-size:.88rem;font-weight:600;color:var(--ink-2);text-decoration:none;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.back-link:hover{background:var(--surface-2);color:var(--ink)}
+.privacy-bar{background:var(--ok-soft);border-bottom:1px solid #b6e3db;color:var(--ok);font-size:.84rem;font-weight:600;padding:8px 14px;text-align:center}
+main{padding:28px 0 56px}
+.hero{margin-bottom:22px}
+.hero p{margin-top:8px;color:var(--muted);max-width:820px;font-size:.98rem}
+.workspace{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+.preset-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.presets,.platforms{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:8px;font-size:.84rem;font-weight:650;cursor:pointer;font-family:var(--sans)}
+.btn:hover{background:var(--surface-2)}
+.btn.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn.sm{padding:5px 10px;font-size:.78rem}
+label.fld{display:block;font-size:.78rem;font-weight:700;color:var(--ink);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.04em}
+input.fld-in,textarea{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;font-size:.82rem;line-height:1.5;color:var(--ink);background:#fbfcfe}
+textarea{min-height:230px;resize:vertical;padding:12px 14px}
+.input-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.hint{font-size:.8rem;color:var(--muted)}
+.error-box{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--crit-soft);border:1px solid #fecaca;color:var(--crit);font-size:.86rem;font-weight:500}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.kpi-lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.kpi-val{font-size:1.2rem;font-weight:800;color:var(--ink);margin-top:2px;font-family:var(--mono);word-break:break-word}
+.kpi-val.crit{color:var(--crit)}.kpi-val.ok{color:var(--ok)}.kpi-val.warn{color:var(--high)}
+.check{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:9px;background:#fff}
+.check.bad{border-color:#fecaca;background:var(--crit-soft)}
+.check.good{border-color:#b6e3db;background:var(--ok-soft)}
+.check.warn{border-color:#fde68a;background:var(--high-soft)}
+.check-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.badge{display:inline-block;padding:2px 7px;border-radius:6px;font-size:.72rem;font-weight:750;text-transform:uppercase}
+.b-pass{background:#d1fae5;color:var(--ok)}
+.b-fail{background:#fee2e2;color:var(--crit)}
+.b-warn{background:#fef3c7;color:var(--high)}
+.check h3{font-size:.95rem}
+.check p{font-size:.84rem;color:var(--ink-2);margin-top:3px;word-break:break-word}
+.check code{font-size:.8rem}
+.snippet-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.snippet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+pre.code-out{margin:0;background:var(--dark);color:#e2e8f0;border-radius:10px;padding:12px 14px;font-size:.76rem;line-height:1.5;overflow-x:auto;white-space:pre}
+.cta-card{margin-top:26px;background:var(--dark);color:#f8fafc;border-radius:16px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-card h2{color:#fff;font-size:1.25rem;margin-bottom:6px}
+.cta-meta{color:#cbd5e1;font-size:.9rem}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:12px 20px;border-radius:10px;white-space:nowrap}
+.cta-btn:hover{background:var(--accent-hover)}
+footer{margin-top:22px;font-size:.8rem;color:var(--muted);text-align:center}
+@media(max-width:960px){.workspace{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:0 14px}.card{padding:14px}.kpi-grid{grid-template-columns:1fr}.cta-card{padding:18px}.cta-btn{width:100%;justify-content:center;white-space:normal;text-align:center}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">WG</span>Webhook Signature &amp; Replay Checker</a>
+    <a class="back-link" href="index.html">&larr; All Tools</a>
+  </div>
+</header>
+<div class="privacy-bar">100% Client-Side &middot; Zero Network Requests &middot; Your signing secret &amp; webhook payloads never leave your browser.</div>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Free Local Webhook Signature, Replay &amp; Idempotency Checker</h1>
+    <p>Verify a Stripe, Creem, or GitHub webhook signature with real local HMAC-SHA256, check the 300-second replay window, and confirm the billing idempotency key (<code>id</code> / <code>event_id</code>) before you ship the handler.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="card">
+      <div class="preset-row">
+        <h2>Webhook Input</h2>
+        <div class="presets">
+          <button type="button" class="btn sm" id="preset-valid">Valid Signed Event</button>
+          <button type="button" class="btn sm" id="preset-tampered">Tampered Body / Bad Sig</button>
+          <button type="button" class="btn sm" id="preset-expired">Expired Replay &amp; Missing Idempotency Key</button>
+        </div>
+      </div>
+
+      <div class="preset-row" style="margin-bottom:0">
+        <span class="hint">Platform format</span>
+        <div class="platforms" role="group" aria-label="Platform format">
+          <button type="button" class="btn sm active" data-platform="stripe" id="plat-stripe">Stripe</button>
+          <button type="button" class="btn sm" data-platform="creem" id="plat-creem">Creem</button>
+          <button type="button" class="btn sm" data-platform="github" id="plat-github">GitHub</button>
+        </div>
+      </div>
+
+      <label class="fld" for="secret-input">Signing Secret</label>
+      <input class="fld-in" id="secret-input" spellcheck="false" autocomplete="off" placeholder="demo_local_signing_key_01">
+
+      <label class="fld" for="sig-input">Signature Header</label>
+      <input class="fld-in" id="sig-input" spellcheck="false" autocomplete="off" placeholder="t=...,v1=... or hex digest or sha256=...">
+
+      <label class="fld" for="json-input">Raw JSON Payload</label>
+      <textarea id="json-input" spellcheck="false" aria-label="Raw JSON payload"></textarea>
+
+      <div class="input-actions">
+        <span class="hint" id="engine-label">HMAC engine: detecting&hellip;</span>
+        <button type="button" class="btn sm" id="btn-clear">Clear</button>
+      </div>
+      <div id="error-box" class="error-box" hidden role="alert"></div>
+    </div>
+
+    <div class="card">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-lbl">HMAC Signature</div><div class="kpi-val" id="kpi-hmac">--</div></div>
+        <div class="kpi"><div class="kpi-lbl">Replay Window</div><div class="kpi-val" id="kpi-replay">--</div></div>
+        <div class="kpi"><div class="kpi-lbl">Idempotency Key</div><div class="kpi-val" id="kpi-idem">--</div></div>
+      </div>
+      <div id="checks"></div>
+
+      <div class="snippet-box">
+        <div class="snippet-head">
+          <strong>Zero-dependency Node.js <code>crypto.timingSafeEqual</code> snippet</strong>
+          <button type="button" class="btn sm" id="btn-copy">Copy Snippet</button>
+        </div>
+        <pre class="code-out" id="snippet-code"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-card">
+    <div>
+      <h2>Need 18 Offline Billing Replay Tests &amp; Auto-Guard Middleware?</h2>
+      <div class="cta-meta">18 offline billing replay tests &middot; Auto-Guard Middleware + CI Gate &middot; 10 seats &middot; 14-day refund</div>
+    </div>
+    <a class="cta-btn" href="https://www.creem.io/product/prod_4nF4T6mHLC8phcJLUM8KeX" target="_blank" rel="noopener noreferrer">Get WebhookGuardKit ($139 One-Time) &#8599;</a>
+  </section>
+
+  <footer>Local pre-flight checker for webhook signatures, replay windows, and idempotency keys. Not affiliated with Stripe, Creem, or GitHub. Does not replace a formal security or financial audit.</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var platform = "stripe";
+  var secretEl = document.getElementById("secret-input");
+  var sigEl = document.getElementById("sig-input");
+  var bodyEl = document.getElementById("json-input");
+  var errorBox = document.getElementById("error-box");
+  var checksEl = document.getElementById("checks");
+  var snippetCode = document.getElementById("snippet-code");
+  var copyBtn = document.getElementById("btn-copy");
+  var DEMO_SECRET = "demo_local_signing_key_01";
+  var TOLERANCE = 300;
+  var runSeq = 0;
+
+  function enc(s) { return new TextEncoder().encode(s); }
+  function toHex(buf) {
+    var b = new Uint8Array(buf), out = "";
+    for (var i = 0; i < b.length; i++) out += b[i].toString(16).padStart(2, "0");
+    return out;
+  }
+  function hasSubtle() {
+    return !!(window.crypto && window.crypto.subtle && typeof window.crypto.subtle.importKey === "function");
+  }
+
+  /* Pure-JS SHA-256 + RFC 2104 HMAC-SHA256 fallback for non-secure contexts. */
+  var K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  function sha256Bytes(bytes) {
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var len = bytes.length;
+    var bitLenHi = Math.floor(len / 0x20000000);
+    var bitLenLo = (len << 3) >>> 0;
+    var withPad = len + 1;
+    while (withPad % 64 !== 56) withPad++;
+    var msg = new Uint8Array(withPad + 8);
+    msg.set(bytes);
+    msg[len] = 0x80;
+    var dv = new DataView(msg.buffer);
+    dv.setUint32(msg.length - 8, bitLenHi);
+    dv.setUint32(msg.length - 4, bitLenLo);
+    var W = new Int32Array(64);
+    for (var off = 0; off < msg.length; off += 64) {
+      for (var i = 0; i < 16; i++) W[i] = dv.getInt32(off + i * 4);
+      for (i = 16; i < 64; i++) {
+        var s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+        var s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[i] + W[i]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = new Uint8Array(32);
+    var odv = new DataView(out.buffer);
+    for (i = 0; i < 8; i++) odv.setUint32(i * 4, H[i] >>> 0);
+    return out;
+  }
+  function hmacJs(secret, message) {
+    var key = enc(secret);
+    if (key.length > 64) key = sha256Bytes(key);
+    var k = new Uint8Array(64);
+    k.set(key);
+    var ipad = new Uint8Array(64), opad = new Uint8Array(64);
+    for (var i = 0; i < 64; i++) { ipad[i] = k[i] ^ 0x36; opad[i] = k[i] ^ 0x5c; }
+    var msg = enc(message);
+    var inner = new Uint8Array(64 + msg.length);
+    inner.set(ipad); inner.set(msg, 64);
+    var innerHash = sha256Bytes(inner);
+    var outer = new Uint8Array(96);
+    outer.set(opad); outer.set(innerHash, 64);
+    return toHex(sha256Bytes(outer));
+  }
+  async function hmacHex(secret, message) {
+    if (hasSubtle()) {
+      try {
+        var key = await crypto.subtle.importKey("raw", enc(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+        var sig = await crypto.subtle.sign("HMAC", key, enc(message));
+        return { hex: toHex(sig), engine: "crypto.subtle" };
+      } catch (e) { /* fall through */ }
+    }
+    return { hex: hmacJs(secret, message), engine: "pure-js RFC 2104" };
+  }
+
+  function parseStripeHeader(header) {
+    var t = null, v1 = [];
+    String(header || "").split(",").forEach(function (part) {
+      var idx = part.indexOf("=");
+      if (idx === -1) return;
+      var k = part.slice(0, idx).trim();
+      var v = part.slice(idx + 1).trim();
+      if (k === "t") t = v;
+      if (k === "v1") v1.push(v);
+    });
+    return { t: t, v1: v1 };
+  }
+
+  function signedMessage(plat, rawBody, ts) {
+    if (plat === "stripe") return String(ts) + "." + rawBody;
+    return rawBody;
+  }
+
+  function payloadTimestamp(obj) {
+    var keys = ["event_ts", "created", "timestamp", "created_at"];
+    for (var i = 0; i < keys.length; i++) {
+      if (obj && obj[keys[i]] !== undefined && obj[keys[i]] !== null && obj[keys[i]] !== "") {
+        var n = Number(obj[keys[i]]);
+        if (Number.isFinite(n)) {
+          if (n > 1e12) n = Math.floor(n / 1000);
+          return { ts: n, source: keys[i] };
+        }
+        var parsed = Date.parse(String(obj[keys[i]]));
+        if (Number.isFinite(parsed)) return { ts: Math.floor(parsed / 1000), source: keys[i] };
+      }
+    }
+    return null;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function setKpi(id, text, cls) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = "kpi-val" + (cls ? " " + cls : "");
+  }
+
+  function checkCard(kind, badge, title, detail) {
+    var cls = kind === "pass" ? "good" : kind === "fail" ? "bad" : "warn";
+    var bcls = kind === "pass" ? "b-pass" : kind === "fail" ? "b-fail" : "b-warn";
+    return '<div class="check ' + cls + '"><div class="check-top"><span class="badge ' + bcls + '">' + badge + '</span><h3>' + esc(title) + '</h3></div><p>' + detail + '</p></div>';
+  }
+
+  function snippetFor(plat) {
+    var headerName = plat === "stripe" ? "stripe-signature" : plat === "creem" ? "creem-signature" : "x-hub-signature-256";
+    var lines = [
+      'import crypto from "node:crypto";',
+      "",
+      "// Zero-dependency " + plat + " webhook verification (Node.js 20+).",
+      "// Compare digests with crypto.timingSafeEqual; never use === on signatures.",
+      "function timingSafeHexEqual(expectedHex, providedHex) {",
+      "  if (!/^[0-9a-f]+$/i.test(expectedHex) || !/^[0-9a-f]+$/i.test(providedHex)) return false;",
+      "  if (expectedHex.length !== providedHex.length) return false;",
+      "  const a = Buffer.from(expectedHex.toLowerCase(), \"hex\");",
+      "  const b = Buffer.from(providedHex.toLowerCase(), \"hex\");",
+      "  return a.length === b.length && crypto.timingSafeEqual(a, b);",
+      "}",
+      ""
+    ];
+    if (plat === "stripe") {
+      lines.push(
+        "export function verifyStripe(rawBody, signatureHeader, secret, toleranceSec = 300) {",
+        "  const parts = Object.create(null);",
+        "  const v1 = [];",
+        '  for (const item of String(signatureHeader || "").split(",")) {',
+        '    const i = item.indexOf("=");',
+        "    if (i === -1) continue;",
+        "    const k = item.slice(0, i).trim();",
+        "    const v = item.slice(i + 1).trim();",
+        '    if (k === "v1") v1.push(v); else parts[k] = v;',
+        "  }",
+        "  const ts = Number(parts.t);",
+        "  if (!Number.isFinite(ts) || v1.length === 0) return false;",
+        "  if (Math.abs(Math.floor(Date.now() / 1000) - ts) > toleranceSec) return false;",
+        '  const expected = crypto.createHmac("sha256", secret).update(ts + "." + rawBody, "utf8").digest("hex");',
+        "  return v1.some((sig) => timingSafeHexEqual(expected, sig));",
+        "}"
+      );
+    } else {
+      lines.push(
+        "export function verify" + (plat === "creem" ? "Creem" : "GitHub") + "(rawBody, signatureHeader, secret) {",
+        '  let provided = String(signatureHeader || "").trim();'
+      );
+      if (plat === "github") {
+        lines.push(
+          '  if (!provided.startsWith("sha256=")) return false;',
+          '  provided = provided.slice("sha256=".length);'
+        );
+      }
+      lines.push(
+        '  const expected = crypto.createHmac("sha256", secret).update(rawBody, "utf8").digest("hex");',
+        "  return timingSafeHexEqual(expected, provided);",
+        "}"
+      );
+    }
+    lines.push("", "// Header to read: " + headerName);
+    return lines.join("\n");
+  }
+
+  function showError(msg) {
+    errorBox.hidden = false;
+    errorBox.textContent = msg;
+  }
+  function clearError() {
+    errorBox.hidden = true;
+    errorBox.textContent = "";
+  }
+
+  async function analyze() {
+    var seq = ++runSeq;
+    var rawBody = bodyEl.value;
+    var secret = secretEl.value;
+    var header = sigEl.value.trim();
+    snippetCode.textContent = snippetFor(platform);
+
+    if (!rawBody.trim() && !secret && !header) {
+      clearError();
+      checksEl.innerHTML = checkCard("warn", "Idle", "Waiting for input", "Choose a preset or paste a signing secret, signature header, and raw JSON payload.");
+      setKpi("kpi-hmac", "--");
+      setKpi("kpi-replay", "--");
+      setKpi("kpi-idem", "--");
+      return;
+    }
+
+    var payload = null;
+    var jsonError = null;
+    if (!rawBody.trim()) {
+      jsonError = "Raw JSON payload is empty. Paste the exact raw request body that was signed.";
+    } else {
+      try {
+        payload = JSON.parse(rawBody);
+      } catch (e) {
+        jsonError = "Invalid JSON: " + e.message + ". The signature can still be checked against the raw text, but idempotency and billing fields need valid JSON.";
+      }
+    }
+
+    var cards = [];
+    var engine = "";
+
+    // HMAC
+    var provided = "";
+    var tsForSig = null;
+    var sigProblem = "";
+    if (platform === "stripe") {
+      var parsed = parseStripeHeader(header);
+      tsForSig = parsed.t;
+      provided = parsed.v1[0] || "";
+      if (!header) sigProblem = "Signature header is empty. Stripe sends stripe-signature as t=...,v1=...";
+      else if (!parsed.t || parsed.v1.length === 0) sigProblem = "Stripe signature header is malformed. Expected t=<unix>,v1=<hex>.";
+    } else if (platform === "creem") {
+      provided = header;
+      if (!header) sigProblem = "Signature header is empty. Creem sends creem-signature as a hex HMAC-SHA256 digest.";
+    } else {
+      if (!header) sigProblem = "Signature header is empty. GitHub sends x-hub-signature-256 as sha256=<hex>.";
+      else if (!/^sha256=/i.test(header)) sigProblem = "GitHub signature header is malformed. Expected sha256=<hex>.";
+      else provided = header.slice(7).trim();
+    }
+
+    var hmacKind = "fail";
+    var hmacLabel = "FAIL";
+    var hmacDetail = "";
+    if (!secret) {
+      sigProblem = sigProblem || "Signing secret is empty.";
+    }
+    if (sigProblem) {
+      hmacDetail = esc(sigProblem);
+      setKpi("kpi-hmac", "Missing", "warn");
+      hmacKind = "warn";
+      hmacLabel = "Check";
+    } else {
+      var msg = signedMessage(platform, rawBody, tsForSig);
+      var res = await hmacHex(secret, msg);
+      if (seq !== runSeq) return;
+      engine = res.engine;
+      document.getElementById("engine-label").textContent = "HMAC engine: " + engine + " (local only)";
+      var expected = res.hex;
+      var providedNorm = provided.toLowerCase();
+      var match = expected.length === providedNorm.length && expected === providedNorm;
+      // constant-time style compare for display consistency
+      if (expected.length === providedNorm.length) {
+        var diff = 0;
+        for (var i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ providedNorm.charCodeAt(i);
+        match = diff === 0;
+      } else {
+        match = false;
+      }
+      if (match) {
+        hmacKind = "pass";
+        hmacLabel = "Match";
+        setKpi("kpi-hmac", "Match", "ok");
+        hmacDetail = "Expected digest prefix <code>" + esc(expected.slice(0, 16)) + "</code> equals provided prefix <code>" + esc(providedNorm.slice(0, 16)) + "</code>.";
+      } else {
+        hmacKind = "fail";
+        hmacLabel = "Mismatch";
+        setKpi("kpi-hmac", "Mismatch", "crit");
+        hmacDetail = "Expected digest prefix <code>" + esc(expected.slice(0, 16)) + "</code> vs provided prefix <code>" + esc((providedNorm || "(none)").slice(0, 16)) + "</code>. Reject this delivery.";
+      }
+    }
+    cards.push(checkCard(hmacKind, hmacLabel, "HMAC-SHA256 signature", hmacDetail));
+
+    // Replay window
+    var now = Math.floor(Date.now() / 1000);
+    var tsInfo = null;
+    if (platform === "stripe") {
+      var n = Number(tsForSig);
+      if (tsForSig !== null && tsForSig !== "" && Number.isFinite(n)) tsInfo = { ts: n, source: "signature t=" };
+    } else if (payload && typeof payload === "object" && !Array.isArray(payload)) {
+      tsInfo = payloadTimestamp(payload);
+    }
+    if (!tsInfo) {
+      setKpi("kpi-replay", "No timestamp", "warn");
+      cards.push(checkCard("warn", "Check", "300s replay window", platform === "stripe"
+        ? "No usable <code>t=</code> timestamp in the Stripe signature header."
+        : "No timestamp found in the payload (<code>event_ts</code>, <code>created</code>, or <code>timestamp</code>)."));
+    } else {
+      var age = Math.abs(now - tsInfo.ts);
+      if (age <= TOLERANCE) {
+        setKpi("kpi-replay", age + "s", "ok");
+        cards.push(checkCard("pass", "Pass", "300s replay window", "Timestamp from <code>" + esc(tsInfo.source) + "</code> is " + age + "s old (limit 300s)."));
+      } else {
+        setKpi("kpi-replay", age + "s", "crit");
+        cards.push(checkCard("fail", "Expired", "300s replay window", "Timestamp from <code>" + esc(tsInfo.source) + "</code> is " + age + "s old, outside the 300s tolerance. Reject as a replay."));
+      }
+    }
+
+    // Idempotency + required billing fields
+    if (jsonError) {
+      showError(jsonError);
+      setKpi("kpi-idem", "Invalid JSON", "crit");
+      cards.push(checkCard("fail", "Fail", "Idempotency key & billing fields", "Payload is not valid JSON, so <code>id</code> / <code>event_id</code> and required billing fields cannot be read."));
+    } else {
+      clearError();
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+        setKpi("kpi-idem", "Not an object", "crit");
+        cards.push(checkCard("fail", "Fail", "Idempotency key & billing fields", "Payload must be a JSON object."));
+      } else {
+        var idVal = payload.event_id || payload.id;
+        var hasId = typeof idVal === "string" ? idVal.trim().length > 0 : (typeof idVal === "number");
+        var hasType = typeof payload.type === "string" && payload.type.trim().length > 0;
+        var bits = [];
+        if (hasId) bits.push("Idempotency key <code>" + esc(String(idVal)) + "</code> found (" + (payload.event_id ? "event_id" : "id") + ").");
+        else bits.push("Missing idempotency key: neither <code>id</code> nor <code>event_id</code> is present.");
+        if (hasType) bits.push("Required billing field <code>type</code> = <code>" + esc(payload.type) + "</code>.");
+        else bits.push("Missing required billing field <code>type</code>.");
+        if (hasId && hasType) {
+          setKpi("kpi-idem", "Present", "ok");
+          cards.push(checkCard("pass", "Pass", "Idempotency key & billing fields", bits.join(" ")));
+        } else {
+          setKpi("kpi-idem", hasId ? "Missing type" : "Missing", "crit");
+          cards.push(checkCard("fail", "Fail", "Idempotency key & billing fields", bits.join(" ")));
+        }
+      }
+    }
+
+    if (seq !== runSeq) return;
+    checksEl.innerHTML = cards.join("");
+  }
+
+  function setPlatform(p) {
+    platform = p;
+    document.querySelectorAll(".platforms .btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-platform") === p);
+    });
+  }
+
+  function demoPayload(extra) {
+    var obj = {
+      id: "evt_demo_local_0001",
+      type: "checkout.completed",
+      event_ts: Math.floor(Date.now() / 1000),
+      data: { customer_id: "cus_demo_local_01", credits: 100 }
+    };
+    if (extra) Object.keys(extra).forEach(function (k) {
+      if (extra[k] === undefined) delete obj[k];
+      else obj[k] = extra[k];
+    });
+    return JSON.stringify(obj, null, 2);
+  }
+
+  async function signFor(plat, secret, rawBody, ts) {
+    var res = await hmacHex(secret, signedMessage(plat, rawBody, ts));
+    if (plat === "stripe") return "t=" + ts + ",v1=" + res.hex;
+    if (plat === "github") return "sha256=" + res.hex;
+    return res.hex;
+  }
+
+  async function applyPreset(kind, btn) {
+    document.querySelectorAll(".presets .btn").forEach(function (b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    var now = Math.floor(Date.now() / 1000);
+    secretEl.value = DEMO_SECRET;
+    if (kind === "valid") {
+      var body = demoPayload({ event_ts: now });
+      bodyEl.value = body;
+      sigEl.value = await signFor(platform, DEMO_SECRET, body, now);
+    } else if (kind === "tampered") {
+      var original = demoPayload({ event_ts: now });
+      var goodSig = await signFor(platform, DEMO_SECRET, original, now);
+      var tampered = demoPayload({ event_ts: now, data: { customer_id: "cus_demo_local_01", credits: 999 } });
+      bodyEl.value = tampered;
+      sigEl.value = goodSig;
+    } else {
+      var oldTs = now - 3600;
+      var expired = demoPayload({ id: undefined, event_ts: oldTs });
+      bodyEl.value = expired;
+      sigEl.value = await signFor(platform, DEMO_SECRET, expired, oldTs);
+    }
+    await analyze();
+  }
+
+  document.getElementById("preset-valid").addEventListener("click", function (e) { applyPreset("valid", e.currentTarget); });
+  document.getElementById("preset-tampered").addEventListener("click", function (e) { applyPreset("tampered", e.currentTarget); });
+  document.getElementById("preset-expired").addEventListener("click", function (e) { applyPreset("expired", e.currentTarget); });
+  document.querySelectorAll(".platforms .btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setPlatform(b.getAttribute("data-platform"));
+      var active = document.querySelector(".presets .btn.active");
+      if (active) active.click();
+      else analyze();
+    });
+  });
+  [secretEl, sigEl, bodyEl].forEach(function (el) {
+    el.addEventListener("input", function () {
+      document.querySelectorAll(".presets .btn").forEach(function (b) { b.classList.remove("active"); });
+      analyze();
+    });
+  });
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    document.querySelectorAll(".presets .btn").forEach(function (b) { b.classList.remove("active"); });
+    secretEl.value = "";
+    sigEl.value = "";
+    bodyEl.value = "";
+    analyze();
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = snippetCode.textContent || "";
+    var copied = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      copied = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+    if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+    copyBtn.textContent = "Copied";
+    setTimeout(function () { copyBtn.textContent = "Copy Snippet"; }, 1400);
+  });
+
+  document.getElementById("engine-label").textContent = hasSubtle()
+    ? "HMAC engine: crypto.subtle (local only)"
+    : "HMAC engine: pure-js RFC 2104 fallback (local only)";
+  applyPreset("valid", document.getElementById("preset-valid"));
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # ShipShotKit & Indie Dev AI Automation Kits
 
-> Six offline, zero-dependency Node.js 20+ local developer kits (screenshot/pre-flight CLIs, n8n speed-to-lead workflows, website AX audit/generator, and MCP security/tool-contract audit) plus four free in-browser tools at https://shipshotkit.asktao.club/. One-time Creem purchases, no subscription, 14-day refund if a kit fails to run as documented.
+> Seven offline, zero-dependency Node.js 20+ local developer kits (screenshot/pre-flight CLIs, n8n speed-to-lead workflows, website AX audit/generator, MCP security/tool-contract audit, and billing webhook replay/idempotency defense) plus five free in-browser tools at https://shipshotkit.asktao.club/. One-time Creem purchases, no subscription, 14-day refund if a kit fails to run as documented.
 
 Base URL: https://shipshotkit.asktao.club/
 
@@ -12,6 +12,7 @@ All kits run locally with zero `npm install`. Screenshot kits need local Chrome/
 - [n8n Webhook Payload & Lead Dedupe Checker](/n8n-checker.html): Client-side webhook payload, duplicate-lead, and speed-to-lead risk checks with zero network requests.
 - [Website & llms.txt AX Checker](/ax-checker.html): Offline in-browser audit of static HTML and llms.txt agent-experience signals; funnels to AgentReadyKit.
 - [MCP Tool-Contract & mcp.json Checker](/mcp-checker.html): Catches leaked secrets, missing write-tool annotations, tool poisoning phrases, and token bloat in-browser with 0 network requests; funnels to MCPGuardKit.
+- [Billing Webhook Signature & Payload Checker](/webhook-checker.html): Local `crypto.subtle` HMAC-SHA256 verification for Stripe, Creem & GitHub webhooks with 0 network requests; funnels to WebhookGuardKit.
 
 ## Paid Offline Developer Kits (One-Time Purchase, 14-Day Refund)
 
@@ -21,6 +22,7 @@ All kits run locally with zero `npm install`. Screenshot kits need local Chrome/
 - [n8n B2B Speed-to-Lead & Outbound Starter Kit](https://www.creem.io/product/prod_13IRTaCPYI0dMmJdrEuvC): $89 one-time, 10 seats. Four import-ready n8n workflows with dedupe, A/B/C scoring, human-in-the-loop approval, and an offline Node.js 20+ simulator. Requires n8n Self-Hosted or Cloud plus Node.js 20+; zero `npm install`.
 - [AgentReadyKit](https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd): $119 one-time, 10 seats. Offline AX audit (20 rules) plus generators for `llms.txt`, `llms-full.txt`, `.md` mirrors, and `ax-report.html`. Requires Node.js 20+; zero `npm install`.
 - [MCPGuardKit](https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8): $129 one-time, 10 seats. Offline MCP security & tool-contract auditor (24 rules) with `--strict --json` CI gate, non-destructive `harden` generator, and single-file offline HTML report. Requires Node.js 20+; zero `npm install`.
+- [WebhookGuardKit](https://www.creem.io/product/prod_4nF4T6mHLC8phcJLUM8KeX): $139 one-time, 10 seats. Replays 18 deterministic billing disaster scenarios (Stripe / Creem / GitHub HMAC-SHA256, 300s replay window, idempotency races, out-of-order state) over local 127.0.0.1 loopback and generates zero-dependency guard middleware (`crypto.timingSafeEqual`). Requires Node.js 20+; zero `npm install`.
 
 ## Engineering Guides
 
@@ -29,6 +31,6 @@ All kits run locally with zero `npm install`. Screenshot kits need local Chrome/
 
 ## Policies & Support
 
-- [Terms of Service & Refund Policy](https://shipshotkit.asktao.club/terms.html): Licenses, seat limits, runtime requirements, and 14-day refund terms for all six products.
+- [Terms of Service & Refund Policy](https://shipshotkit.asktao.club/terms.html): Licenses, seat limits, runtime requirements, and 14-day refund terms for all seven products.
 - [Support email](mailto:wang.yorick@gmail.com): wang.yorick@gmail.com for product support and refund requests.
 - [Full agent reference](/llms-full.txt): Expanded Markdown product breakdowns, requirements, Creem URLs, and policy details.
