@@ -1,6 +1,6 @@
 # ShipShotKit & Indie Dev AI Automation Kits — Full Reference
 
-> Expanded Markdown reference for agents and developers covering the seven offline Node.js 20+ kits sold at https://shipshotkit.asktao.club/, the five free zero-network-request browser tools, exact Creem product URLs, runtime requirements, and refund/license terms.
+> Expanded Markdown reference for agents and developers covering the eleven paid products sold at https://shipshotkit.asktao.club/ (nine standalone Node.js 20+ kits and two bundles), the eight free zero-network-request browser tools, five English engineering guides, exact Creem product URLs, runtime requirements, and refund/license terms.
 
 Base URL: https://shipshotkit.asktao.club/
 
@@ -8,12 +8,14 @@ Site: https://shipshotkit.asktao.club/
 Support: wang.yorick@gmail.com
 Merchant of Record: Creem (checkout, billing, and sales tax/VAT)
 Last updated: 2027-01-01
+Free tools and guides directory: https://shipshotkit.asktao.club/tools.html
+Bundle comparison: https://shipshotkit.asktao.club/bundles.html
 
 ## Summary
 
-ShipShotKit is a product hub for indie developers and AI automation builders. It sells seven downloadable, one-time-purchase kits that run locally with zero `npm install`, and hosts five free in-browser tools that perform checks without network requests or uploads.
+ShipShotKit is a product hub for indie developers and AI automation builders. It sells eleven downloadable, one-time-purchase products (nine standalone kits and two bundles) that run locally with zero `npm install`, and hosts eight free in-browser tools that perform checks without network requests or uploads.
 
-The seven paid products are:
+The eleven paid products are:
 
 1. Indie Dev & AI Automation All-Access Bundle — $249 one-time ($356 value / Save $107), 10 seats
 2. ShipShotKit — $49 one-time, 5 seats
@@ -22,12 +24,16 @@ The seven paid products are:
 5. AgentReadyKit — $119 one-time, 10 seats
 6. MCPGuardKit — $129 one-time, 10 seats
 7. WebhookGuardKit — $139 one-time, 10 seats
+8. LLMGuardKit — $149 one-time, 10 seats
+9. APIGuardKit — $149 one-time, 10 seats
+10. Complete Indie & AI Engineering All-Access Bundle v2 — $399 one-time ($922 value / Save $523), 10 seats
+11. AuthGuardKit — $149 one-time, 10 seats
 
 There is no subscription. Each purchase is delivered as an instant ZIP download after Creem checkout.
 
 ## Free Browser Tools (Zero Network Requests)
 
-All five tools run 100% client-side. No installation, account, or upload is required.
+All eight tools run 100% client-side. No installation, account, or upload is required.
 
 ### App Store Connect Character & Keywords Checker
 
@@ -64,6 +70,27 @@ All five tools run 100% client-side. No installation, account, or upload is requ
 - Purpose: Local `crypto.subtle` HMAC-SHA256 verification for Stripe, Creem, and GitHub webhooks, plus 300s replay-window and idempotency-key checks.
 - Behavior: Fully offline in the browser with 0 network requests; funnels to WebhookGuardKit ($139).
 - Related paid kit: WebhookGuardKit
+
+### LLM Prompt Injection, PII Leak & JSON Output Checker
+
+- URL: https://shipshotkit.asktao.club/llm-checker.html
+- Purpose: Check prompts and model JSON output for prompt injection, canary leaks, PII, API keys, and schema drift.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: LLMGuardKit ($149)
+
+### API Security Headers, CORS & OpenAPI Checker
+
+- URL: https://shipshotkit.asktao.club/api-checker.html
+- Purpose: Inspect HTTP response headers, CORS rules, and OpenAPI 3.x specifications for API security gaps.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: APIGuardKit ($149)
+
+### JWT, Session Cookie & OAuth PKCE Checker
+
+- URL: https://shipshotkit.asktao.club/jwt-checker.html
+- Purpose: Decode JWTs and inspect session cookie flags and OAuth PKCE parameters without uploading them.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: AuthGuardKit ($149)
 
 ## Paid Offline Developer Kits
 
@@ -186,6 +213,74 @@ All five tools run 100% client-side. No installation, account, or upload is requ
 - Refund: 14-day refund via wang.yorick@gmail.com if WebhookGuardKit fails to run on Node.js 20+ following `README.md` and the issue cannot be fixed
 - Disclaimer: Local testing and defensive toolkit. Does not guarantee zero vulnerabilities, does not prevent all billing fraud, does not replace formal security/financial/compliance audits, and is not affiliated with Stripe, Creem, or GitHub
 
+### LLMGuardKit — Local Prompt-Injection, PII & JSON Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_3cnRf0ompPcpsGu9VGNX8Y
+- Delivery: `llmguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - Prompt injection, system-prompt leaks, PII, JSON schema, and tool-argument checks
+  - Non-destructive guard generator, GitHub Actions CI gate, and offline HTML report
+  - Zero model API cost and no API keys required
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/llm-checker.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if LLMGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### APIGuardKit — Local REST API Security Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_2qTxZgzvTbNTueDs9ij1KI
+- Delivery: `apiguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - Authorization, CORS, security headers, rate limits, and idempotency checks
+  - Non-destructive middleware generator, GitHub Actions CI gate, and offline reports
+  - Runs against local loopback servers only
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/api-checker.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if APIGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### Complete Indie & AI Engineering All-Access Bundle v2
+
+- Price: $399 USD one-time ($922 value / Save $523)
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_3cqwCsUDyAYl5RzEKKleso
+- Delivery: `complete-indie-ai-bundle-v2.0.0.zip`
+- Includes: ShipShotKit v1.0.0 + ShipShotKit Pro v1.0.0 + n8n B2B Speed-to-Lead & Outbound Starter Kit v1.0.0 + AgentReadyKit v1.0.0 + MCPGuardKit v1.0.0 + WebhookGuardKit v1.0.0 + LLMGuardKit v1.0.0 + APIGuardKit v1.0.0
+- Bundle extras: unified verification with `node verify-all.mjs --parallel`
+- Scope: Fixed eight-kit v2.0.0 package; AuthGuardKit is sold separately. Does not include unannounced future products
+- Comparison: https://shipshotkit.asktao.club/bundles.html
+- Requirements: Node.js 20+; local Google Chrome / Chromium for screenshot kits; n8n Self-Hosted or n8n Cloud to import workflows; zero `npm install`
+- License: 10-seat commercial license for unlimited own and client projects; the bundle seat limit supersedes lower seat limits in individual included kits
+- Refund: 14-day fix or refund via wang.yorick@gmail.com if any kit fails to run under its documented prerequisites
+
+### AuthGuardKit — Local JWT, Session Cookie & OAuth PKCE Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_2cjM4tZx5YTtrl9uzhMFOY
+- Delivery: `authguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - JWT signatures and claims, session cookie flags, and OAuth PKCE callbacks
+  - Multi-tenant and role-based access control checks
+  - Non-destructive authentication and authorization guard generator
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/jwt-checker.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if AuthGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
 ## Exact Creem Product URLs
 
 - All-Access Bundle: https://www.creem.io/product/prod_3uZBcV4cPJKgFbhtuFsrzS
@@ -195,6 +290,11 @@ All five tools run 100% client-side. No installation, account, or upload is requ
 - AgentReadyKit: https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd
 - MCPGuardKit: https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8
 - WebhookGuardKit: https://www.creem.io/product/prod_4nF4T6mHLC8phcJLUM8KeX
+
+- LLMGuardKit: https://www.creem.io/product/prod_3cnRf0ompPcpsGu9VGNX8Y
+- APIGuardKit: https://www.creem.io/product/prod_2qTxZgzvTbNTueDs9ij1KI
+- Complete Indie & AI Engineering All-Access Bundle v2: https://www.creem.io/product/prod_3cqwCsUDyAYl5RzEKKleso
+- AuthGuardKit: https://www.creem.io/product/prod_2cjM4tZx5YTtrl9uzhMFOY
 
 ## Shared Runtime Notes
 
@@ -206,14 +306,14 @@ All five tools run 100% client-side. No installation, account, or upload is requ
 
 ## License Restrictions (All Products)
 
-- Do not resell, sublicense, share, publish, or otherwise redistribute any of the seven products themselves, in whole or in part, original or modified.
+- Do not resell, sublicense, share, publish, or otherwise redistribute any of the eleven products themselves, in whole or in part, original or modified.
 - Do not upload any source package to a public repository or file-sharing site.
 - Do not share a license beyond the seat limit of the product purchased.
 - Generated outputs (screenshots, previews, deployed workflows, audit reports, generated markdown, guard middleware) may be used and delivered under the license of the purchased product.
 
 ## 14-Day Refund Policy
 
-All seven products include a 14-day refund policy. Contact wang.yorick@gmail.com within 14 days of purchase and include order details, product purchased, Node.js version, operating system, and command output or error message.
+All eleven products include a 14-day refund policy. Contact wang.yorick@gmail.com within 14 days of purchase and include order details, product purchased, Node.js version, operating system, and command output or error message.
 
 Refund applies when:
 
@@ -222,6 +322,7 @@ Refund applies when:
 - AgentReadyKit fails to run on Node.js 20+ as documented
 - MCPGuardKit fails to run on Node.js 20+ as documented
 - WebhookGuardKit fails to run on Node.js 20+ as documented
+- LLMGuardKit, APIGuardKit, or AuthGuardKit fails to run on Node.js 20+ as documented
 - All-Access Bundle kits or unified `npm run verify` fail as documented and support cannot resolve the issue
 
 ## Engineering Guides
@@ -230,6 +331,18 @@ Refund applies when:
   Practical 24-rule pre-flight checklist (`SEC-01`–`SEC-06`, `PERM-01`–`PERM-06`, `INJ-01`–`INJ-06`, `SCH-01`–`SCH-06`) for auditing MCP tools/list JSON and mcp.json. Links the free local MCP checker and MCPGuardKit ($129).
 - Practical llms.txt & Coding Agent Experience (AX) Guide: https://shipshotkit.asktao.club/llms-txt-guide.html
   Step-by-step guide for root `llms.txt` / `llms-full.txt`, clean `.md` mirrors, 404 route recovery, robots allowances, and the 20-rule AX reference (`AX-01`–`AX-20`). Includes the self-audit note (`45/100 → 85/100`, Blocked `4 → 0`) plus free AX checker and AgentReadyKit ($119) links.
+
+- Test Stripe & Creem Billing Webhooks Locally (No ngrok): https://shipshotkit.asktao.club/billing-webhooks-guide.html
+  Offline HMAC-SHA256 verification, 300-second replay defense, idempotency locks, and 18 local 127.0.0.1 billing tests.
+- Offline LLM Prompt-Injection, PII & JSON CI Testing ($0): https://shipshotkit.asktao.club/llm-prompt-security-guide.html
+  Run 28 deterministic offline LLM regression tests for prompt injection, PII leaks, JSON drift, and tool-argument guards without model API spend.
+- Offline REST & AI API Security Testing on 127.0.0.1: https://shipshotkit.asktao.club/api-security-testing-guide.html
+  Test REST and AI APIs locally for authorization bypass, wildcard CORS, 429 rate limits, idempotency conflicts, and error leaks.
+
+## Directories
+
+- Free Browser Tools & Engineering Guides: https://shipshotkit.asktao.club/tools.html
+- Bundle Comparison: https://shipshotkit.asktao.club/bundles.html
 
 ## Policies & Support
 

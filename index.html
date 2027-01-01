@@ -9,6 +9,31 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1220'/%3E%3Crect x='7' y='3' width='10' height='18' rx='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <link rel="stylesheet" href="styles.css">
+<style>
+.hub-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 20px 0 0; font-size: .95rem; font-weight: 620; }
+.site-header .index-nav, .site-header .index-nav .nav-links { flex-wrap: wrap; }
+@media (min-width: 601px) and (max-width: 1120px) {
+ .site-header .index-nav .nav-links { gap: 12px; }
+ .site-header .index-nav .nav-links a:not(.btn) { font-size: .88rem; }
+}
+@media (min-width: 861px) {
+ .kits-grid > #kit-auth-card { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+ .site-header .index-nav .nav-links > .nav-hub-tools { grid-column: 1; grid-row: 3; display: flex; align-items: center; min-height: 30px; }
+ .site-header .index-nav .nav-links > .nav-hub-bundles { grid-column: 2 / 4; padding-left: 8px; display: flex; align-items: center; min-height: 30px; }
+ #pricing, #tools, #more-kits, #engineering-guides { scroll-margin-top: 142px; }
+}
+@media (min-width: 351px) and (max-width: 600px) {
+ .site-header .index-nav { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 2px 8px; }
+ .site-header .index-nav > .brand { grid-column: 1 / 3; grid-row: 1; }
+ .site-header .index-nav .nav-links > .btn { grid-column: 3 / 5; grid-row: 1; justify-self: end; }
+ .site-header .index-nav .nav-links > .nav-pricing { grid-column: 1; grid-row: 2; }
+ .site-header .index-nav .nav-links > .nav-hub-tools { grid-column: 2; grid-row: 2; }
+ .site-header .index-nav .nav-links > .nav-hub-bundles { grid-column: 3; grid-row: 2; padding-left: 0; }
+ .site-header .index-nav .nav-links > .nav-checker { grid-column: 4; grid-row: 2; padding-left: 0; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +45,8 @@
       <a class="hide-sm" href="#inside">What's inside</a>
       <a class="nav-pricing" href="#pricing">Pricing</a>
       <a class="nav-extra" href="#more-kits">More Kits</a>
-      <a class="nav-extra" href="#tools">Tools</a>
+      <a class="nav-hub nav-hub-tools" href="/tools.html">Tools</a>
+      <a class="nav-hub nav-hub-bundles" href="/bundles.html">Bundles</a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a class="nav-checker" href="checker.html">Free Checker</a>
       <a class="btn btn-primary btn-sm" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">Buy — $49</a>
@@ -60,7 +86,7 @@
   <div class="wrap">
     <div class="free-tools-head">
       <h2 id="tools-title">Free Browser Tools</h2>
-      <p>All five tools run 100% client-side in your browser. No installation or account required.</p>
+      <p>All eight tools run 100% client-side in your browser. No installation or account required.</p>
     </div>
     <div class="grid-3 tools-grid">
       <a class="tool-card" href="checker.html">
@@ -103,7 +129,32 @@
           <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
         </span>
       </a>
+      <a class="tool-card" href="/llm-checker.html">
+        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="tool-content">
+          <span class="tool-title">Free LLM Prompt Injection, PII Leak &amp; JSON Output Checker</span>
+          <span class="tool-desc">Check prompts and model JSON output for prompt injection, canary leaks, PII, API keys, and schema drift.</span>
+          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
+        </span>
+      </a>
+      <a class="tool-card" href="/api-checker.html">
+        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="tool-content">
+          <span class="tool-title">Free API Security Headers, CORS &amp; OpenAPI Checker</span>
+          <span class="tool-desc">Inspect HTTP response headers, CORS rules, and OpenAPI 3.x specifications for API security gaps.</span>
+          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
+        </span>
+      </a>
+      <a class="tool-card" href="/jwt-checker.html">
+        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="tool-content">
+          <span class="tool-title">Free JWT, Session Cookie &amp; OAuth PKCE Checker</span>
+          <span class="tool-desc">Decode JWTs and inspect session cookie flags and OAuth PKCE parameters without uploading them.</span>
+          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
+        </span>
+      </a>
     </div>
+    <p class="hub-links"><a href="/tools.html">Browse all 8 free tools and 5 engineering guides →</a><a href="/bundles.html">Compare bundles →</a></p>
   </div>
 </section>
 
@@ -288,12 +339,31 @@
     <div class="section-head pricing-head">
       <span class="kicker">Pricing</span>
       <h2 id="pricing-title">Choose your edition. Pay once.</h2>
-      <p>All kits and the bundle are one-time purchases delivered as an instant ZIP download. No subscription.</p>
+      <p>All 11 products are one-time purchases delivered as an instant ZIP download. No subscription.</p>
     </div>
+
+    <article class="bundle-banner" aria-labelledby="bundle-v2-title">
+      <div class="bundle-banner-top">
+        <span class="plan-tag plan-badge">Product #10 · 8-in-1 Complete Bundle</span>
+        <span class="bundle-save">$922 Value · Save $523 (~57% OFF)</span>
+      </div>
+      <div class="bundle-banner-grid">
+        <div class="bundle-copy">
+          <h3 id="bundle-v2-title">Complete Indie &amp; AI Engineering All-Access Bundle v2</h3>
+          <p class="bundle-price"><strong>$399</strong> <span>One-Time</span></p>
+          <p class="bundle-desc">Eight offline kits in one ZIP: <code>ShipShotKit</code>, <code>ShipShotKit Pro</code>, <code>n8n Speed-to-Lead Kit</code>, <code>AgentReadyKit</code>, <code>MCPGuardKit</code>, <code>WebhookGuardKit</code>, <code>LLMGuardKit</code>, and <code>APIGuardKit</code>. Unified verification with <code>node verify-all.mjs</code>. 10 seats · zero <code>npm install</code> · 14-day refund. AuthGuardKit is sold separately.</p>
+        </div>
+        <div class="bundle-cta">
+          <a class="btn btn-primary bundle-btn" href="https://www.creem.io/product/prod_3cqwCsUDyAYl5RzEKKleso" rel="noopener">Buy Complete Bundle v2 — $399</a>
+          <p class="bundle-cta-note">Instant ZIP download · Merchant of Record: Creem</p>
+          <p class="bundle-cta-note"><a href="/bundles.html">Compare the $249 and $399 bundles →</a></p>
+        </div>
+      </div>
+    </article>
 
     <article class="bundle-banner" aria-labelledby="bundle-title">
       <div class="bundle-banner-top">
-        <span class="plan-tag plan-badge">Product #5 · Flagship Bundle</span>
+        <span class="plan-tag plan-badge">Product #5 · 4-Kit Bundle</span>
         <span class="bundle-save">$356 Value · Save $107 (30% OFF)</span>
       </div>
       <div class="bundle-banner-grid">
@@ -385,7 +455,7 @@
     <div class="section-head">
       <span class="kicker">Sold separately</span>
       <h2 id="more-kits-title">More Local Developer Kits</h2>
-      <p>Four standalone toolkits for sales automation, documentation readiness, MCP security, and billing webhook replay defense. Each is a one-time purchase with no subscription.</p>
+      <p>Seven standalone toolkits for sales automation, documentation readiness, and local MCP, webhook, LLM, API, and authentication security testing. Each is a one-time purchase with no subscription.</p>
     </div>
     <div class="grid-2 kits-grid">
       <article class="kit-card" aria-labelledby="kit-n8n">
@@ -479,8 +549,74 @@
           <p class="kit-note">Local testing and defensive toolkit. Does not guarantee zero vulnerabilities, does not prevent all billing fraud, and does not replace formal security, financial, or compliance audits. Not affiliated with Stripe, Creem, or GitHub.</p>
         </div>
       </article>
+      <article class="kit-card" id="kit-llm-card" aria-labelledby="kit-llm">
+        <div class="kit-top">
+          <div class="kit-category"><span class="pill">Product #8 · LLM &amp; agent security</span></div>
+          <h3 id="kit-llm">LLMGuardKit — Local Prompt-Injection, PII &amp; JSON Regression Kit</h3>
+          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
+          <p class="kit-desc">Runs 28 deterministic offline regression checks against your LLM or agent wrapper for prompt injection, system-prompt leaks, PII and secret exposure, JSON contract drift, and unsafe tool arguments.</p>
+        </div>
+        <ul class="check-list kit-list">
+          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
+          <li>Prompt injection, system-prompt leaks, PII, JSON schema, and tool-argument checks</li>
+          <li>Non-destructive guard generator, GitHub Actions CI gate, and offline HTML report</li>
+          <li>Zero model API cost and no API keys required</li>
+        </ul>
+        <div class="kit-bottom">
+          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
+          <div class="kit-actions">
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_3cnRf0ompPcpsGu9VGNX8Y" rel="noopener" aria-label="Buy LLMGuardKit — $149">Buy LLMGuardKit — $149</a>
+            <a class="btn btn-secondary" href="/llm-checker.html">Try Free LLM Checker</a>
+          </div>
+          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits.</p>
+        </div>
+      </article>
+      <article class="kit-card" id="kit-api-card" aria-labelledby="kit-api">
+        <div class="kit-top">
+          <div class="kit-category"><span class="pill">Product #9 · REST API security</span></div>
+          <h3 id="kit-api">APIGuardKit — Local REST API Security Regression Kit</h3>
+          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
+          <p class="kit-desc">Runs 28 deterministic security regression checks against your own API on local 127.0.0.1, covering authorization, CORS, rate limits, idempotency, and payload or error leaks.</p>
+        </div>
+        <ul class="check-list kit-list">
+          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
+          <li>Authorization, CORS, security headers, rate limits, and idempotency checks</li>
+          <li>Non-destructive middleware generator, GitHub Actions CI gate, and offline reports</li>
+          <li>Runs against local loopback servers only</li>
+        </ul>
+        <div class="kit-bottom">
+          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
+          <div class="kit-actions">
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_2qTxZgzvTbNTueDs9ij1KI" rel="noopener" aria-label="Buy APIGuardKit — $149">Buy APIGuardKit — $149</a>
+            <a class="btn btn-secondary" href="/api-checker.html">Try Free API Checker</a>
+          </div>
+          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits.</p>
+        </div>
+      </article>
+      <article class="kit-card" id="kit-auth-card" aria-labelledby="kit-auth">
+        <div class="kit-top">
+          <div class="kit-category"><span class="pill">Product #11 · Authentication &amp; authorization</span></div>
+          <h3 id="kit-auth">AuthGuardKit — Local JWT, Session Cookie &amp; OAuth PKCE Regression Kit</h3>
+          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
+          <p class="kit-desc">Runs 28 deterministic offline authentication and authorization checks against your local 127.0.0.1 HTTP server, covering JWTs, session cookies, OAuth with PKCE, and multi-tenant RBAC.</p>
+        </div>
+        <ul class="check-list kit-list">
+          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
+          <li>JWT signatures and claims, session cookie flags, and OAuth PKCE callbacks</li>
+          <li>Multi-tenant and role-based access control checks</li>
+          <li>Non-destructive authentication and authorization guard generator</li>
+        </ul>
+        <div class="kit-bottom">
+          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
+          <div class="kit-actions">
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_2cjM4tZx5YTtrl9uzhMFOY" rel="noopener" aria-label="Buy AuthGuardKit — $149">Buy AuthGuardKit — $149</a>
+            <a class="btn btn-secondary" href="/jwt-checker.html">Try Free JWT Checker</a>
+          </div>
+          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits.</p>
+        </div>
+      </article>
     </div>
-    <p class="kits-terms">Each toolkit is licensed separately. See the <a href="terms.html">Terms of Service &amp; Refund Policy</a> for all seven products, including the All-Access Bundle.</p>
+    <p class="kits-terms">Each toolkit is licensed separately. See the <a href="terms.html">Terms of Service &amp; Refund Policy</a> for license and refund details.</p>
   </div>
 </section>
 
@@ -489,7 +625,7 @@
     <div class="section-head">
       <span class="kicker">Documentation</span>
       <h2 id="guides-title">Engineering Guides</h2>
-      <p>Static, high-intent checklists for shipping MCP tool contracts and agent-readable documentation.</p>
+      <p>Five practical guides for MCP tool contracts, agent-readable documentation, and local testing of webhooks, LLM applications, and APIs.</p>
     </div>
     <ul class="guides-list">
       <li>
@@ -502,6 +638,21 @@
           <span>Implement llms.txt, clean .md mirrors, 404 recovery, and 20 static AX checks in CI.</span>
         </a>
       </li>
+      <li>
+        <a href="/billing-webhooks-guide.html">Test Stripe &amp; Creem Billing Webhooks Locally (No ngrok)
+          <span>Offline HMAC-SHA256 verification, 300-second replay defense, idempotency locks, and 18 local 127.0.0.1 billing tests.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/llm-prompt-security-guide.html">Offline LLM Prompt-Injection, PII &amp; JSON CI Testing ($0)
+          <span>Run 28 deterministic offline LLM regression tests for prompt injection, PII leaks, JSON drift, and tool-argument guards without model API spend.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/api-security-testing-guide.html">Offline REST &amp; AI API Security Testing on 127.0.0.1
+          <span>Test REST and AI APIs locally for authorization bypass, wildcard CORS, 429 rate limits, idempotency conflicts, and error leaks.</span>
+        </a>
+      </li>
     </ul>
   </div>
 </section>
@@ -511,6 +662,8 @@
   <div class="wrap footer-row">
     <div class="footer-links">
       <span>Support: <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></span>
+      <a href="/tools.html">Free Tools</a>
+      <a href="/bundles.html">Bundles</a>
       <a href="./mcp-security-checklist.html">MCP Security Checklist</a>
       <a href="./llms-txt-guide.html">llms.txt AX Guide</a>
       <a href="privacy.html">Privacy Policy</a>

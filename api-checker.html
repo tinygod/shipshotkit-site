@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<meta name="color-scheme" content="light">
+<title>Free Local API Security Headers, CORS &amp; OpenAPI Checker</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f7f8fa;--surface:#fff;--surface-2:#f1f3f7;--ink:#0f172a;--ink-2:#334155;--muted:#52607a;--line:#e2e6ee;--line-strong:#cbd3e1;--accent:#1d4ed8;--accent-hover:#1e40af;--accent-soft:#e8efff;--dark:#0b1220;--ok:#0f766e;--ok-soft:#e6f6f3;--crit:#b91c1c;--crit-soft:#fef2f2;--high:#b45309;--high-soft:#fffbeb;--med:#0369a1;--med-soft:#f0f9ff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.55;color:var(--ink-2);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{color:var(--ink);line-height:1.18;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(1.55rem,3vw,2.25rem);font-weight:750;letter-spacing:-.035em}
+h2{font-size:1.08rem;font-weight:700}
+p{margin:0}
+code,pre,textarea,input{font-family:var(--mono)}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;flex-wrap:wrap;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);text-decoration:none;font-size:.98rem}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--dark);display:inline-grid;place-items:center;color:#fff;font-family:var(--mono);font-size:.76rem;font-weight:800}
+.back-link{font-size:.86rem;font-weight:600;color:var(--ink-2);text-decoration:none;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.back-link:hover{background:var(--surface-2);color:var(--ink)}
+.privacy-bar{background:var(--ok-soft);border-bottom:1px solid #b6e3db;color:var(--ok);font-size:.83rem;font-weight:600;padding:8px 12px;text-align:center}
+.hero{padding:26px 0 18px}
+.hero p{margin-top:8px;color:var(--muted);max-width:74ch;font-size:.95rem}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:8px 13px;font-size:.85rem;font-weight:650;cursor:pointer;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--surface-2);border-color:#94a3b8}
+.btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:11px 18px;font-size:.93rem}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.muted{color:var(--muted);font-size:.84rem}
+textarea{width:100%;min-height:290px;border:1px solid var(--line-strong);border-radius:10px;padding:12px;font-size:12.8px;line-height:1.5;color:var(--ink);background:#fbfcfe;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.error-box{margin-top:12px;padding:11px 13px;border-radius:10px;border:1px solid #fecaca;background:var(--crit-soft);color:var(--crit);font-size:.88rem;font-weight:600;display:none}
+.error-box.show{display:block}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.score-big{font-size:2rem;font-weight:800;line-height:1;color:var(--ink)}
+.score-big.ok{color:var(--ok)}
+.score-big.warn{color:var(--high)}
+.score-big.crit{color:var(--crit)}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:750;letter-spacing:.02em}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-crit{background:var(--crit-soft);color:var(--crit)}
+.b-high{background:var(--high-soft);color:var(--high)}
+.b-med{background:var(--med-soft);color:var(--med)}
+.findings{display:flex;flex-direction:column;gap:9px;max-height:360px;overflow-y:auto;padding-right:2px}
+.finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.finding-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.finding-title{font-weight:700;font-size:.88rem;color:var(--ink)}
+.finding-desc{font-size:.83rem;color:var(--muted);margin-top:4px}
+.snippet-card{margin-top:18px}
+pre.code{margin:0;padding:14px;border-radius:10px;background:var(--dark);color:#e2e8f0;font-size:12.2px;line-height:1.5;overflow-x:auto;max-width:100%}
+.copy-status{font-size:.82rem;font-weight:650;color:var(--ok)}
+.cta-card{margin:22px 0 34px;background:var(--dark);color:#e2e8f0;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-card h2{color:#fff;font-size:1.25rem;margin-bottom:6px}
+.cta-card p{color:#cbd5e1;font-size:.9rem;max-width:62ch}
+.cta-meta{margin-top:8px;font-size:.82rem;color:#93c5fd;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.wrap{padding:0 14px}.card{padding:14px}.cta-card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">AG</span><span>API Security Headers &amp; OpenAPI Checker</span></a>
+    <a class="back-link" href="index.html">← All Tools</a>
+  </div>
+</header>
+<div class="privacy-bar">100% Client-Side · Zero Network Requests · Your headers &amp; specs never leave your browser.</div>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Check API Security Headers, CORS &amp; OpenAPI Write Routes Locally</h1>
+    <p>Paste raw HTTP response headers, CORS rules, or an OpenAPI 3.x JSON specification to detect wildcard CORS + credentials, missing security headers, leaky server banners, and unprotected write endpoints in real time.</p>
+    <div class="presets" role="group" aria-label="Sample presets">
+      <button type="button" class="btn" id="preset-leaky">Leaky Headers &amp; Wildcard CORS</button>
+      <button type="button" class="btn" id="preset-openapi">Unprotected OpenAPI Write Routes</button>
+      <button type="button" class="btn" id="preset-hardened">Hardened Production API</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>Input (HTTP Headers or OpenAPI JSON)</h2>
+        <span class="muted" id="mode-label">Mode: Auto-detect</span>
+      </div>
+      <textarea id="input-area" spellcheck="false" aria-label="HTTP headers or OpenAPI JSON input" placeholder="Paste HTTP response headers (e.g. Access-Control-Allow-Origin: *) or an OpenAPI JSON spec..."></textarea>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-analyze">Run Local Audit</button>
+        <button type="button" class="btn" id="btn-clear">Clear</button>
+      </div>
+      <div id="error-box" class="error-box" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Audit Findings</h2>
+        <span class="muted" id="risk-label">Ready</span>
+      </div>
+      <div class="score-row">
+        <div>
+          <div class="muted">Security Score</div>
+          <div class="score-big" id="score-val">--/100</div>
+        </div>
+        <div class="pill-row" id="count-pills"></div>
+      </div>
+      <div class="findings" id="findings-list"></div>
+    </div>
+  </section>
+
+  <section class="card snippet-card">
+    <div class="card-head">
+      <div>
+        <h2>Zero-Dependency Node.js Security Headers &amp; Strict CORS Middleware</h2>
+        <p class="muted">Drop directly into any Node.js >= 20 HTTP server — no npm packages required.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button type="button" class="btn" id="btn-copy">Copy Middleware Snippet</button>
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <pre class="code" id="snippet-code"></pre>
+  </section>
+
+  <section class="cta-card">
+    <div>
+      <h2>Need Automated 127.0.0.1 Auth, Rate-Limit &amp; Idempotency Regression Tests?</h2>
+      <p>APIGuardKit runs 28 deterministic offline regression checks against your local API, generates 5 zero-dependency middlewares (constant-time auth, strict CORS, token-bucket rate limiter, SHA-256 idempotency, error sanitizer), and includes a GitHub Actions CI gate.</p>
+      <div class="cta-meta">$149 One-Time · 10 seats · 14-day refund</div>
+    </div>
+    <a class="btn btn-primary" href="https://www.creem.io/product/prod_2qTxZgzvTbNTueDs9ij1KI" target="_blank" rel="noopener noreferrer">Get APIGuardKit ($149 One-Time) ↗</a>
+  </section>
+
+  <footer class="site-footer">
+    <span>Independent pre-check tool — not affiliated with AWS, Cloudflare, Kong, or Vercel. Does not replace professional penetration testing or formal compliance audits.</span>
+    <span>Support: wang.yorick@gmail.com</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var PRESETS = {
+    leaky: [
+      "HTTP/1.1 200 OK",
+      "Content-Type: application/json; charset=utf-8",
+      "Access-Control-Allow-Origin: *",
+      "Access-Control-Allow-Credentials: true",
+      "X-Powered-By: Express/4.18.2",
+      "Server: nginx/1.24.0 (Ubuntu)"
+    ].join("\n"),
+    openapi: JSON.stringify({
+      openapi: "3.0.3",
+      info: { title: "Fictional Billing API", version: "1.0.0" },
+      paths: {
+        "/api/v1/charges": {
+          post: {
+            summary: "Create customer charge",
+            responses: { "201": { description: "Created" } }
+          }
+        },
+        "/api/v1/orders": {
+          post: {
+            summary: "Create order",
+            responses: { "201": { description: "Created" } }
+          }
+        },
+        "/api/v1/users/{id}": {
+          delete: {
+            summary: "Delete user account",
+            responses: { "204": { description: "Deleted" } }
+          }
+        }
+      }
+    }, null, 2),
+    hardened: [
+      "HTTP/1.1 200 OK",
+      "Content-Type: application/json; charset=utf-8",
+      "Access-Control-Allow-Origin: https://app.example.test",
+      "Vary: Origin",
+      "Strict-Transport-Security: max-age=63072000; includeSubDomains",
+      "X-Content-Type-Options: nosniff",
+      "Content-Security-Policy: default-src 'none'; frame-ancestors 'none'",
+      "X-Frame-Options: DENY",
+      "Referrer-Policy: no-referrer",
+      "Cache-Control: no-store",
+      "X-RateLimit-Limit: 60",
+      "X-RateLimit-Remaining: 59"
+    ].join("\n")
+  };
+
+  var MIDDLEWARE_SNIPPET = [
+    "// Zero-dependency Node.js >=20 strict CORS & security headers middleware",
+    "const ALLOWED_ORIGINS = new Set(['https://app.example.test']);",
+    "",
+    "export function applySecurityHeaders(req, res) {",
+    "  res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains');",
+    "  res.setHeader('X-Content-Type-Options', 'nosniff');",
+    "  res.setHeader('Content-Security-Policy', \"default-src 'none'; frame-ancestors 'none'\");",
+    "  res.setHeader('X-Frame-Options', 'DENY');",
+    "  res.setHeader('Referrer-Policy', 'no-referrer');",
+    "  res.setHeader('Cache-Control', 'no-store');",
+    "  res.setHeader('Vary', 'Origin');",
+    "  res.removeHeader('X-Powered-By');",
+    "  res.removeHeader('Server');",
+    "",
+    "  const origin = req.headers.origin;",
+    "  if (typeof origin === 'string' && ALLOWED_ORIGINS.has(origin)) {",
+    "    res.setHeader('Access-Control-Allow-Origin', origin);",
+    "    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');",
+    "    res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, Idempotency-Key');",
+    "  }",
+    "}"
+  ].join("\n");
+
+  var inputEl = document.getElementById("input-area");
+  var errorEl = document.getElementById("error-box");
+  var modeEl = document.getElementById("mode-label");
+  var riskEl = document.getElementById("risk-label");
+  var scoreEl = document.getElementById("score-val");
+  var pillsEl = document.getElementById("count-pills");
+  var findingsEl = document.getElementById("findings-list");
+  var snippetEl = document.getElementById("snippet-code");
+  var copyBtn = document.getElementById("btn-copy");
+  var copyStatus = document.getElementById("copy-status");
+
+  snippetEl.textContent = MIDDLEWARE_SNIPPET;
+
+  function showError(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.add("show");
+    scoreEl.textContent = "--/100";
+    scoreEl.className = "score-big";
+    riskEl.textContent = "Input error";
+    pillsEl.innerHTML = "";
+    findingsEl.innerHTML = "";
+  }
+
+  function clearError() {
+    errorEl.textContent = "";
+    errorEl.classList.remove("show");
+  }
+
+  function addFinding(list, severity, title, desc) {
+    list.push({ severity: severity, title: title, desc: desc });
+  }
+
+  function auditHeaders(raw) {
+    var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var map = {};
+    var validHeaderCount = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (/^HTTP\/\d\.\d\s+\d{3}/i.test(line)) continue;
+      var idx = line.indexOf(":");
+      if (idx <= 0) continue;
+      var name = line.slice(0, idx).trim();
+      var val = line.slice(idx + 1).trim();
+      if (/^[A-Za-z0-9-]+$/.test(name) && val.length > 0) {
+        map[name.toLowerCase()] = val;
+        validHeaderCount++;
+      }
+    }
+    if (validHeaderCount === 0) {
+      return { error: "Unrecognized format. Provide HTTP headers (Header-Name: value per line) or a valid OpenAPI JSON object." };
+    }
+
+    var findings = [];
+    var acao = map["access-control-allow-origin"] || "";
+    var acac = (map["access-control-allow-credentials"] || "").toLowerCase();
+    var vary = (map["vary"] || "").toLowerCase();
+
+    if (acao === "*" && acac === "true") {
+      addFinding(findings, "Critical", "Wildcard CORS combined with Access-Control-Allow-Credentials: true", "Never combine Access-Control-Allow-Origin: * with credentials. Use an explicit Origin allowlist.");
+    } else if (acao === "*") {
+      addFinding(findings, "High", "Wildcard Access-Control-Allow-Origin: *", "Restrict CORS to explicit trusted origins rather than wildcard *.");
+    } else if (acao && !vary.includes("origin")) {
+      addFinding(findings, "Medium", "CORS Origin set without Vary: Origin", "Add Vary: Origin so CDNs and proxies do not serve one origin's CORS header to another.");
+    }
+
+    if (map["x-powered-by"]) {
+      addFinding(findings, "High", "Leaky X-Powered-By header (" + map["x-powered-by"] + ")", "Remove X-Powered-By to avoid advertising framework versions.");
+    }
+    if (map["server"]) {
+      addFinding(findings, "High", "Leaky Server version header (" + map["server"] + ")", "Strip or suppress the Server version banner from API responses.");
+    }
+    if (!map["strict-transport-security"]) {
+      addFinding(findings, "High", "Missing Strict-Transport-Security (HSTS)", "Add Strict-Transport-Security: max-age=63072000; includeSubDomains.");
+    }
+    if ((map["x-content-type-options"] || "").toLowerCase() !== "nosniff") {
+      addFinding(findings, "High", "Missing X-Content-Type-Options: nosniff", "Prevent MIME-sniffing by setting X-Content-Type-Options: nosniff.");
+    }
+    if (!map["content-security-policy"]) {
+      addFinding(findings, "High", "Missing Content-Security-Policy", "Set Content-Security-Policy: default-src 'none'; frame-ancestors 'none' on API responses.");
+    }
+    if (!map["x-frame-options"]) {
+      addFinding(findings, "Medium", "Missing X-Frame-Options: DENY", "Set X-Frame-Options: DENY to prevent clickjacking.");
+    }
+    if (!map["referrer-policy"]) {
+      addFinding(findings, "Medium", "Missing Referrer-Policy", "Set Referrer-Policy: no-referrer on API responses.");
+    }
+    if (!(map["cache-control"] || "").toLowerCase().includes("no-store")) {
+      addFinding(findings, "Medium", "Missing Cache-Control: no-store", "Prevent sensitive API responses from being cached by shared intermediaries.");
+    }
+
+    return { mode: "HTTP Response Headers (" + validHeaderCount + " headers)", findings: findings };
+  }
+
+  function auditOpenApi(doc) {
+    if (!doc || typeof doc !== "object" || !doc.paths || typeof doc.paths !== "object") {
+      return { error: "JSON parsed, but no OpenAPI 'paths' object was found. Paste a valid OpenAPI 3.x JSON document." };
+    }
+    var findings = [];
+    var globalSec = Array.isArray(doc.security) && doc.security.length > 0;
+    var writeMethods = ["post", "put", "patch", "delete"];
+    var writeCount = 0;
+
+    Object.keys(doc.paths).forEach(function (route) {
+      var item = doc.paths[route];
+      if (!item || typeof item !== "object") return;
+      writeMethods.forEach(function (m) {
+        var op = item[m];
+        if (!op || typeof op !== "object") return;
+        writeCount++;
+        var hasSec = (Array.isArray(op.security) && op.security.length > 0) || (globalSec && op.security !== undefined ? op.security.length > 0 : globalSec);
+        if (!hasSec) {
+          addFinding(findings, "Critical", "Unprotected write route: " + m.toUpperCase() + " " + route, "Define a Bearer/OAuth security requirement on this mutating endpoint.");
+        }
+        var params = Array.isArray(op.parameters) ? op.parameters : [];
+        var hasIdemp = params.some(function (p) {
+          return p && p.in === "header" && String(p.name || "").toLowerCase() === "idempotency-key";
+        });
+        if ((m === "post" || m === "put" || m === "patch") && !hasIdemp) {
+          addFinding(findings, "Critical", "Missing Idempotency-Key header on " + m.toUpperCase() + " " + route, "Declare a required Idempotency-Key header parameter to prevent duplicate retries.");
+        }
+        var responses = op.responses || {};
+        if (!responses["429"]) {
+          addFinding(findings, "High", "Missing 429 rate-limit response on " + m.toUpperCase() + " " + route, "Document and enforce 429 Too Many Requests with Retry-After on write routes.");
+        }
+      });
+    });
+
+    if (writeCount === 0) {
+      addFinding(findings, "Pass", "No mutating write routes detected", "OpenAPI paths object contained no POST/PUT/PATCH/DELETE operations.");
+    }
+    return { mode: "OpenAPI JSON (" + writeCount + " write routes)", findings: findings };
+  }
+
+  function renderResults(mode, findings) {
+    modeEl.textContent = "Mode: " + mode;
+    var crit = 0, high = 0, med = 0;
+    findings.forEach(function (f) {
+      if (f.severity === "Critical") crit++;
+      else if (f.severity === "High") high++;
+      else if (f.severity === "Medium") med++;
+    });
+
+    var score = Math.max(0, 100 - crit * 25 - high * 10 - med * 5);
+    scoreEl.textContent = score + "/100";
+    scoreEl.className = "score-big " + (score >= 90 ? "ok" : score >= 60 ? "warn" : "crit");
+    riskEl.textContent = crit > 0 ? "High Risk — Critical Gaps" : high > 0 ? "Needs Hardening" : "Low Risk — Compliant";
+
+    pillsEl.innerHTML = "";
+    function makeBadge(cls, txt) {
+      var sp = document.createElement("span");
+      sp.className = "badge " + cls;
+      sp.textContent = txt;
+      pillsEl.appendChild(sp);
+    }
+    makeBadge(crit > 0 ? "b-crit" : "b-ok", "Critical: " + crit);
+    makeBadge(high > 0 ? "b-high" : "b-ok", "High: " + high);
+    makeBadge(med > 0 ? "b-med" : "b-ok", "Medium: " + med);
+
+    findingsEl.innerHTML = "";
+    if (findings.length === 0) {
+      var okDiv = document.createElement("div");
+      okDiv.className = "finding";
+      var top = document.createElement("div");
+      top.className = "finding-top";
+      var t = document.createElement("span");
+      t.className = "finding-title";
+      t.textContent = "All static header & CORS checks passed";
+      var b = document.createElement("span");
+      b.className = "badge b-ok";
+      b.textContent = "PASS";
+      top.appendChild(t);
+      top.appendChild(b);
+      var d = document.createElement("div");
+      d.className = "finding-desc";
+      d.textContent = "Explicit Origin allowlist, Vary: Origin, HSTS, CSP, nosniff, X-Frame-Options, Referrer-Policy, and Cache-Control: no-store are present with no leaky server headers.";
+      okDiv.appendChild(top);
+      okDiv.appendChild(d);
+      findingsEl.appendChild(okDiv);
+      return;
+    }
+
+    findings.forEach(function (f) {
+      var card = document.createElement("div");
+      card.className = "finding";
+      var top = document.createElement("div");
+      top.className = "finding-top";
+      var title = document.createElement("span");
+      title.className = "finding-title";
+      title.textContent = f.title;
+      var badge = document.createElement("span");
+      var cls = f.severity === "Critical" ? "b-crit" : f.severity === "High" ? "b-high" : f.severity === "Medium" ? "b-med" : "b-ok";
+      badge.className = "badge " + cls;
+      badge.textContent = f.severity.toUpperCase();
+      top.appendChild(title);
+      top.appendChild(badge);
+      var desc = document.createElement("div");
+      desc.className = "finding-desc";
+      desc.textContent = f.desc;
+      card.appendChild(top);
+      card.appendChild(desc);
+      findingsEl.appendChild(card);
+    });
+  }
+
+  function runAudit() {
+    var raw = inputEl.value.trim();
+    if (!raw) {
+      modeEl.textContent = "Mode: Empty";
+      showError("Input is empty. Paste HTTP response headers, CORS config, or an OpenAPI JSON document, or load one of the 3 presets above.");
+      return;
+    }
+    clearError();
+    if (raw.startsWith("{") || raw.startsWith("[")) {
+      try {
+        var parsed = JSON.parse(raw);
+        var oa = auditOpenApi(parsed);
+        if (oa.error) { showError(oa.error); return; }
+        renderResults(oa.mode, oa.findings);
+      } catch (e) {
+        modeEl.textContent = "Mode: Invalid JSON";
+        showError("Invalid JSON syntax: could not parse OpenAPI JSON. Check for missing quotes, braces, or trailing commas.");
+      }
+      return;
+    }
+    var hr = auditHeaders(raw);
+    if (hr.error) {
+      modeEl.textContent = "Mode: Unrecognized";
+      showError(hr.error);
+      return;
+    }
+    renderResults(hr.mode, hr.findings);
+  }
+
+  function setPreset(key, btnId) {
+    document.querySelectorAll(".presets .btn").forEach(function (b) { b.classList.remove("active"); });
+    document.getElementById(btnId).classList.add("active");
+    inputEl.value = PRESETS[key];
+    runAudit();
+  }
+
+  document.getElementById("preset-leaky").addEventListener("click", function () { setPreset("leaky", "preset-leaky"); });
+  document.getElementById("preset-openapi").addEventListener("click", function () { setPreset("openapi", "preset-openapi"); });
+  document.getElementById("preset-hardened").addEventListener("click", function () { setPreset("hardened", "preset-hardened"); });
+  document.getElementById("btn-analyze").addEventListener("click", runAudit);
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    document.querySelectorAll(".presets .btn").forEach(function (b) { b.classList.remove("active"); });
+    inputEl.value = "";
+    runAudit();
+  });
+  inputEl.addEventListener("input", function () {
+    if (inputEl.value.trim()) runAudit();
+  });
+
+  copyBtn.addEventListener("click", function () {
+    function markCopied() {
+      copyStatus.textContent = "Copied middleware snippet";
+      copyBtn.textContent = "Copied ✓";
+      setTimeout(function () {
+        copyBtn.textContent = "Copy Middleware Snippet";
+      }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(MIDDLEWARE_SNIPPET).then(markCopied, function () {
+        fallbackCopy(MIDDLEWARE_SNIPPET, markCopied);
+      });
+    } else {
+      fallbackCopy(MIDDLEWARE_SNIPPET, markCopied);
+    }
+  });
+
+  function fallbackCopy(text, onSuccess) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      onSuccess();
+    } catch (e) {
+      copyStatus.textContent = "Select and copy the snippet manually.";
+    }
+    document.body.removeChild(ta);
+  }
+
+  setPreset("leaky", "preset-leaky");
+})();
+</script>
+</body>
+</html>

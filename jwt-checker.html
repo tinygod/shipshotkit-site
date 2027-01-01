@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<meta name="color-scheme" content="light">
+<title>Free Local JWT, Session Cookie &amp; OAuth PKCE Checker — AuthGuardKit</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f7f8fa;--surface:#fff;--surface-2:#f1f3f7;--ink:#0f172a;--ink-2:#334155;--muted:#52607a;--line:#e2e6ee;--line-strong:#cbd3e1;--accent:#1d4ed8;--accent-hover:#1e40af;--accent-soft:#e8efff;--dark:#0b1220;--ok:#0f766e;--ok-soft:#e6f6f3;--crit:#b91c1c;--crit-soft:#fef2f2;--high:#b45309;--high-soft:#fffbeb;--med:#0369a1;--med-soft:#f0f9ff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.55;color:var(--ink-2);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{color:var(--ink);line-height:1.18;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(1.5rem,3vw,2.15rem);font-weight:750;letter-spacing:-.035em}
+h2{font-size:1.05rem;font-weight:700}
+p{margin:0}
+code,pre,textarea,input{font-family:var(--mono)}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;flex-wrap:wrap;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);text-decoration:none;font-size:.98rem}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--dark);display:inline-grid;place-items:center;color:#fff;font-family:var(--mono);font-size:.76rem;font-weight:800}
+.back-link{font-size:.86rem;font-weight:600;color:var(--ink-2);text-decoration:none;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.back-link:hover{background:var(--surface-2);color:var(--ink)}
+.privacy-bar{background:var(--ok-soft);border-bottom:1px solid #b6e3db;color:var(--ok);font-size:.83rem;font-weight:600;padding:8px 12px;text-align:center}
+.hero{padding:24px 0 16px}
+.hero p{margin-top:8px;color:var(--muted);max-width:78ch;font-size:.94rem}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:8px 13px;font-size:.84rem;font-weight:650;cursor:pointer;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--surface-2);border-color:#94a3b8}
+.btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:11px 18px;font-size:.93rem}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.muted{color:var(--muted);font-size:.83rem}
+.field{margin-bottom:12px}
+.field:last-of-type{margin-bottom:0}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:5px}
+textarea,input[type="text"]{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--ink);background:#fbfcfe}
+textarea{min-height:92px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.error-box{margin-top:12px;padding:11px 13px;border-radius:10px;border:1px solid #fecaca;background:var(--crit-soft);color:var(--crit);font-size:.86rem;font-weight:600;display:none}
+.error-box.show{display:block}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.score-big{font-size:1.95rem;font-weight:800;line-height:1;color:var(--ink)}
+.score-big.ok{color:var(--ok)}
+.score-big.warn{color:var(--high)}
+.score-big.crit{color:var(--crit)}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.73rem;font-weight:750;letter-spacing:.02em}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-crit{background:var(--crit-soft);color:var(--crit)}
+.b-high{background:var(--high-soft);color:var(--high)}
+.b-med{background:var(--med-soft);color:var(--med)}
+.decoded-box{margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;padding:10px 12px;display:none}
+.decoded-box.show{display:block}
+.decoded-box pre{margin:6px 0 0;font-size:11.8px;line-height:1.45;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.findings{display:flex;flex-direction:column;gap:9px;max-height:360px;overflow-y:auto;padding-right:2px}
+.finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.finding-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.finding-title{font-weight:700;font-size:.87rem;color:var(--ink)}
+.finding-desc{font-size:.82rem;color:var(--muted);margin-top:4px}
+.snippet-card{margin-top:18px}
+pre.code{margin:0;padding:14px;border-radius:10px;background:var(--dark);color:#e2e8f0;font-size:12px;line-height:1.5;overflow-x:auto;max-width:100%}
+.copy-status{font-size:.82rem;font-weight:650;color:var(--ok)}
+.cta-card{margin:22px 0 34px;background:var(--dark);color:#e2e8f0;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-card h2{color:#fff;font-size:1.22rem;margin-bottom:6px}
+.cta-card p{color:#cbd5e1;font-size:.89rem;max-width:62ch}
+.cta-meta{margin-top:8px;font-size:.82rem;color:#93c5fd;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.wrap{padding:0 14px}.card{padding:14px}.cta-card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">AU</span><span>JWT, Session Cookie &amp; OAuth PKCE Checker</span></a>
+    <a class="back-link" href="index.html">← All Tools</a>
+  </div>
+</header>
+<div class="privacy-bar">100% Client-Side · Zero Network Requests · Your tokens, cookies &amp; OAuth URLs never leave your browser.</div>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Inspect JWTs, Session Cookies &amp; OAuth PKCE URLs Locally</h1>
+    <p>Decode JWT headers/payloads and catch <code>alg:none</code>, expired or missing claims (<code>exp</code>/<code>iss</code>/<code>aud</code>), insecure <code>Set-Cookie</code> flags, and missing OAuth <code>state</code>/<code>S256</code> PKCE parameters right in your browser.</p>
+    <div class="presets" role="group" aria-label="Fictional presets">
+      <button type="button" class="btn" id="preset-jwt" data-preset="jwt">Forged alg:none &amp; Expired JWT</button>
+      <button type="button" class="btn" id="preset-cookie" data-preset="cookie">Weak Session Cookie &amp; No PKCE</button>
+      <button type="button" class="btn" id="preset-hardened" data-preset="hardened">Hardened Auth Artifacts</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>Auth Artifacts Input</h2>
+        <span class="muted">Paste any one or all three</span>
+      </div>
+
+      <div class="field">
+        <label for="jwt-input">JWT Access Token (optional)</label>
+        <textarea id="jwt-input" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="cookie-input">Set-Cookie Response Header (optional)</label>
+        <input type="text" id="cookie-input" spellcheck="false" placeholder="Set-Cookie: sid=demo_token; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600">
+      </div>
+
+      <div class="field">
+        <label for="oauth-input">OAuth 2.0 Authorization URL (optional)</label>
+        <textarea id="oauth-input" spellcheck="false" style="min-height:76px" placeholder="https://idp.example.test/oauth/authorize?client_id=...&amp;state=...&amp;code_challenge=...&amp;code_challenge_method=S256"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-run">Run Local Check</button>
+        <button type="button" class="btn" id="btn-clear">Clear Inputs</button>
+      </div>
+      <div id="error-box" class="error-box" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Local Security Assessment</h2>
+        <span class="muted" id="risk-label">Ready</span>
+      </div>
+
+      <div class="score-row">
+        <div>
+          <div class="muted">Auth Hygiene Score</div>
+          <div class="score-big" id="score-val">--</div>
+        </div>
+        <div class="pill-row" id="summary-pills"></div>
+      </div>
+
+      <div class="decoded-box" id="decoded-box">
+        <div class="muted"><strong>Decoded JWT Header &amp; Payload (local Base64URL decode only)</strong></div>
+        <pre id="decoded-pre"></pre>
+      </div>
+
+      <div class="findings" id="findings-list"></div>
+    </div>
+  </section>
+
+  <section class="card snippet-card">
+    <div class="card-head">
+      <div>
+        <h2>Zero-Dependency Node.js 20+ JWT Verifier &amp; Secure Cookie Snippet</h2>
+        <p class="muted">Uses built-in <code>node:crypto</code> <code>timingSafeEqual</code>, explicit <code>algorithms</code> allowlist, and strict <code>Set-Cookie</code> flags.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        <button type="button" class="btn" id="btn-copy">Copy Snippet</button>
+      </div>
+    </div>
+    <pre class="code" id="snippet-code">import crypto from "node:crypto";
+
+export function verifyHs256Jwt(token, { secret, issuer, audience }) {
+  const parts = String(token || "").split(".");
+  if (parts.length !== 3) throw new Error("malformed_jwt");
+  const header = JSON.parse(Buffer.from(parts[0], "base64url").toString("utf8"));
+  if (header.alg !== "HS256") throw new Error("disallowed_alg"); // rejects alg:none
+  const expected = crypto.createHmac("sha256", secret).update(parts[0] + "." + parts[1]).digest();
+  const actual = Buffer.from(parts[2], "base64url");
+  if (actual.length !== expected.length || !crypto.timingSafeEqual(actual, expected)) {
+    throw new Error("invalid_signature");
+  }
+  const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+  const now = Math.floor(Date.now() / 1000);
+  if (typeof payload.exp !== "number" || now >= payload.exp) throw new Error("token_expired");
+  if (issuer &amp;&amp; payload.iss !== issuer) throw new Error("invalid_issuer");
+  if (audience &amp;&amp; payload.aud !== audience) throw new Error("invalid_audience");
+  return payload;
+}
+
+export function buildSecureSessionCookie(sid, maxAge = 3600) {
+  return "sid=" + sid + "; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=" + maxAge;
+}</pre>
+  </section>
+
+  <section class="cta-card">
+    <div>
+      <h2>Automate 28 Auth, Cookie, OAuth/PKCE &amp; Multi-Tenant RBAC Checks Locally</h2>
+      <p>AuthGuardKit runs 24 adversarial + 4 benign loopback tests on <code>127.0.0.1</code>, non-destructively generates zero-dependency Node.js guards + GitHub Actions CI, and outputs offline HTML/JSON/Markdown reports.</p>
+      <div class="cta-meta">$149 One-Time · 10 seats · 14-day refund</div>
+    </div>
+    <a class="btn btn-primary" href="https://www.creem.io/product/prod_2cjM4tZx5YTtrl9uzhMFOY" target="_blank" rel="noopener noreferrer">Get AuthGuardKit ($149 One-Time) ↗</a>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <span>Offline local pre-check only. Not affiliated with Auth0, Okta, Clerk, WorkOS, or Supabase. Does not replace professional penetration testing or formal compliance audits.</span>
+  <span>Support: wang.yorick@gmail.com</span>
+</footer>
+
+<script>
+(function () {
+  function b64urlEncode(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function b64urlDecode(str) {
+    if (typeof str !== "string" || !/^[A-Za-z0-9_-]+$/.test(str)) {
+      throw new Error("invalid_base64url");
+    }
+    var padded = str.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (str.length % 4)) % 4);
+    var bin = atob(padded);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  }
+
+  var PRESETS = {
+    jwt: {
+      jwt: b64urlEncode(JSON.stringify({ alg: "none", typ: "JWT" })) + "." +
+           b64urlEncode(JSON.stringify({ sub: "fictional-user-42", role: "admin", exp: 1609459200 })) + ".",
+      cookie: "",
+      oauth: ""
+    },
+    cookie: {
+      jwt: "",
+      cookie: "Set-Cookie: sid=fictional_sess_8f92a",
+      oauth: "https://idp.example.test/oauth/authorize?client_id=demo-app&response_type=code&redirect_uri=https%3A%2F%2Fapp.example.test%2Fcallback&code_challenge_method=plain"
+    },
+    hardened: {
+      jwt: b64urlEncode(JSON.stringify({ alg: "HS256", typ: "JWT" })) + "." +
+           b64urlEncode(JSON.stringify({
+             sub: "fictional-user-42",
+             tenantId: "org-alpha",
+             role: "member",
+             iss: "https://auth.example.test",
+             aud: "saas-api-prod",
+             exp: 1924905600
+           })) + "." + b64urlEncode("fictional-signature-bytes-demo-only"),
+      cookie: "Set-Cookie: sid=fictional_rotated_sid_9a4c; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600",
+      oauth: "https://idp.example.test/oauth/authorize?client_id=demo-app&response_type=code&redirect_uri=https%3A%2F%2Fapp.example.test%2Fcallback&state=fictional_random_state_24b&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256"
+    }
+  };
+
+  var elJwt = document.getElementById("jwt-input");
+  var elCookie = document.getElementById("cookie-input");
+  var elOauth = document.getElementById("oauth-input");
+  var elErr = document.getElementById("error-box");
+  var elScore = document.getElementById("score-val");
+  var elRisk = document.getElementById("risk-label");
+  var elPills = document.getElementById("summary-pills");
+  var elDecodedBox = document.getElementById("decoded-box");
+  var elDecodedPre = document.getElementById("decoded-pre");
+  var elFindings = document.getElementById("findings-list");
+  var elCopyStatus = document.getElementById("copy-status");
+
+  function setError(msg) {
+    if (!msg) {
+      elErr.textContent = "";
+      elErr.classList.remove("show");
+    } else {
+      elErr.textContent = msg;
+      elErr.classList.add("show");
+    }
+  }
+
+  function makeBadge(text, cls) {
+    var span = document.createElement("span");
+    span.className = "badge " + cls;
+    span.textContent = text;
+    return span;
+  }
+
+  function renderFindings(findings, errors) {
+    elFindings.textContent = "";
+    elPills.textContent = "";
+
+    if (errors.length > 0) {
+      setError(errors.join(" "));
+    } else {
+      setError("");
+    }
+
+    if (findings.length === 0) {
+      elScore.textContent = "--";
+      elScore.className = "score-big";
+      elRisk.textContent = errors.length > 0 ? "Format Error" : "Waiting for input";
+      return;
+    }
+
+    var crit = 0, high = 0, med = 0, pass = 0;
+    for (var i = 0; i < findings.length; i++) {
+      var f = findings[i];
+      if (f.severity === "Critical") crit++;
+      else if (f.severity === "High") high++;
+      else if (f.severity === "Medium") med++;
+      else pass++;
+    }
+
+    var penalty = crit * 25 + high * 12 + med * 6;
+    var score = Math.max(0, 100 - penalty);
+    elScore.textContent = score + "/100";
+    if (crit > 0 || score < 50) {
+      elScore.className = "score-big crit";
+      elRisk.textContent = "High Risk — Fix Before Ship";
+    } else if (high > 0 || med > 0) {
+      elScore.className = "score-big warn";
+      elRisk.textContent = "Warnings Found";
+    } else {
+      elScore.className = "score-big ok";
+      elRisk.textContent = "Low Risk · Compliant";
+    }
+
+    elPills.appendChild(makeBadge("Critical: " + crit, crit > 0 ? "b-crit" : "b-ok"));
+    elPills.appendChild(makeBadge("High: " + high, high > 0 ? "b-high" : "b-ok"));
+    elPills.appendChild(makeBadge("Medium: " + med, med > 0 ? "b-med" : "b-ok"));
+    elPills.appendChild(makeBadge("Passed: " + pass, "b-ok"));
+
+    for (var j = 0; j < findings.length; j++) {
+      var item = findings[j];
+      var card = document.createElement("div");
+      card.className = "finding";
+      var top = document.createElement("div");
+      top.className = "finding-top";
+      var title = document.createElement("div");
+      title.className = "finding-title";
+      title.textContent = item.title;
+      var cls = item.severity === "Critical" ? "b-crit" : item.severity === "High" ? "b-high" : item.severity === "Medium" ? "b-med" : "b-ok";
+      top.appendChild(title);
+      top.appendChild(makeBadge(item.severity, cls));
+      var desc = document.createElement("div");
+      desc.className = "finding-desc";
+      desc.textContent = item.detail;
+      card.appendChild(top);
+      card.appendChild(desc);
+      elFindings.appendChild(card);
+    }
+  }
+
+  function inspectAll() {
+    var jwtVal = elJwt.value.trim();
+    var cookieVal = elCookie.value.trim();
+    var oauthVal = elOauth.value.trim();
+
+    elDecodedBox.classList.remove("show");
+    elDecodedPre.textContent = "";
+
+    if (!jwtVal && !cookieVal && !oauthVal) {
+      renderFindings([], ["Enter a JWT, Set-Cookie header, or OAuth authorization URL to inspect locally."]);
+      return;
+    }
+
+    var findings = [];
+    var errors = [];
+
+    if (jwtVal) {
+      var parts = jwtVal.split(".");
+      if (parts.length !== 3 || !parts[0] || !parts[1]) {
+        errors.push("Invalid JWT format: expected 3 dot-separated Base64URL segments (header.payload.signature).");
+      } else {
+        try {
+          var headerObj = JSON.parse(b64urlDecode(parts[0]));
+          var payloadObj = JSON.parse(b64urlDecode(parts[1]));
+          elDecodedPre.textContent = JSON.stringify({ header: headerObj, payload: payloadObj }, null, 2);
+          elDecodedBox.classList.add("show");
+
+          var alg = typeof headerObj.alg === "string" ? headerObj.alg : "";
+          if (!alg || alg.toLowerCase() === "none") {
+            findings.push({
+              severity: "Critical",
+              title: "JWT uses alg:none (unsigned token)",
+              detail: "Header declares alg:" + (alg || "(missing)") + ". Enforce an explicit allowlist such as ['HS256','RS256'] and reject alg:none."
+            });
+          } else if (alg === "HS256" || alg === "RS256" || alg === "ES256" || alg === "EdDSA") {
+            findings.push({
+              severity: "Pass",
+              title: "JWT algorithm is explicit (" + alg + ")",
+              detail: "Always validate header.alg against a server-side allowlist before checking the signature."
+            });
+          } else {
+            findings.push({
+              severity: "High",
+              title: "Unexpected JWT algorithm (" + alg + ")",
+              detail: "Restrict JWT verification to your expected algorithm allowlist to prevent algorithm confusion."
+            });
+          }
+
+          if (!parts[2]) {
+            findings.push({
+              severity: "Critical",
+              title: "JWT signature segment is empty",
+              detail: "The third segment is blank. Reject any token without a cryptographically verified signature."
+            });
+          }
+
+          var now = Math.floor(Date.now() / 1000);
+          if (typeof payloadObj.exp !== "number") {
+            findings.push({
+              severity: "High",
+              title: "JWT is missing exp (expiration) claim",
+              detail: "Tokens without numeric exp never expire. Always set short-lived exp claims."
+            });
+          } else if (payloadObj.exp <= now) {
+            findings.push({
+              severity: "Critical",
+              title: "JWT is expired (exp=" + payloadObj.exp + ")",
+              detail: "This token expired in the past. Verify now < payload.exp on every protected route."
+            });
+          } else {
+            findings.push({
+              severity: "Pass",
+              title: "JWT exp claim is present and in the future",
+              detail: "Numeric exp (" + payloadObj.exp + ") is valid."
+            });
+          }
+
+          if (!payloadObj.iss) {
+            findings.push({
+              severity: "High",
+              title: "JWT is missing iss (issuer) claim",
+              detail: "Validate payload.iss against your trusted issuer URI."
+            });
+          } else {
+            findings.push({
+              severity: "Pass",
+              title: "JWT iss claim present (" + payloadObj.iss + ")",
+              detail: "Ensure your server matches payload.iss strictly."
+            });
+          }
+
+          if (!payloadObj.aud) {
+            findings.push({
+              severity: "High",
+              title: "JWT is missing aud (audience) claim",
+              detail: "Validate payload.aud so tokens issued for another service cannot be replayed here."
+            });
+          } else {
+            findings.push({
+              severity: "Pass",
+              title: "JWT aud claim present (" + payloadObj.aud + ")",
+              detail: "Ensure your server matches payload.aud strictly."
+            });
+          }
+        } catch (e) {
+          errors.push("Malformed JWT Base64URL or JSON: unable to decode header/payload segments.");
+        }
+      }
+    }
+
+    if (cookieVal) {
+      var rawCookie = cookieVal.replace(/^set-cookie:\s*/i, "");
+      if (rawCookie.indexOf("=") === -1) {
+        errors.push("Invalid Set-Cookie header: expected a name=value pair.");
+      } else {
+        var hasHttpOnly = /;\s*httponly\b/i.test(rawCookie);
+        var hasSecure = /;\s*secure\b/i.test(rawCookie);
+        var hasSameSite = /;\s*samesite=(lax|strict)\b/i.test(rawCookie);
+        var hasPath = /;\s*path=\/(?:;|$|\s)/i.test(rawCookie);
+        var hasMaxAge = /;\s*max-age=[1-9]\d*\b/i.test(rawCookie);
+
+        findings.push(hasHttpOnly
+          ? { severity: "Pass", title: "Session Cookie sets HttpOnly", detail: "Prevents client-side JavaScript access via document.cookie." }
+          : { severity: "Critical", title: "Session Cookie missing HttpOnly", detail: "Add HttpOnly so XSS cannot steal the session cookie." });
+
+        findings.push(hasSecure
+          ? { severity: "Pass", title: "Session Cookie sets Secure", detail: "Restricts cookie transmission to HTTPS connections." }
+          : { severity: "High", title: "Session Cookie missing Secure", detail: "Add Secure so the cookie is never sent over cleartext HTTP." });
+
+        findings.push(hasSameSite
+          ? { severity: "Pass", title: "Session Cookie enforces SameSite=Lax/Strict", detail: "Mitigates cross-site request forgery on authenticated routes." }
+          : { severity: "High", title: "Session Cookie missing SameSite=Lax or Strict", detail: "Add SameSite=Lax (or Strict) to protect against CSRF." });
+
+        findings.push(hasPath && hasMaxAge
+          ? { severity: "Pass", title: "Session Cookie sets Path=/ and Max-Age", detail: "Explicit scope and bounded lifetime are configured." }
+          : { severity: "Medium", title: "Session Cookie missing Path=/ or Max-Age", detail: "Explicitly define Path=/ and a positive Max-Age lifetime." });
+      }
+    }
+
+    if (oauthVal) {
+      var parsedUrl = null;
+      try {
+        parsedUrl = new URL(oauthVal);
+        if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+          throw new Error("bad_proto");
+        }
+      } catch (e) {
+        errors.push("Invalid OAuth URL: enter a valid http(s):// authorization URL.");
+      }
+      if (parsedUrl) {
+        var st = parsedUrl.searchParams.get("state") || "";
+        var ch = parsedUrl.searchParams.get("code_challenge") || "";
+        var method = parsedUrl.searchParams.get("code_challenge_method") || "";
+
+        findings.push(st.length >= 16
+          ? { severity: "Pass", title: "OAuth URL includes high-entropy state parameter", detail: "Ensure state is verified once server-side and immediately deleted to prevent replay." }
+          : { severity: "Critical", title: "OAuth URL missing or weak state parameter", detail: "Include a cryptographically random state parameter (>=16 chars) and validate it once on callback." });
+
+        findings.push(ch.length >= 43
+          ? { severity: "Pass", title: "OAuth URL includes PKCE code_challenge", detail: "Verify Base64URL(SHA256(code_verifier)) === code_challenge on callback." }
+          : { severity: "Critical", title: "OAuth URL missing PKCE code_challenge", detail: "Generate a 43+ char S256 code_challenge to prevent authorization code interception." });
+
+        findings.push(method === "S256"
+          ? { severity: "Pass", title: "OAuth PKCE uses S256 method", detail: "Reject plain PKCE downgrades on your authorization server." }
+          : { severity: "High", title: "OAuth PKCE method is not S256 (" + (method || "missing") + ")", detail: "Enforce code_challenge_method=S256 instead of plain or omitted." });
+      }
+    }
+
+    renderFindings(findings, errors);
+  }
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    elJwt.value = p.jwt;
+    elCookie.value = p.cookie;
+    elOauth.value = p.oauth;
+    document.querySelectorAll(".presets .btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-preset") === key);
+    });
+    inspectAll();
+  }
+
+  document.querySelectorAll(".presets .btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyPreset(btn.getAttribute("data-preset"));
+    });
+  });
+
+  document.getElementById("btn-run").addEventListener("click", inspectAll);
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    elJwt.value = "";
+    elCookie.value = "";
+    elOauth.value = "";
+    document.querySelectorAll(".presets .btn").forEach(function (b) { b.classList.remove("active"); });
+    inspectAll();
+  });
+
+  [elJwt, elCookie, elOauth].forEach(function (el) {
+    el.addEventListener("input", inspectAll);
+  });
+
+  document.getElementById("btn-copy").addEventListener("click", function () {
+    var text = document.getElementById("snippet-code").textContent;
+    function markCopied() {
+      elCopyStatus.textContent = "Copied to clipboard";
+      setTimeout(function () { elCopyStatus.textContent = ""; }, 2500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        markCopied();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      markCopied();
+    }
+  });
+
+  applyPreset("jwt");
+})();
+</script>
+</body>
+</html>
