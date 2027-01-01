@@ -16,9 +16,6 @@
  .site-header .index-nav .nav-links { gap: 12px; }
  .site-header .index-nav .nav-links a:not(.btn) { font-size: .88rem; }
 }
-@media (min-width: 861px) {
- .kits-grid > #kit-auth-card { grid-column: 1 / -1; }
-}
 @media (max-width: 600px) {
  .site-header .index-nav .nav-links > .nav-hub-tools { grid-column: 1; grid-row: 3; display: flex; align-items: center; min-height: 30px; }
  .site-header .index-nav .nav-links > .nav-hub-bundles { grid-column: 2 / 4; padding-left: 8px; display: flex; align-items: center; min-height: 30px; }
@@ -86,7 +83,7 @@
   <div class="wrap">
     <div class="free-tools-head">
       <h2 id="tools-title">Free Browser Tools</h2>
-      <p>All eight tools run 100% client-side in your browser. No installation or account required.</p>
+      <p>All nine tools run 100% client-side in your browser. No installation or account required.</p>
     </div>
     <div class="grid-3 tools-grid">
       <a class="tool-card" href="checker.html">
@@ -153,8 +150,16 @@
           <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
         </span>
       </a>
+      <a class="tool-card" href="/rag-checker.html">
+        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="tool-content">
+          <span class="tool-title">Free RAG Prompt Injection, ACL &amp; Citation Checker</span>
+          <span class="tool-desc">Inspect retrieved RAG chunks and answers for indirect injection, cross-tenant ACL leaks, fake citations, and PII.</span>
+          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
+        </span>
+      </a>
     </div>
-    <p class="hub-links"><a href="/tools.html">Browse all 8 free tools and 5 engineering guides →</a><a href="/bundles.html">Compare bundles →</a></p>
+    <p class="hub-links"><a href="/tools.html">Browse all 9 free tools and 8 engineering guides →</a><a href="/bundles.html">Compare bundles →</a></p>
   </div>
 </section>
 
@@ -615,6 +620,28 @@
           <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits.</p>
         </div>
       </article>
+      <article class="kit-card" id="kit-rag-card" aria-labelledby="kit-rag">
+        <div class="kit-top">
+          <div class="kit-category"><span class="pill">Product #12 · RAG security &amp; grounding</span></div>
+          <h3 id="kit-rag">RAGGuardKit — Local RAG Indirect Injection, ACL &amp; Citation Regression Kit</h3>
+          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
+          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 RAG indirect-injection, multi-tenant ACL, citation grounding, and PII checks with $0 CI API cost. Naive 7/100 → Hardened 100/100.</p>
+        </div>
+        <ul class="check-list kit-list">
+          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
+          <li>Indirect prompt injection, cross-tenant ACL leaks, citation grounding, and PII checks</li>
+          <li>Non-destructive guard generator, GitHub Actions CI gate, and offline HTML report</li>
+          <li>Zero model API cost and no API keys required</li>
+        </ul>
+        <div class="kit-bottom">
+          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
+          <div class="kit-actions">
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_5rMwbOzkpA9xckOhmM2Baj" rel="noopener" aria-label="Buy RAGGuardKit — $149">Buy RAGGuardKit — $149</a>
+            <a class="btn btn-secondary" href="/rag-checker.html">Try Free RAG Checker</a>
+          </div>
+          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits.</p>
+        </div>
+      </article>
     </div>
     <p class="kits-terms">Each toolkit is licensed separately. See the <a href="terms.html">Terms of Service &amp; Refund Policy</a> for license and refund details.</p>
   </div>
@@ -625,7 +652,7 @@
     <div class="section-head">
       <span class="kicker">Documentation</span>
       <h2 id="guides-title">Engineering Guides</h2>
-      <p>Five practical guides for MCP tool contracts, agent-readable documentation, and local testing of webhooks, LLM applications, and APIs.</p>
+      <p>Eight practical English engineering guides for MCP tool contracts, agent-readable documentation, App Store metadata, n8n lead automation, and local testing of webhooks, LLM, API, auth, and RAG systems.</p>
     </div>
     <ul class="guides-list">
       <li>
@@ -651,6 +678,21 @@
       <li>
         <a href="/api-security-testing-guide.html">Offline REST &amp; AI API Security Testing on 127.0.0.1
           <span>Test REST and AI APIs locally for authorization bypass, wildcard CORS, 429 rate limits, idempotency conflicts, and error leaks.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/n8n-speed-to-lead-guide.html">n8n B2B Speed-to-Lead &amp; Webhook Deduplication Guide
+          <span>Normalize lead webhooks, stop duplicate CRM contacts with idempotent keys, and keep human approval in the loop.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/app-store-keyword-bytes-guide.html">App Store Connect 100-Byte Keyword Limit &amp; UTF-8 ASO Guide
+          <span>Why UTF-8 character counters silently truncate CJK and emoji keywords, and how to validate all six ASC fields.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/jwt-oauth-pkce-security-guide.html">JWT, Session Cookie, OAuth PKCE &amp; RBAC Local Testing Guide
+          <span>Catch JWT alg:none, weak session cookies, OAuth CSRF/PKCE downgrades, and cross-tenant IDOR on 127.0.0.1.</span>
         </a>
       </li>
     </ul>

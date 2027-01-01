@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Browser Tools &amp; Engineering Guides | ShipShotKit</title>
-<meta name="description" content="Eight free client-side developer tools for App Store metadata, n8n leads, llms.txt, MCP, webhooks, LLM, API and authentication security, plus five engineering guides.">
+<meta name="description" content="Nine free client-side developer tools for App Store metadata, n8n leads, llms.txt, MCP, webhooks, LLM, API, authentication and RAG security, plus eight engineering guides.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1220'/%3E%3Crect x='7' y='3' width='10' height='18' rx='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
@@ -515,7 +515,7 @@ code.dim { white-space: nowrap; }
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Free Browser Tools and Engineering Guides",
-  "description": "Eight free, client-side developer tools that run in your browser with zero outbound requests, plus five engineering guides.",
+  "description": "Nine free, client-side developer tools that run in your browser with zero outbound requests, plus eight engineering guides.",
   "url": "https://shipshotkit.asktao.club/tools.html",
   "inLanguage": "en",
   "isPartOf": {
@@ -526,7 +526,7 @@ code.dim { white-space: nowrap; }
   "mainEntity": {
     "@type": "ItemList",
     "name": "Free browser tools",
-    "numberOfItems": 8,
+    "numberOfItems": 9,
     "itemListElement": [
       {
         "@type": "ListItem",
@@ -655,6 +655,22 @@ code.dim { white-space: nowrap; }
             "priceCurrency": "USD"
           }
         }
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "item": {
+          "@type": "WebApplication",
+          "name": "RAG Prompt Injection, ACL and Citation Checker",
+          "url": "https://shipshotkit.asktao.club/rag-checker.html",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
       }
     ]
   },
@@ -683,6 +699,21 @@ code.dim { white-space: nowrap; }
       "@type": "TechArticle",
       "headline": "Offline REST and AI API Security Testing on 127.0.0.1",
       "url": "https://shipshotkit.asktao.club/api-security-testing-guide.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "n8n B2B Speed-to-Lead and Webhook Deduplication Guide",
+      "url": "https://shipshotkit.asktao.club/n8n-speed-to-lead-guide.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "App Store Connect 100-Byte Keyword Limit and UTF-8 ASO Guide",
+      "url": "https://shipshotkit.asktao.club/app-store-keyword-bytes-guide.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "JWT, Session Cookie, OAuth PKCE and RBAC Local Testing Guide",
+      "url": "https://shipshotkit.asktao.club/jwt-oauth-pkce-security-guide.html"
     }
   ]
 }
@@ -703,9 +734,9 @@ code.dim { white-space: nowrap; }
 <main id="main">
 <section class="hub-hero">
   <div class="wrap">
-    <div class="eyebrow"><span class="pill">8 free tools</span><span class="pill pill-ok">Runs in your browser</span><span class="pill">0 outbound requests</span></div>
+    <div class="eyebrow"><span class="pill">9 free tools</span><span class="pill pill-ok">Runs in your browser</span><span class="pill">0 outbound requests</span></div>
     <h1>Free Browser Tools and Engineering Guides</h1>
-    <p class="lead">Eight free, single-page developer tools for app store metadata, lead automation, agent experience, and production security checks. Each one runs entirely on your device, with no login, no upload, and no external scripts. Every tool links to the offline kit that covers the same area in depth.</p>
+    <p class="lead">Nine free, single-page developer tools for app store metadata, lead automation, agent experience, and production security checks. Each one runs entirely on your device, with no login, no upload, and no external scripts. Every tool links to the offline kit that covers the same area in depth.</p>
     <p class="hero-meta"><a href="bundles.html">Compare $249 &amp; $399 All-Access Bundles</a></p>
   </div>
 </section>
@@ -714,7 +745,7 @@ code.dim { white-space: nowrap; }
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">Free tools</span>
-      <h2 id="tools-title">All 8 free browser tools</h2>
+      <h2 id="tools-title">All 9 free browser tools</h2>
       <p>Open a tool, paste or type your input, and read the result. Nothing leaves your browser.</p>
     </div>
     <div class="grid-2">
@@ -774,6 +805,13 @@ code.dim { white-space: nowrap; }
         <p>Decode JWT headers and payloads, and check session cookie flags and OAuth state and S256 PKCE parameters in your browser.</p>
         <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_2cjM4tZx5YTtrl9uzhMFOY" rel="noopener">AuthGuardKit $149</a></span><a class="tool-open" href="/jwt-checker.html">Open free tool</a></div>
       </article>
+      <article class="hub-card">
+        <span class="hub-num" aria-hidden="true">9</span>
+        <h3><a href="/rag-checker.html">RAG Prompt Injection, ACL and Citation Checker</a></h3>
+        <span class="hub-path">/rag-checker.html</span>
+        <p>Inspect retrieved RAG chunks and answers for indirect prompt injection, cross-tenant ACL leaks, fabricated citations, and exposed PII.</p>
+        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_5rMwbOzkpA9xckOhmM2Baj" rel="noopener">RAGGuardKit $149</a></span><a class="tool-open" href="/rag-checker.html">Open free tool</a></div>
+      </article>
     </div>
   </div>
 </section>
@@ -782,7 +820,7 @@ code.dim { white-space: nowrap; }
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">Engineering guides</span>
-      <h2 id="guides-title">5 engineering guides</h2>
+      <h2 id="guides-title">8 engineering guides</h2>
       <p>Practical, step-by-step guides that pair with the free tools above.</p>
     </div>
     <ul class="guides-list">
@@ -791,6 +829,9 @@ code.dim { white-space: nowrap; }
       <li><a href="/billing-webhooks-guide.html">Test Stripe and Creem Billing Webhooks Locally (No ngrok)<span>Offline HMAC-SHA256 verification, 300-second replay defense, idempotency locks, and local billing tests.</span></a></li>
       <li><a href="/llm-prompt-security-guide.html">Offline LLM Prompt-Injection, PII and JSON CI Testing<span>Deterministic offline regression tests for prompt injection, PII leaks, JSON drift, and tool-argument guards.</span></a></li>
       <li><a href="/api-security-testing-guide.html">Offline REST and AI API Security Testing on 127.0.0.1<span>Local tests for auth bypass, wildcard CORS, 429 rate limits, idempotency conflicts, and error leaks.</span></a></li>
+      <li><a href="/n8n-speed-to-lead-guide.html">n8n B2B Speed-to-Lead and Webhook Deduplication Guide<span>Normalize lead webhooks, stop duplicate CRM contacts with idempotent keys, and keep human approval before outbound.</span></a></li>
+      <li><a href="/app-store-keyword-bytes-guide.html">App Store Connect 100-Byte Keyword Limit and UTF-8 ASO Guide<span>Why UTF-8 character counters silently truncate CJK and emoji keywords, and how to validate all six ASC fields.</span></a></li>
+      <li><a href="/jwt-oauth-pkce-security-guide.html">JWT, Session Cookie, OAuth PKCE and RBAC Local Testing Guide<span>Catch JWT alg:none, weak session cookies, OAuth CSRF/PKCE downgrades, and cross-tenant IDOR on 127.0.0.1.</span></a></li>
     </ul>
   </div>
 </section>
