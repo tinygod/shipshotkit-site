@@ -60,7 +60,7 @@
   <div class="wrap">
     <div class="free-tools-head">
       <h2 id="tools-title">Free Browser Tools</h2>
-      <p>All four tools run 100% client-side in your browser. No installation or account required.</p>
+      <p>All five tools run 100% client-side in your browser. No installation or account required.</p>
     </div>
     <div class="grid-3 tools-grid">
       <a class="tool-card" href="checker.html">
@@ -92,6 +92,14 @@
         <span class="tool-content">
           <span class="tool-title">Free MCP Tool-Contract &amp; <code class="dim">mcp.json</code> Checker</span>
           <span class="tool-desc">Catches leaked secrets, missing write-tool annotations, tool poisoning phrases, and token bloat in-browser with 0 network requests.</span>
+          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
+        </span>
+      </a>
+      <a class="tool-card" href="./webhook-checker.html">
+        <span class="tool-icon tool-icon-webhook" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5a3 3 0 1 1 3.9 2.85L11 14.5"/><path d="M15.5 16.5a3 3 0 1 0 2.35-4.88L14.5 9.5"/><path d="M7.2 14.8a3 3 0 1 0 4.55 2.55L13.5 14"/></svg></span>
+        <span class="tool-content">
+          <span class="tool-title">Free Billing Webhook Signature &amp; Payload Checker</span>
+          <span class="tool-desc">Local <code class="dim">crypto.subtle</code> HMAC-SHA256 verification for Stripe, Creem &amp; GitHub webhooks with 0 network requests.</span>
           <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
         </span>
       </a>
@@ -377,9 +385,9 @@
     <div class="section-head">
       <span class="kicker">Sold separately</span>
       <h2 id="more-kits-title">More Local Developer Kits</h2>
-      <p>Three standalone toolkits for sales automation, documentation readiness, and MCP security. Each is a one-time purchase with no subscription.</p>
+      <p>Four standalone toolkits for sales automation, documentation readiness, MCP security, and billing webhook replay defense. Each is a one-time purchase with no subscription.</p>
     </div>
-    <div class="grid-3 kits-grid">
+    <div class="grid-2 kits-grid">
       <article class="kit-card" aria-labelledby="kit-n8n">
         <div class="kit-top">
           <div class="kit-category"><span class="pill">n8n automation</span></div>
@@ -448,8 +456,31 @@
           <p class="kit-note">Static pre-flight audit kit. Does not guarantee zero security vulnerabilities and does not replace penetration testing. Not affiliated with Anthropic, Cursor, OpenAI, or GitHub.</p>
         </div>
       </article>
+      <article class="kit-card kit-card-webhook" aria-labelledby="kit-webhook">
+        <div class="kit-top">
+          <div class="kit-category"><span class="pill">Product #7 · Billing webhooks</span></div>
+          <h3 id="kit-webhook">WebhookGuardKit — Billing Webhook Replay &amp; Idempotency Kit</h3>
+          <p class="kit-price"><strong>$139</strong> <span>One-Time</span></p>
+          <p class="kit-desc">Replays 18 deterministic billing disaster scenarios (Stripe / Creem / GitHub HMAC-SHA256, 300s replay window, idempotency races, out-of-order state) over local 127.0.0.1 loopback and generates zero-dependency guard middleware (<code>crypto.timingSafeEqual</code>).</p>
+        </div>
+        <ul class="check-list kit-list">
+          <li><strong>18 offline billing replay tests</strong> covering Stripe, Creem, and GitHub HMAC-SHA256 signatures.</li>
+          <li><strong>300s replay window</strong>, idempotency races, and out-of-order billing state scenarios.</li>
+          <li><strong>Zero-dependency guard middleware</strong> using <code>crypto.timingSafeEqual</code>.</li>
+          <li><strong>Pure Node.js 20+</strong>, with zero <code>npm install</code>.</li>
+          <li><strong>10 seats</strong> · <span class="nowrap">14-day refund</span>.</li>
+        </ul>
+        <div class="kit-bottom">
+          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
+          <div class="kit-actions">
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_4nF4T6mHLC8phcJLUM8KeX" rel="noopener" aria-label="Buy WebhookGuardKit — $139">Buy WebhookGuardKit — $139</a>
+            <a class="btn btn-secondary" href="./webhook-checker.html">Try Free Webhook Checker</a>
+          </div>
+          <p class="kit-note">Local testing and defensive toolkit. Does not guarantee zero vulnerabilities, does not prevent all billing fraud, and does not replace formal security, financial, or compliance audits. Not affiliated with Stripe, Creem, or GitHub.</p>
+        </div>
+      </article>
     </div>
-    <p class="kits-terms">Each toolkit is licensed separately. See the <a href="terms.html">Terms of Service &amp; Refund Policy</a> for all six products, including the All-Access Bundle.</p>
+    <p class="kits-terms">Each toolkit is licensed separately. See the <a href="terms.html">Terms of Service &amp; Refund Policy</a> for all seven products, including the All-Access Bundle.</p>
   </div>
 </section>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Service &amp; Refund Policy — ShipShotKit</title>
-<meta name="description" content="Terms of Service and 14-day refund policy for ShipShotKit ($49), ShipShotKit Pro ($99), n8n B2B Speed-to-Lead &amp; Outbound Starter Kit ($89), AgentReadyKit ($119), MCPGuardKit ($129) and Indie Dev &amp; AI Automation All-Access Bundle ($249): licenses, usage restrictions, runtime requirements and refunds.">
+<meta name="description" content="Terms of Service and 14-day refund policy for ShipShotKit ($49), ShipShotKit Pro ($99), n8n B2B Speed-to-Lead &amp; Outbound Starter Kit ($89), AgentReadyKit ($119), MCPGuardKit ($129), WebhookGuardKit ($139) and Indie Dev &amp; AI Automation All-Access Bundle ($249): licenses, usage restrictions, runtime requirements and refunds.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1220'/%3E%3Crect x='7' y='3' width='10' height='18' rx='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -27,6 +27,7 @@
 .terms-editions + .terms-editions { margin-top: 20px; }
 .terms-editions:has(#terms-n8n) .terms-edition h3,
 .terms-editions:has(#terms-mcp) .terms-edition h3,
+.terms-editions:has(#terms-webhook) .terms-edition h3,
 .terms-editions:has(#terms-bundle) .terms-edition h3 { font-size: 1.25rem; line-height: 1.3; }
 .terms-editions-single { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
 .terms-editions-single .terms-edition { display: flex; flex-direction: column; grid-row: auto; }
@@ -52,15 +53,16 @@
 <main id="main" class="legal">
   <div class="wrap legal-inner terms-inner">
     <h1>Terms of Service &amp; Refund Policy</h1>
-    <p class="updated">ShipShotKit · ShipShotKit Pro · n8n B2B Speed-to-Lead &amp; Outbound Starter Kit · AgentReadyKit · MCPGuardKit · Indie Dev &amp; AI Automation All-Access Bundle · All v1.0.0 · <a href="https://shipshotkit.asktao.club">shipshotkit.asktao.club</a> · Last updated: January 1, 2027</p>
+    <p class="updated">ShipShotKit · ShipShotKit Pro · n8n B2B Speed-to-Lead &amp; Outbound Starter Kit · AgentReadyKit · MCPGuardKit · WebhookGuardKit · Indie Dev &amp; AI Automation All-Access Bundle · All v1.0.0 · <a href="https://shipshotkit.asktao.club">shipshotkit.asktao.club</a> · Last updated: January 1, 2027</p>
     <div class="legal-card">
       <h2>1. The products</h2>
-      <p>This page covers six separately sold downloadable products:</p>
+      <p>This page covers seven separately sold downloadable products:</p>
       <ul>
         <li><strong>ShipShotKit v1.0.0</strong> and <strong>ShipShotKit Pro v1.0.0</strong> are local command-line toolkits that generate app store screenshots, check store metadata, and build an offline preview page. They are delivered as <code>shipshotkit-v1.0.0.zip</code> and <code>shipshotkit-pro-v1.0.0.zip</code>.</li>
         <li><strong>n8n B2B Speed-to-Lead &amp; Outbound Starter Kit v1.0.0</strong> contains importable n8n workflows and a local offline testing suite. It is delivered as <code>n8n-speed-to-lead-kit-v1.0.0.zip</code>.</li>
         <li><strong>AgentReadyKit — Docs &amp; Website AX Audit &amp; Generator Kit v1.0.0</strong> is a local command-line toolkit for auditing websites and documentation and generating machine-readable files. It is delivered as <code>agentreadykit-v1.0.0.zip</code>.</li>
         <li><strong>MCPGuardKit — Local MCP Server &amp; Tool-Contract Audit Kit v1.0.0</strong> is a local command-line toolkit for offline MCP security and tool-contract auditing, hardening generation, and HTML reporting. It is delivered as <code>mcpguardkit-v1.0.0.zip</code>.</li>
+        <li><strong>WebhookGuardKit — Billing Webhook Replay &amp; Idempotency Kit v1.0.0</strong> is a local command-line toolkit for offline billing webhook replay testing, idempotency checks, and zero-dependency guard middleware generation. It is delivered as <code>webhookguardkit-v1.0.0.zip</code>.</li>
         <li><strong>Indie Dev &amp; AI Automation All-Access Bundle v1.0.0</strong> packages four verified v1.0.0 kits (ShipShotKit, ShipShotKit Pro, n8n B2B Speed-to-Lead &amp; Outbound Starter Kit, and AgentReadyKit) into one ZIP, delivered as <code>indie-dev-ai-bundle-v1.0.0.zip</code>. The bundle license covers only those four kits and does not promise unannounced future products.</li>
       </ul>
       <p>Each product is delivered as its own ZIP file. By purchasing or using any of these products, you agree to these terms.</p>
@@ -176,14 +178,33 @@
             <div class="terms-row"><h4>Product page</h4><p><a href="https://www.creem.io/product/prod_3uZBcV4cPJKgFbhtuFsrzS" rel="noopener">Indie Dev &amp; AI Automation All-Access Bundle on Creem</a></p></div>
           </section>
         </div>
-      <p>Checkout, billing and sales tax/VAT for all six products are handled by Creem, which acts as the Merchant of Record for your purchase.</p>
+      <div class="terms-editions terms-editions-single">
+          <section class="terms-edition" aria-labelledby="terms-webhook">
+            <div>
+              <h3 id="terms-webhook">Product #7: WebhookGuardKit — Billing Webhook Replay &amp; Idempotency Kit</h3>
+              <p class="terms-price"><strong>$139 USD</strong> one-time purchase</p>
+            </div>
+            <div class="terms-row"><h4>License</h4><p>Up to 10 seats: a non-exclusive commercial license for people in your organization or agency. Licensed seats may install, run and modify WebhookGuardKit locally and in CI/CD pipelines for unlimited own and client billing webhook projects, including paid consulting or agency deliverables, and use or deliver the local replay tests and guard middleware it generates.</p></div>
+            <div class="terms-row"><h4>Included</h4>
+              <ul>
+                <li>18 deterministic offline billing disaster replay scenarios over local 127.0.0.1 loopback</li>
+                <li>Stripe / Creem / GitHub HMAC-SHA256 signature, 300s replay window, idempotency race, and out-of-order state coverage</li>
+                <li>Zero-dependency guard middleware generation using <code>crypto.timingSafeEqual</code></li>
+                <li>Pure Node.js 20+ CLI with zero <code>npm install</code></li>
+              </ul>
+            </div>
+            <div class="terms-row"><h4>Refunds</h4><p>14-day refund policy via <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a>, as described in section 6.</p></div>
+            <div class="terms-row"><h4>Product page</h4><p><a href="https://www.creem.io/product/prod_4nF4T6mHLC8phcJLUM8KeX" rel="noopener">WebhookGuardKit on Creem</a></p></div>
+          </section>
+        </div>
+      <p>Checkout, billing and sales tax/VAT for all seven products are handled by Creem, which acts as the Merchant of Record for your purchase.</p>
 
       <h2>3. License</h2>
-      <p>The license for your purchased product is limited to the number of seats and the uses listed above. You may use and distribute the screenshots and preview files generated by ShipShotKit or ShipShotKit Pro, deliver deployed n8n workflows to your clients, and use or deliver the files and audit reports generated by AgentReadyKit or MCPGuardKit, in accordance with the license for that product. A purchase of the All-Access Bundle grants the seat and usage rights described for the Bundle, limited to the four kits included in <code>indie-dev-ai-bundle-v1.0.0.zip</code>.</p>
+      <p>The license for your purchased product is limited to the number of seats and the uses listed above. You may use and distribute the screenshots and preview files generated by ShipShotKit or ShipShotKit Pro, deliver deployed n8n workflows to your clients, and use or deliver the files and audit reports generated by AgentReadyKit, MCPGuardKit or WebhookGuardKit, in accordance with the license for that product. A purchase of the All-Access Bundle grants the seat and usage rights described for the Bundle, limited to the four kits included in <code>indie-dev-ai-bundle-v1.0.0.zip</code>.</p>
 
       <h2>4. Restrictions</h2>
       <ul>
-        <li>You may not resell, sublicense, share, publish or otherwise redistribute any of the six products themselves, in whole or in part, original or modified.</li>
+        <li>You may not resell, sublicense, share, publish or otherwise redistribute any of the seven products themselves, in whole or in part, original or modified.</li>
         <li>You may not upload any source package to a public repository or file-sharing site.</li>
         <li>You may not share your license beyond the seat limit of the product you purchased.</li>
       </ul>
@@ -194,17 +215,19 @@
         <li><strong>n8n B2B Speed-to-Lead &amp; Outbound Starter Kit:</strong> n8n Self-Hosted or n8n Cloud to import and run the workflows, and Node.js 20+ to run the local offline test suite. No <code>npm install</code> step is required.</li>
         <li><strong>AgentReadyKit:</strong> Node.js 20+. The local CLI runs offline with no <code>npm install</code> step and no external API keys.</li>
         <li><strong>MCPGuardKit:</strong> Node.js 20+. The local CLI runs offline with no <code>npm install</code> step and no external API keys.</li>
+        <li><strong>WebhookGuardKit:</strong> Node.js 20+. The local CLI runs offline with no <code>npm install</code> step and no external API keys.</li>
         <li><strong>Indie Dev &amp; AI Automation All-Access Bundle:</strong> the same runtime requirements as the four bundled kits above. The unified <code>npm run verify</code> entry point runs 100% offline with zero <code>npm install</code>.</li>
       </ul>
       <p>You supply these runtime environments. They are not included in the downloads.</p>
 
       <h2>6. 14-day refund policy</h2>
-      <p>All six products — ShipShotKit ($49), ShipShotKit Pro ($99), n8n B2B Speed-to-Lead &amp; Outbound Starter Kit ($89), AgentReadyKit ($119), MCPGuardKit ($129) and Indie Dev &amp; AI Automation All-Access Bundle ($249) — include a <strong>14-day refund</strong> policy. Contact <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a> within <strong>14 days</strong> of purchase for a refund request.</p>
+      <p>All seven products — ShipShotKit ($49), ShipShotKit Pro ($99), n8n B2B Speed-to-Lead &amp; Outbound Starter Kit ($89), AgentReadyKit ($119), MCPGuardKit ($129), WebhookGuardKit ($139) and Indie Dev &amp; AI Automation All-Access Bundle ($249) — include a <strong>14-day refund</strong> policy. Contact <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a> within <strong>14 days</strong> of purchase for a refund request.</p>
       <ul>
         <li><strong>ShipShotKit and ShipShotKit Pro:</strong> If the edition you purchased fails to run as documented in its <code>README.md</code> on Node.js 20+ with Google Chrome / Chromium installed, and the problem cannot be resolved with support, you will receive a full refund.</li>
         <li><strong>n8n B2B Speed-to-Lead &amp; Outbound Starter Kit:</strong> If the workflows fail to import into a standard n8n Self-Hosted or n8n Cloud instance, or the local scripts fail to run as documented in <code>README.md</code> on Node.js 20+, we will fix the issue or issue a full refund.</li>
         <li><strong>AgentReadyKit:</strong> If AgentReadyKit fails to run on Node.js 20+ following the instructions in <code>README.md</code>, we will fix the technical issue or provide a full refund.</li>
         <li><strong>MCPGuardKit:</strong> If MCPGuardKit fails to run on Node.js 20+ following the instructions in <code>README.md</code>, we will fix the technical issue or provide a full refund via <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a>.</li>
+        <li><strong>WebhookGuardKit:</strong> If WebhookGuardKit fails to run on Node.js 20+ following the instructions in <code>README.md</code>, we will fix the technical issue or provide a full refund via <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a>.</li>
         <li><strong>Indie Dev &amp; AI Automation All-Access Bundle:</strong> If the bundled kits fail to run as documented for the supported environments above, or the unified <code>npm run verify</code> entry point fails to run as documented, and the problem cannot be resolved with support, you will receive a full refund.</li>
       </ul>
       <p>Please include your order details, the product purchased, Node.js version, operating system and the command output or error message so we can try to resolve the issue.</p>
@@ -215,6 +238,7 @@
         <li><strong>n8n B2B Speed-to-Lead &amp; Outbound Starter Kit</strong> is an independent product, not affiliated with, endorsed by or sponsored by n8n GmbH. It does not guarantee lead conversion, replies, sales or ROI. All outbound messages require human approval before sending. You are responsible for ensuring that your outbound email and SMS comply with applicable laws and provider rules, including CAN-SPAM, GDPR, consent, opt-out handling and sending rate limits.</li>
         <li><strong>AgentReadyKit</strong> is an independent local static-analysis and asset-generation tool. Structural agent-experience improvements do not guarantee search engine rankings, AI platform indexing or citations, or traffic from search engines or AI platforms.</li>
         <li><strong>MCPGuardKit</strong> is an independent static pre-flight audit toolkit. It does not guarantee zero security vulnerabilities, does not replace penetration testing or a formal security assessment, and is not affiliated with, endorsed by, or sponsored by Anthropic, Cursor, OpenAI, or GitHub.</li>
+        <li><strong>WebhookGuardKit</strong> is an independent local testing and defensive toolkit. It does not guarantee zero vulnerabilities, does not prevent all billing fraud, does not replace formal security, financial or compliance audits, and is not affiliated with, endorsed by, or sponsored by Stripe, Creem, or GitHub.</li>
         <li><strong>Indie Dev &amp; AI Automation All-Access Bundle</strong> is an independent product bundle. It inherits the non-affiliation and no-outcome-guarantee disclaimers of the four kits it contains, and does not guarantee App Store or Google Play approval, lead conversion, sales, ROI, search rankings, AI platform indexing or traffic.</li>
       </ul>
       <p>All software is provided "as is", without warranty of any kind, except as stated in the refund policy above and as required by applicable law.</p>
