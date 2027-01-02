@@ -88,6 +88,14 @@ pre.code{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overfl
 .cta-box h2{font-size:1.2rem;margin-bottom:6px;color:#fff}
 .cta-box p{font-size:.88rem;color:#cbd5e1;max-width:64ch}
 .cta-meta{font-size:.8rem;color:#94a3b8;margin-top:8px;font-weight:600}
+.oss-card{margin:24px 0 0;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ok);border-radius:16px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.oss-card h2{font-size:1.15rem;margin-bottom:6px;letter-spacing:-.01em}
+.oss-card p{font-size:.88rem;color:var(--ink-2);max-width:64ch}
+.oss-meta{font-size:.8rem;color:var(--muted);margin-top:8px;font-weight:650}
+.earlybird-note{margin-top:10px;padding:9px 11px;border-radius:9px;background:#fff7e6;border:1px solid #f1d9a6;color:#0f172a;font-size:.82rem;font-weight:650;line-height:1.45;max-width:64ch}
+.earlybird-note code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fff;border:1px solid #f1d9a6;border-radius:5px;padding:.05em .35em;font-weight:750}
+.cta-box .earlybird-note{background:#1e293b;border-color:#334155;color:#f8fafc}
+.cta-box .earlybird-note code{background:#0f172a;border-color:#475569;color:#f8fafc}
 .site-footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.8rem;color:var(--muted)}
 .footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){
@@ -96,7 +104,7 @@ pre.code{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overfl
 @media(max-width:480px){
   .wrap{padding:0 14px}
   .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cta-box{padding:18px}
+  .cta-box,.oss-card{padding:18px}
 }
 </style>
 </head>
@@ -196,11 +204,21 @@ jobs:
       - run: node src/audit.mjs --server examples/hardened-diff-gateway/server.mjs --strict</pre>
   </section>
 
+  <section class="oss-card" aria-label="Open-source Lite CLI">
+    <div>
+      <h2>Open-Source Lite CLI (MIT)</h2>
+      <p>Try the 5-rule zero-dependency Node.js CLI locally for free before buying the 28-scenario full kit. Catch workflow edits, out-of-scope paths, skipped tests, package.json tampering, and unsafe command pipes offline.</p>
+      <div class="oss-meta">Free · MIT · Node.js ≥20 · zero <code>npm install</code> · <a href="https://github.com/tinygod/agent-scope-guard-lite" target="_blank" rel="noopener noreferrer">github.com/tinygod/agent-scope-guard-lite</a></div>
+    </div>
+    <a class="btn btn-primary" href="https://github.com/tinygod/agent-scope-guard-lite" target="_blank" rel="noopener noreferrer">Open Lite CLI on GitHub</a>
+  </section>
+
   <section class="cta-box" aria-label="Full regression kit">
     <div>
       <h2>Need the Full 28-Scenario Local Regression Kit &amp; 4 Guard Modules?</h2>
       <p><strong>AgentScopeGuardKit v1.0.0</strong> runs 7 categories × 4 deterministic <code>127.0.0.1</code> loopback scenarios (CI workflows, path allowlists, test integrity, lockfile/postinstall, secret egress, PR budgets, and 0% FP benign PRs) with <strong>Zero npm install</strong> and <strong>$0 CI cost</strong>.</p>
       <div class="cta-meta">$149 One-Time · 10 seats · 14-day refund · Pure Node.js ≥20 stdlib</div>
+      <p class="earlybird-note">Early-bird code <code>EARLYSCOPE</code>: $70 off ($149 → $79), limited to the first 20 orders. Enter it at Creem checkout.</p>
     </div>
     <a class="btn btn-primary" href="https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH" target="_blank" rel="noopener noreferrer">Get AgentScopeGuardKit ($149)</a>
   </section>
