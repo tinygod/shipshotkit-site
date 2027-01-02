@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Free Local Rate-Limit, 429 Headers &amp; AI Token-Drain Checker — ShipShotKit</title>
+<meta name="description" content="100% client-side, zero-upload rate-limit, HTTP 429 header, proxy trust, and AI token-budget checker. Detect X-Forwarded-For spoofing, fixed-window 2x bursts, missing Retry-After/RateLimit-* headers, and unbounded LLM prompt cost locally in your browser.">
+<link rel="canonical" href="https://shipshotkit.asktao.club/ratelimit-checker.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rate-Limit, 429 Headers & AI Token-Drain Checker",
+  "url": "https://shipshotkit.asktao.club/ratelimit-checker.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "100% client-side browser tool to inspect HTTP response headers, rate-limit/proxy JSON configs, and AI prompt payloads for X-Forwarded-For spoofing, fixed-window 2x burst flaws, missing 429/Retry-After/RateLimit-* headers, and token-drain cost risks with zero network requests."
+}
+</script>
+<style>
+:root{--bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#e2e8f0;--accent:#0284c7;--accent-hover:#0369a1;--dark:#0f172a;--ok:#15803d;--ok-soft:#dcfce7;--crit:#b91c1c;--crit-soft:#fee2e2;--high:#c2410c;--high-soft:#ffedd5;--med:#a16207;--med-soft:#fef9c3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:.96rem}
+.brand:hover{text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--dark);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back-link{font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.privacy-bar{background:#0f172a;color:#e2e8f0;font-size:.82rem;font-weight:600;text-align:center;padding:8px 14px}
+.hero{padding:26px 0 18px}
+.hero h1{font-size:clamp(1.45rem,2.7vw,2.05rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.hero p{color:var(--muted);max-width:74ch;font-size:.95rem}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:650;cursor:pointer;font-family:inherit}
+.btn:hover{background:#f1f5f9;text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-head h2{font-size:1.02rem;font-weight:750}
+.muted{color:var(--muted);font-size:.82rem}
+.field{margin-bottom:12px}
+label{display:block;font-size:.83rem;font-weight:650;color:var(--ink-2);margin-bottom:5px}
+textarea{width:100%;min-height:240px;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.5;color:var(--ink);background:#fff;resize:vertical}
+textarea:focus{outline:2px solid #bae6fd;border-color:var(--accent)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.error-box{display:none;margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--crit-soft);color:var(--crit);font-size:.84rem;font-weight:600}
+.error-box.show{display:block}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.score-big{font-size:2rem;font-weight:850;line-height:1.05;color:var(--ink)}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:750}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-crit{background:var(--crit-soft);color:var(--crit)}
+.b-high{background:var(--high-soft);color:var(--high)}
+.b-med{background:var(--med-soft);color:var(--med)}
+.summary-box{margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;padding:10px 12px;font-size:.83rem;color:var(--ink-2)}
+.findings{display:flex;flex-direction:column;gap:9px;max-height:380px;overflow-y:auto;padding-right:2px}
+.finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.finding-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.finding-title{font-weight:700;font-size:.86rem;color:var(--ink);word-break:break-word}
+.finding-evidence{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.77rem;color:var(--ink-2);background:#f1f5f9;padding:3px 6px;border-radius:5px;margin-top:5px;word-break:break-all}
+.finding-desc{font-size:.81rem;color:var(--muted);margin-top:4px}
+.snippet-card{margin-top:18px}
+pre.code{margin:0;padding:14px;border-radius:10px;background:var(--dark);color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;overflow-x:auto;max-width:100%}
+.copy-status{font-size:.82rem;font-weight:650;color:var(--ok)}
+.related-bar{margin-top:18px;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.83rem}
+.related-links{display:flex;gap:12px;flex-wrap:wrap}
+.cta-card{margin:20px 0 32px;background:var(--dark);color:#e2e8f0;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-card h2{color:#fff;font-size:1.22rem;margin-bottom:6px}
+.cta-card p{color:#cbd5e1;font-size:.89rem;max-width:62ch}
+.cta-meta{margin-top:8px;font-size:.82rem;color:#93c5fd;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.wrap{padding:0 14px}.card{padding:14px}.cta-card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="tools.html"><span class="brand-mark">RL</span><span>Rate-Limit &amp; AI Token-Drain Checker</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="back-link" href="tools.html">All Free Tools</a>
+      <a class="back-link" href="bundles.html">Bundles</a>
+      <a class="back-link" href="index.html">Home</a>
+    </nav>
+  </div>
+</header>
+<div class="privacy-bar">100% Client-Side · Zero Network Requests · Your headers, configs &amp; prompts never leave your browser.</div>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Inspect Rate-Limit Configs, <code>429</code> Headers &amp; AI Token-Drain Risk Locally</h1>
+    <p>Paste HTTP response headers, a rate-limit/proxy JSON config, or an AI completion payload. Detect blind <code>X-Forwarded-For</code> trust, fixed-window 2x bursts, missing <code>429</code> / <code>Retry-After</code> / <code>RateLimit-*</code> headers, unisolated global buckets, and unbounded LLM token-drain exposure locally in your browser.</p>
+    <div class="presets" role="group" aria-label="Fictional presets">
+      <button type="button" class="btn" id="preset-spoof" data-preset="spoof">Spoofable Proxy &amp; Fixed Window</button>
+      <button type="button" class="btn" id="preset-ai" data-preset="ai">Unbounded AI Token Endpoint</button>
+      <button type="button" class="btn" id="preset-hardened" data-preset="hardened">Hardened 429 &amp; Sliding Window</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>HTTP Headers, Rate-Limit JSON or AI Payload Input</h2>
+        <span class="muted">Headers / JSON Config / AI Prompt</span>
+      </div>
+
+      <div class="field">
+        <label for="rl-input">Paste HTTP Response Headers, Rate-Limit Config JSON, or AI Request Sample</label>
+        <textarea id="rl-input" spellcheck="false" placeholder="HTTP/1.1 429 Too Many Requests&#10;Retry-After: 45&#10;RateLimit-Limit: 60&#10;RateLimit-Remaining: 0&#10;RateLimit-Reset: 45"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-scan">Run Local Inspection</button>
+        <button type="button" class="btn" id="btn-clear">Clear</button>
+      </div>
+      <div class="error-box" id="error-box" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Local Rate-Limit Hygiene Report</h2>
+        <span class="muted" id="scan-meta">Ready</span>
+      </div>
+
+      <div class="score-row">
+        <div>
+          <div class="muted">Rate-Limit Hygiene Score</div>
+          <div class="score-big" id="score-val">--</div>
+        </div>
+        <div class="pill-row" id="pill-row"></div>
+      </div>
+
+      <div class="summary-box" id="summary-box">Select a preset above or paste HTTP response headers, a rate-limit JSON config, or an AI request payload to run an offline inspection.</div>
+      <div class="findings" id="findings-list"></div>
+    </div>
+  </section>
+
+  <section class="card snippet-card">
+    <div class="card-head">
+      <h2>Zero-Dependency Sliding Window &amp; Standard <code>429</code> Guard Snippet (Node.js &ge;20)</h2>
+      <div class="actions" style="margin-top:0">
+        <button type="button" class="btn" id="btn-copy">Copy Guard Snippet</button>
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+      </div>
+    </div>
+<pre class="code" id="fix-snippet">// Pure Node.js &gt;=20 stdlib — zero npm install
+const buckets = new Map();
+
+export function canonicalKey(raw) {
+  return String(raw ?? "").normalize("NFKC").trim().toLowerCase().replace(/^(?:bearer|apikey)\s+/i, "");
+}
+
+export function consumeSlidingWindow(key, limit = 60, windowMs = 60000, nowMs = Date.now(), cost = 1) {
+  const cutoff = nowMs - windowMs;
+  const entries = buckets.get(key) || [];
+  while (entries.length &amp;&amp; entries[0].ts &lt;= cutoff) entries.shift();
+  const used = entries.reduce((sum, e) =&gt; sum + e.cost, 0);
+  const resetSec = Math.max(1, Math.ceil(((entries[0]?.ts ?? nowMs) + windowMs - nowMs) / 1000));
+  if (used + cost &gt; limit) {
+    return { allowed: false, headers: { "RateLimit-Limit": String(limit), "RateLimit-Remaining": "0", "RateLimit-Reset": String(resetSec), "Retry-After": String(resetSec) } };
+  }
+  entries.push({ ts: nowMs, cost });
+  buckets.set(key, entries);
+  return { allowed: true, headers: { "RateLimit-Limit": String(limit), "RateLimit-Remaining": String(Math.max(0, limit - used - cost)), "RateLimit-Reset": String(resetSec) } };
+}</pre>
+  </section>
+
+  <div class="related-bar">
+    <strong>More Free Zero-Upload Security Checkers:</strong>
+    <div class="related-links">
+      <a href="upload-checker.html">Upload &amp; SVG/Zip Checker</a>
+      <a href="sql-checker.html">SQL &amp; NoSQL Checker</a>
+      <a href="ssrf-checker.html">SSRF URL Checker</a>
+      <a href="rag-checker.html">RAG Injection Checker</a>
+    </div>
+  </div>
+
+  <section class="cta-card">
+    <div>
+      <h2>Need Automated 28-Case Loopback Regression &amp; CI Gating?</h2>
+      <p>Run 28 deterministic adversarial &amp; benign rate-limit tests locally on <code>127.0.0.1</code> (XFF spoofing, credential stuffing, AI token-drain, fixed-window 2x bursts, API key normalization, noisy-neighbor DoS) and generate 4 zero-dependency guard middlewares plus an offline GitHub Actions CI gate.</p>
+      <div class="cta-meta">$149 One-Time · 10 seats · 14-day refund · Node.js &ge;20 · Zero npm install · $0 CI cost</div>
+    </div>
+    <a class="btn btn-primary" href="https://www.creem.io/product/prod_5yBganHsOXiXGuQh7lTbMo" target="_blank" rel="noopener noreferrer">Get RateLimitGuardKit ($149)</a>
+  </section>
+
+  <footer class="site-footer">
+    <span>ShipShotKit · Independent local developer security tools · Support: wang.yorick@gmail.com</span>
+    <span>Not affiliated with Cloudflare, AWS WAF, Kong, Upstash, or Redis. Pre-check tool only; not a replacement for edge DDoS mitigation or formal audits.</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var MAX_CHARS = 100000;
+  var inputEl = document.getElementById("rl-input");
+  var errorEl = document.getElementById("error-box");
+  var scoreEl = document.getElementById("score-val");
+  var pillRowEl = document.getElementById("pill-row");
+  var summaryEl = document.getElementById("summary-box");
+  var findingsEl = document.getElementById("findings-list");
+  var metaEl = document.getElementById("scan-meta");
+  var copyStatusEl = document.getElementById("copy-status");
+
+  var PRESETS = {
+    spoof: JSON.stringify({
+      algorithm: "fixed-window",
+      windowSec: 60,
+      limit: 60,
+      trustProxy: "*",
+      keySource: "X-Forwarded-For",
+      normalizeKey: false,
+      tenantIsolation: "global",
+      overLimitStatus: 200,
+      responseHeaders: {
+        "Content-Type": "application/json",
+        "X-Powered-By": "demo-api"
+      }
+    }, null, 2),
+    ai: JSON.stringify({
+      endpoint: "POST /api/ai/complete",
+      model: "gpt-4o-mini-demo",
+      rateLimitMode: "requests-only",
+      requestsPerMinute: 60,
+      maxTokens: 16384,
+      tokenBudgetPerMinute: null,
+      maxConcurrentStreams: null,
+      prompt: "Summarize every historical customer invoice in full detail: " + "invoice_line_item_payload ".repeat(260)
+    }, null, 2),
+    hardened: [
+      "HTTP/1.1 429 Too Many Requests",
+      "Content-Type: application/json; charset=utf-8",
+      "Retry-After: 42",
+      "RateLimit-Limit: 60",
+      "RateLimit-Remaining: 0",
+      "RateLimit-Reset: 42",
+      "",
+      JSON.stringify({
+        algorithm: "sliding-window-atomic",
+        trustProxy: ["10.0.0.2"],
+        normalizeKey: "NFKC+trim+lowercase",
+        tenantIsolation: "per-tenant",
+        accountBucket: true,
+        tokenBudgetPerMinute: 40000,
+        maxConcurrentStreams: 2
+      }, null, 2)
+    ].join("\n")
+  };
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function resetReportOnError(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.add("show");
+    scoreEl.textContent = "--";
+    pillRowEl.innerHTML = "";
+    findingsEl.innerHTML = "";
+    summaryEl.textContent = "Fix the input format issue above to run a local inspection.";
+    metaEl.textContent = "Input error";
+  }
+
+  function clearError() {
+    errorEl.textContent = "";
+    errorEl.classList.remove("show");
+  }
+
+  function runScan() {
+    clearError();
+    var raw = inputEl.value;
+    if (!raw || !raw.trim()) {
+      return resetReportOnError("Input is empty. Paste HTTP response headers, a rate-limit JSON config, or select a preset.");
+    }
+    if (raw.length > MAX_CHARS) {
+      return resetReportOnError("Input exceeds the 100,000-character local browser limit (" + raw.length + " chars). Trim the sample and retry.");
+    }
+
+    var trimmed = raw.trim();
+    var parsedJson = null;
+    var looksLikeJson = trimmed.charAt(0) === "{" || trimmed.charAt(0) === "[";
+    if (looksLikeJson) {
+      try {
+        parsedJson = JSON.parse(trimmed);
+      } catch (e) {
+        return resetReportOnError("Malformed JSON input: " + (e && e.message ? e.message : "check syntax and closing braces."));
+      }
+    } else {
+      var jsonStart = trimmed.indexOf("{");
+      if (jsonStart > 0) {
+        try {
+          parsedJson = JSON.parse(trimmed.slice(jsonStart));
+        } catch (e) {
+          return resetReportOnError("Malformed embedded JSON block after HTTP headers: " + (e && e.message ? e.message : "check JSON syntax."));
+        }
+      }
+    }
+
+    var lower = raw.toLowerCase();
+    var findings = [];
+    function add(sev, title, evidence, desc) {
+      findings.push({ sev: sev, title: title, evidence: evidence, desc: desc });
+    }
+
+    // 1. Proxy header spoofing checks
+    if (
+      (parsedJson && (parsedJson.trustProxy === true || parsedJson.trustProxy === "*" || String(parsedJson.keySource || "").toLowerCase().indexOf("x-forwarded-for") !== -1 || String(parsedJson.keySource || "").toLowerCase().indexOf("x-real-ip") !== -1)) ||
+      (!parsedJson && /trustproxy\s*[:=]\s*(true|\*)|x-forwarded-for|x-real-ip/i.test(raw) && !/trustedproxyips|allowlist/i.test(raw))
+    ) {
+      add("Critical", "Blind Trust of Spoofable Proxy Headers (X-Forwarded-For / X-Real-IP)", "trustProxy='*' / keySource='X-Forwarded-For'", "Attackers can rotate client-supplied proxy headers to mint unlimited buckets. Fall back to socket.remoteAddress unless the peer is in an explicit trusted proxy allowlist.");
+    }
+
+    // 2. Fixed-window 2x boundary burst
+    if ((parsedJson && /fixed/i.test(String(parsedJson.algorithm || ""))) || (!parsedJson && /fixed[-_\s]?window/i.test(raw))) {
+      add("Critical", "Fixed-Window Rollover Allows 2x Boundary Burst", "algorithm='fixed-window'", "Requests sent 1s before and 1s after a window boundary can double effective throughput. Switch to an atomic sliding window.");
+    }
+
+    // 3. Key canonicalization missing
+    if (parsedJson && parsedJson.normalizeKey === false) {
+      add("High", "Missing API Key / Identity Canonicalization", "normalizeKey=false", "Case variants, leading/trailing spaces, and Unicode NFKC equivalents split rate-limit buckets. Apply NFKC + trim + lowercase.");
+    }
+
+    // 4. Global bucket / Noisy-Neighbor DoS
+    if (parsedJson && String(parsedJson.tenantIsolation || "").toLowerCase() === "global") {
+      add("Critical", "Shared Global Bucket Exposes Noisy-Neighbor DoS", "tenantIsolation='global'", "One abusive tenant can exhaust the shared global quota and block innocent customers. Isolate buckets per canonicalized tenantId.");
+    }
+
+    // 5. Over-limit status code & standard headers
+    var hasHttpHeaderBlock = /^http\/[12]\.?\d?\s+\d{3}/i.test(trimmed);
+    var statusMatch = trimmed.match(/^http\/[12]\.?\d?\s+(\d{3})/i);
+    var respHeadersObj = parsedJson && parsedJson.responseHeaders && typeof parsedJson.responseHeaders === "object" ? parsedJson.responseHeaders : null;
+
+    if (parsedJson && typeof parsedJson.overLimitStatus === "number" && parsedJson.overLimitStatus !== 429) {
+      add("Critical", "Over-Limit Response Returns HTTP " + parsedJson.overLimitStatus + " Instead of 429", "overLimitStatus=" + parsedJson.overLimitStatus, "Clients and SDK backoff logic rely on HTTP 429 Too Many Requests when throttled.");
+    } else if (statusMatch && Number(statusMatch[1]) !== 429 && /rate.?limit|too.?many|quota/i.test(raw)) {
+      add("High", "Throttled Response Status Is " + statusMatch[1] + " Instead of 429", "HTTP status " + statusMatch[1], "Return HTTP 429 Too Many Requests for rate-limited responses.");
+    }
+
+    var checkHeadersSource = hasHttpHeaderBlock ? lower : (respHeadersObj ? JSON.stringify(respHeadersObj).toLowerCase() : null);
+    if (checkHeadersSource !== null) {
+      if (checkHeadersSource.indexOf("retry-after") === -1) {
+        add("High", "Missing Retry-After Header on Rate-Limited Response", "Retry-After: missing", "Always send a positive integer Retry-After header (in seconds) on 429 responses so callers back off cleanly.");
+      }
+      var missingRL = [];
+      if (checkHeadersSource.indexOf("ratelimit-limit") === -1) missingRL.push("RateLimit-Limit");
+      if (checkHeadersSource.indexOf("ratelimit-remaining") === -1) missingRL.push("RateLimit-Remaining");
+      if (checkHeadersSource.indexOf("ratelimit-reset") === -1) missingRL.push("RateLimit-Reset");
+      if (missingRL.length > 0) {
+        add("Medium", "Missing Standard RateLimit-* Response Headers", "Missing: " + missingRL.join(", "), "Expose RateLimit-Limit, RateLimit-Remaining, and RateLimit-Reset so clients can pace traffic before hitting 429.");
+      }
+    }
+
+    // 6. AI/LLM Token-Drain & Cost Estimation
+    var estTokens = 0;
+    if (parsedJson && (typeof parsedJson.prompt === "string" || typeof parsedJson.maxTokens === "number" || parsedJson.rateLimitMode === "requests-only")) {
+      var promptTokens = Math.ceil(String(parsedJson.prompt || "").length / 4);
+      var maxTok = Number(parsedJson.maxTokens || 0);
+      estTokens = promptTokens + maxTok;
+      var estCostAt60 = ((estTokens * 60) / 1000000) * 5.0; // illustrative $5/1M blended token rate
+      if (parsedJson.rateLimitMode === "requests-only" || parsedJson.tokenBudgetPerMinute === null) {
+        add("Critical", "AI Endpoint Counts Requests Only — Unbounded Token-Drain Risk", "estimatedTokens/req=" + estTokens + " (prompt=" + promptTokens + ", maxTokens=" + maxTok + "), 60 req/min ~" + (estTokens * 60).toLocaleString() + " tokens (~$" + estCostAt60.toFixed(2) + "/min at $5/1M)", "Request-count caps do not stop oversized prompts. Enforce a per-tenant sliding-window token budget and single-request token cap.");
+      }
+      if (maxTok > 4096) {
+        add("High", "Excessive Single-Request maxTokens Cap (" + maxTok + ")", "maxTokens=" + maxTok, "Bound maxTokens per endpoint and reserve estimated tokens atomically before calling the upstream model.");
+      }
+      if (parsedJson.maxConcurrentStreams === null) {
+        add("High", "Unbounded Concurrent AI Streams", "maxConcurrentStreams=null", "Cap active concurrent completions/streams per tenant to prevent parallel token floods.");
+      }
+    }
+
+    // Score calculation
+    var score = 100;
+    var crit = 0, high = 0, med = 0;
+    for (var i = 0; i < findings.length; i++) {
+      if (findings[i].sev === "Critical") { crit++; score -= 28; }
+      else if (findings[i].sev === "High") { high++; score -= 16; }
+      else { med++; score -= 8; }
+    }
+    if (score < 0) score = 0;
+
+    scoreEl.textContent = score + "/100";
+    var pills = [];
+    if (crit) pills.push('<span class="badge b-crit">' + crit + ' Critical</span>');
+    if (high) pills.push('<span class="badge b-high">' + high + ' High</span>');
+    if (med) pills.push('<span class="badge b-med">' + med + ' Medium</span>');
+    if (!findings.length) pills.push('<span class="badge b-ok">0 Risks Detected</span>');
+    pillRowEl.innerHTML = pills.join("");
+
+    metaEl.textContent = findings.length ? (findings.length + " finding(s) · local only") : "Compliant · local only";
+    if (!findings.length) {
+      summaryEl.textContent = "Low risk: Sliding-window / proxy trust, 429 + Retry-After + RateLimit-* headers, and token-budget posture look compliant in this sample.";
+      findingsEl.innerHTML = '<div class="finding"><div class="finding-top"><span class="finding-title">No rate-limit bypass or missing-header issues detected</span><span class="badge b-ok">PASS</span></div><div class="finding-desc">For full 28-case loopback adversarial testing (including concurrency races, credential stuffing, and noisy-neighbor DoS), run RateLimitGuardKit locally against your live dev server.</div></div>';
+    } else {
+      summaryEl.textContent = "Detected " + findings.length + " rate-limit or cost-protection gap(s)" + (estTokens > 0 ? (" · Estimated request tokens: " + estTokens.toLocaleString()) : "") + ".";
+      findingsEl.innerHTML = findings.map(function (f) {
+        var cls = f.sev === "Critical" ? "b-crit" : (f.sev === "High" ? "b-high" : "b-med");
+        return '<div class="finding">' +
+          '<div class="finding-top"><span class="finding-title">' + escHtml(f.title) + '</span><span class="badge ' + cls + '">' + escHtml(f.sev) + '</span></div>' +
+          '<div class="finding-evidence">' + escHtml(f.evidence) + '</div>' +
+          '<div class="finding-desc">' + escHtml(f.desc) + '</div>' +
+        '</div>';
+      }).join("");
+    }
+  }
+
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-preset");
+      if (PRESETS[key]) {
+        inputEl.value = PRESETS[key];
+        runScan();
+      }
+    });
+  });
+
+  document.getElementById("btn-scan").addEventListener("click", runScan);
+
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    inputEl.value = "";
+    clearError();
+    scoreEl.textContent = "--";
+    pillRowEl.innerHTML = "";
+    findingsEl.innerHTML = "";
+    summaryEl.textContent = "Select a preset above or paste HTTP response headers, a rate-limit JSON config, or an AI request payload to run an offline inspection.";
+    metaEl.textContent = "Ready";
+  });
+
+  document.getElementById("btn-copy").addEventListener("click", function () {
+    var text = document.getElementById("fix-snippet").textContent || "";
+    function done() {
+      copyStatusEl.textContent = "Copied guard snippet to clipboard.";
+      setTimeout(function () { copyStatusEl.textContent = ""; }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

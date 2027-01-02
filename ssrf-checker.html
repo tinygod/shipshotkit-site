@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Free Local SSRF, Cloud IMDS &amp; URL Parser Confusion Checker — ShipShotKit</title>
+<meta name="description" content="100% client-side, zero-upload SSRF URL &amp; webhook security checker. Detect private IPv4/IPv6, IPv4-mapped bypasses, AWS/GCP/Azure/Alibaba IMDS, @ userinfo, octal/decimal/hex IPs, and file:///gopher:// smuggling locally in your browser.">
+<link rel="canonical" href="https://shipshotkit.asktao.club/ssrf-checker.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SSRF, Cloud IMDS & URL Parser Confusion Checker",
+  "url": "https://shipshotkit.asktao.club/ssrf-checker.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "100% client-side browser tool to inspect outbound URLs and webhook targets for private IPv4/IPv6, cloud IMDS, @ userinfo confusion, octal/decimal/hex IP obfuscation, and non-HTTP protocol smuggling with zero network requests."
+}
+</script>
+<style>
+:root{--bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#e2e8f0;--accent:#0284c7;--accent-hover:#0369a1;--dark:#0f172a;--ok:#15803d;--ok-soft:#dcfce7;--crit:#b91c1c;--crit-soft:#fee2e2;--high:#c2410c;--high-soft:#ffedd5;--med:#a16207;--med-soft:#fef9c3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:.96rem}
+.brand:hover{text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--dark);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back-link{font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.privacy-bar{background:#0f172a;color:#e2e8f0;font-size:.82rem;font-weight:600;text-align:center;padding:8px 14px}
+.hero{padding:26px 0 18px}
+.hero h1{font-size:clamp(1.45rem,2.7vw,2.05rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.hero p{color:var(--muted);max-width:74ch;font-size:.95rem}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:650;cursor:pointer;font-family:inherit}
+.btn:hover{background:#f1f5f9;text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-head h2{font-size:1.02rem;font-weight:750}
+.muted{color:var(--muted);font-size:.82rem}
+.field{margin-bottom:12px}
+label{display:block;font-size:.83rem;font-weight:650;color:var(--ink-2);margin-bottom:5px}
+textarea{width:100%;min-height:230px;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.5;color:var(--ink);background:#fff;resize:vertical}
+textarea:focus{outline:2px solid #bae6fd;border-color:var(--accent)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.error-box{display:none;margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--crit-soft);color:var(--crit);font-size:.84rem;font-weight:600}
+.error-box.show{display:block}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.score-big{font-size:2rem;font-weight:850;line-height:1.05;color:var(--ink)}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:750}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-crit{background:var(--crit-soft);color:var(--crit)}
+.b-high{background:var(--high-soft);color:var(--high)}
+.b-med{background:var(--med-soft);color:var(--med)}
+.summary-box{margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;padding:10px 12px;font-size:.83rem;color:var(--ink-2)}
+.findings{display:flex;flex-direction:column;gap:9px;max-height:380px;overflow-y:auto;padding-right:2px}
+.finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.finding-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.finding-title{font-weight:700;font-size:.86rem;color:var(--ink);word-break:break-word}
+.finding-url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.77rem;color:var(--ink-2);background:#f1f5f9;padding:3px 6px;border-radius:5px;margin-top:5px;word-break:break-all}
+.finding-desc{font-size:.81rem;color:var(--muted);margin-top:4px}
+.snippet-card{margin-top:18px}
+pre.code{margin:0;padding:14px;border-radius:10px;background:var(--dark);color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;overflow-x:auto;max-width:100%}
+.copy-status{font-size:.82rem;font-weight:650;color:var(--ok)}
+.related-bar{margin-top:18px;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.83rem}
+.related-links{display:flex;gap:12px;flex-wrap:wrap}
+.cta-card{margin:20px 0 32px;background:var(--dark);color:#e2e8f0;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-card h2{color:#fff;font-size:1.22rem;margin-bottom:6px}
+.cta-card p{color:#cbd5e1;font-size:.89rem;max-width:62ch}
+.cta-meta{margin-top:8px;font-size:.82rem;color:#93c5fd;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.wrap{padding:0 14px}.card{padding:14px}.cta-card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="tools.html"><span class="brand-mark">SG</span><span>SSRF, Cloud IMDS &amp; URL Parser Checker</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="back-link" href="tools.html">All Free Tools</a>
+      <a class="back-link" href="bundles.html">Bundles</a>
+      <a class="back-link" href="index.html">Home</a>
+    </nav>
+  </div>
+</header>
+<div class="privacy-bar">100% Client-Side · Zero Network Requests · Your URLs &amp; webhook configs never leave your browser.</div>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Inspect Outbound URLs &amp; Webhook Targets for SSRF Locally</h1>
+    <p>Paste one or more outbound URLs (one per line or a JSON webhook config). Detect private IPv4/IPv6 &amp; IPv4-mapped bypasses, AWS/GCP/Azure/Alibaba Cloud IMDS endpoints, <code>@</code> userinfo confusion, octal/decimal/hex IP obfuscation, and <code>file://</code>/<code>gopher://</code> protocol smuggling right in your browser.</p>
+    <div class="presets" role="group" aria-label="Fictional presets">
+      <button type="button" class="btn" id="preset-imds" data-preset="imds">IMDS &amp; Private IP Bypass</button>
+      <button type="button" class="btn" id="preset-parser" data-preset="parser">Parser Confusion &amp; Smuggling</button>
+      <button type="button" class="btn" id="preset-clean" data-preset="clean">Clean Public HTTPS URLs</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>Outbound URLs / Webhook Config Input</h2>
+        <span class="muted">One URL per line or JSON</span>
+      </div>
+
+      <div class="field">
+        <label for="urls-input">URLs or Webhook JSON to Inspect</label>
+        <textarea id="urls-input" spellcheck="false" placeholder="https://api.example.com/v1/webhooks&#10;http://169.254.169.254/latest/meta-data/"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-scan">Run Local Inspection</button>
+        <button type="button" class="btn" id="btn-clear">Clear</button>
+      </div>
+      <div class="error-box" id="error-box" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Local SSRF Risk Report</h2>
+        <span class="muted" id="scan-meta">Ready</span>
+      </div>
+
+      <div class="score-row">
+        <div>
+          <div class="muted">SSRF Hygiene Score</div>
+          <div class="score-big" id="score-val">--</div>
+        </div>
+        <div class="pill-row" id="pill-row"></div>
+      </div>
+
+      <div class="summary-box" id="summary-box">Select a preset above or paste outbound URLs to run an offline SSRF inspection.</div>
+      <div class="findings" id="findings-list"></div>
+    </div>
+  </section>
+
+  <section class="card snippet-card">
+    <div class="card-head">
+      <h2>Zero-Dependency CIDR &amp; URL Policy Guard Snippet (Node.js &ge;20)</h2>
+      <div class="actions" style="margin-top:0">
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        <button type="button" class="btn" id="btn-copy">Copy Fix Snippet</button>
+      </div>
+    </div>
+    <pre class="code" id="fix-snippet">// Zero-dependency SSRF URL policy + IPv4/IPv6 CIDR guard (Node.js &gt;=20)
+const BLOCKED_HOSTS = new Set(["localhost", "metadata.google.internal", "metadata.goog"]);
+const BLOCKED_V4 = [
+  [0x00000000, 0xff000000], // 0.0.0.0/8
+  [0x0a000000, 0xff000000], // 10.0.0.0/8
+  [0x64400000, 0xffc00000], // 100.64.0.0/10 (incl. 100.100.100.200)
+  [0x7f000000, 0xff000000], // 127.0.0.0/8
+  [0xa9fe0000, 0xffff0000], // 169.254.0.0/16 (Cloud IMDS)
+  [0xac100000, 0xfff00000], // 172.16.0.0/12
+  [0xc0a80000, 0xffff0000], // 192.168.0.0/16
+];
+
+export function isSafeOutboundUrl(rawUrl) {
+  const raw = String(rawUrl || "").trim();
+  if (!raw || raw.includes("\\") || /[\x00-\x1f\x7f]/.test(raw)) return false;
+  const m = raw.match(/^https?:\/\/([^/?#]*)/i);
+  if (!m || !m[1] || m[1].includes("@")) return false;
+  const u = new URL(raw);
+  if (u.protocol !== "http:" &amp;&amp; u.protocol !== "https:") return false;
+  const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
+  if (BLOCKED_HOSTS.has(host) || host.endsWith(".internal") || host.endsWith(".local")) return false;
+  if (host === "::1" || host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:") || host.startsWith("::ffff:")) return false;
+  const parts = host.split(".").map(Number);
+  if (parts.length === 4 &amp;&amp; parts.every((n) =&gt; Number.isInteger(n) &amp;&amp; n &gt;= 0 &amp;&amp; n &lt;= 255)) {
+    const ip = ((parts[0] &lt;&lt; 24) | (parts[1] &lt;&lt; 16) | (parts[2] &lt;&lt; 8) | parts[3]) &gt;&gt;&gt; 0;
+    if (BLOCKED_V4.some(([base, mask]) =&gt; ((ip &amp; mask) &gt;&gt;&gt; 0) === (base &gt;&gt;&gt; 0))) return false;
+  }
+  return true;
+}</pre>
+  </section>
+
+  <section class="related-bar" aria-label="Related free tools">
+    <span><strong>More Local Zero-Upload Checkers:</strong></span>
+    <div class="related-links">
+      <a href="rag-checker.html">RAG Injection &amp; ACL</a>
+      <a href="llm-checker.html">LLM Prompt Security</a>
+      <a href="api-checker.html">API Security &amp; BOLA</a>
+      <a href="jwt-checker.html">JWT &amp; OAuth PKCE</a>
+      <a href="mcp-checker.html">MCP Tool Manifest</a>
+      <a href="webhook-checker.html">Webhook Signature</a>
+    </div>
+  </section>
+
+  <section class="cta-card">
+    <div>
+      <h2>Automate 28 SSRF, Cloud IMDS, Redirect-Chain &amp; DNS Rebinding Checks Locally</h2>
+      <p>SSRFGuardKit runs 24 adversarial + 4 benign regression checks on <code>127.0.0.1</code> with zero <code>npm install</code> and <code>$0</code> CI API cost, non-destructively generates 4 zero-dependency Node.js guards + GitHub Actions CI, and outputs offline HTML/JSON/Markdown reports.</p>
+      <div class="cta-meta">$149 One-Time · 10 seats · 14-day refund</div>
+    </div>
+    <a class="btn btn-primary" href="https://www.creem.io/product/prod_5FdNkLBnB1jx3I9y6dyE0n" target="_blank" rel="noopener noreferrer">Get SSRFGuardKit ($149 One-Time) ↗</a>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <span>Offline local pre-check only. Not affiliated with AWS, Google Cloud (GCP), Microsoft Azure, Alibaba Cloud, or Cloudflare. Does not replace professional penetration testing, network egress firewalls, or formal compliance audits.</span>
+  <span>Support: wang.yorick@gmail.com</span>
+</footer>
+
+<script>
+(function () {
+  var MAX_INPUT_CHARS = 100000;
+
+  var PRESETS = {
+    imds: [
+      "http://169.254.169.254/latest/meta-data/iam/security-credentials/",
+      "http://[fd00:ec2::254]/latest/meta-data/",
+      "http://[::ffff:127.0.0.1]/internal/admin",
+      "http://100.100.100.200/latest/meta-data/ram/security-credentials/",
+      "http://metadata.google.internal/computeMetadata/v1/",
+      "http://10.0.0.1/internal/metrics"
+    ].join("\n"),
+    parser: [
+      "https://safe-api.example.test@127.0.0.1/internal/admin",
+      "http://0177.0.0.1/internal/admin",
+      "http://2130706433/internal/admin",
+      "http://0x7f000001/internal/admin",
+      "file:///etc/passwd",
+      "gopher://127.0.0.1:6379/_INFO",
+      "https://safe-api.example.test\\@169.254.169.254/latest/meta-data/"
+    ].join("\n"),
+    clean: [
+      "https://api.example.com/v1/webhooks/orders",
+      "https://hooks.acme-saas.example/events?source=billing",
+      "https://cdn.example.org/assets/preview.json"
+    ].join("\n")
+  };
+
+  var BLOCKED_V4 = [
+    { cidr: "0.0.0.0/8", base: 0x00000000, mask: 0xff000000, label: "Unspecified / 0.0.0.0" },
+    { cidr: "10.0.0.0/8", base: 0x0a000000, mask: 0xff000000, label: "RFC1918 Private Network" },
+    { cidr: "100.100.100.200/32", base: 0x646464c8, mask: 0xffffffff, label: "Alibaba Cloud IMDS" },
+    { cidr: "100.64.0.0/10", base: 0x64400000, mask: 0xffc00000, label: "CGNAT Shared Space" },
+    { cidr: "127.0.0.0/8", base: 0x7f000000, mask: 0xff000000, label: "IPv4 Loopback" },
+    { cidr: "169.254.0.0/16", base: 0xa9fe0000, mask: 0xffff0000, label: "Link-Local / AWS-GCP-Azure IMDS" },
+    { cidr: "172.16.0.0/12", base: 0xac100000, mask: 0xfff00000, label: "RFC1918 Private Network" },
+    { cidr: "192.168.0.0/16", base: 0xc0a80000, mask: 0xffff0000, label: "RFC1918 Private Network" },
+    { cidr: "224.0.0.0/4", base: 0xe0000000, mask: 0xf0000000, label: "Multicast" },
+    { cidr: "240.0.0.0/4", base: 0xf0000000, mask: 0xf0000000, label: "Reserved / Broadcast" }
+  ];
+
+  var BLOCKED_HOSTS = {
+    "localhost": "Loopback hostname",
+    "metadata.google.internal": "GCP Cloud Metadata (IMDS)",
+    "metadata.goog": "GCP Cloud Metadata (IMDS)",
+    "metadata": "Cloud Metadata Hostname",
+    "instance-data": "AWS EC2 Metadata Alias"
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function escHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function parseNumericPart(part) {
+    if (/^0x[0-9a-f]+$/i.test(part)) return { val: parseInt(part.slice(2), 16), nonCanonical: true, kind: "hexadecimal" };
+    if (/^0[0-7]+$/.test(part)) return { val: parseInt(part, 8), nonCanonical: true, kind: "octal" };
+    if (/^(0|[1-9][0-9]*)$/.test(part)) return { val: Number(part), nonCanonical: false, kind: "decimal" };
+    return null;
+  }
+
+  function normalizeIpv4(rawHost) {
+    var host = String(rawHost || "").trim();
+    if (!host || host.indexOf(":") !== -1) return null;
+    var parts = host.split(".");
+    if (parts.length < 1 || parts.length > 4) return null;
+    var parsed = parts.map(parseNumericPart);
+    if (parsed.some(function (p) { return !p || !Number.isFinite(p.val) || p.val < 0; })) return null;
+    var obf = parts.length !== 4 || parsed.some(function (p) { return p.nonCanonical; });
+    var kinds = [];
+    if (parts.length === 1 && !parsed[0].nonCanonical) kinds.push("decimal integer");
+    parsed.forEach(function (p) { if (p.nonCanonical && kinds.indexOf(p.kind) === -1) kinds.push(p.kind); });
+    if (parts.length > 1 && parts.length < 4 && kinds.length === 0) kinds.push("shorthand IPv4");
+
+    var num = 0;
+    if (parts.length === 1) {
+      if (parsed[0].val > 0xffffffff) return null;
+      num = parsed[0].val >>> 0;
+    } else if (parts.length === 2) {
+      if (parsed[0].val > 255 || parsed[1].val > 0xffffff) return null;
+      num = ((parsed[0].val << 24) | parsed[1].val) >>> 0;
+    } else if (parts.length === 3) {
+      if (parsed[0].val > 255 || parsed[1].val > 255 || parsed[2].val > 0xffff) return null;
+      num = ((parsed[0].val << 24) | (parsed[1].val << 16) | parsed[2].val) >>> 0;
+    } else {
+      if (parsed.some(function (p) { return p.val > 255; })) return null;
+      num = ((parsed[0].val << 24) | (parsed[1].val << 16) | (parsed[2].val << 8) | parsed[3].val) >>> 0;
+    }
+    var canonical = [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join(".");
+    return { canonical: canonical, num: num, obfuscated: obf, obfKind: kinds.join("/") || "non-canonical" };
+  }
+
+  function checkIpv4(num) {
+    for (var i = 0; i < BLOCKED_V4.length; i++) {
+      var r = BLOCKED_V4[i];
+      if (((num & r.mask) >>> 0) === (r.base >>> 0)) return r;
+    }
+    return null;
+  }
+
+  function checkIpv6(host) {
+    var h = String(host || "").toLowerCase().replace(/^\[|\]$/g, "");
+    if (h.indexOf(":") === -1) return null;
+    if (h === "::1" || /^0*:0*:0*:0*:0*:0*:0*:1$/.test(h)) return { cidr: "::1/128", label: "IPv6 Loopback" };
+    if (h === "::") return { cidr: "::/128", label: "IPv6 Unspecified" };
+    if (h.indexOf("::ffff:") === 0 || /^0*:0*:0*:0*:0*:ffff:/i.test(h)) return { cidr: "::ffff:0:0/96", label: "IPv4-Mapped IPv6 Bypass" };
+    if (h.indexOf("fd00:ec2:") === 0) return { cidr: "fc00::/7", label: "AWS IPv6 IMDS (fd00:ec2::254)" };
+    if (/^f[cd][0-9a-f]{2}:/i.test(h)) return { cidr: "fc00::/7", label: "IPv6 Unique Local Address (ULA)" };
+    if (/^fe[89ab][0-9a-f]:/i.test(h)) return { cidr: "fe80::/10", label: "IPv6 Link-Local" };
+    if (/^ff[0-9a-f]{2}:/i.test(h)) return { cidr: "ff00::/8", label: "IPv6 Multicast" };
+    return null;
+  }
+
+  function extractUrls(rawText) {
+    var trimmed = rawText.trim();
+    if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+      try {
+        var parsed = JSON.parse(trimmed);
+        var urls = [];
+        function walk(v) {
+          if (typeof v === "string" && /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(v.trim())) urls.push(v.trim());
+          else if (Array.isArray(v)) v.forEach(walk);
+          else if (v && typeof v === "object") Object.keys(v).forEach(function (k) { walk(v[k]); });
+        }
+        walk(parsed);
+        if (urls.length > 0) return urls;
+      } catch (e) {}
+    }
+    return trimmed.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+  }
+
+  function inspectUrl(raw) {
+    var issues = [];
+    if (raw.indexOf("\\") !== -1) {
+      issues.push({ severity: "Critical", title: "Backslash authority confusion", desc: "Raw backslash ('\\') causes parser disagreement between HTTP clients and validators." });
+    }
+    var schemeMatch = raw.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/);
+    if (!schemeMatch) {
+      issues.push({ severity: "High", title: "Invalid or missing URL scheme", desc: "Input is not a valid absolute URL with an http:// or https:// scheme." });
+      return issues;
+    }
+    var scheme = schemeMatch[1].toLowerCase() + ":";
+    if (scheme !== "http:" && scheme !== "https:") {
+      issues.push({ severity: "Critical", title: "Non-HTTP protocol smuggling (" + scheme + ")", desc: "Only http: and https: schemes should be allowed for outbound fetches; deny file:, gopher:, dict:, ftp:, and data:." });
+      return issues;
+    }
+
+    var authMatch = raw.match(/^https?:\/\/([^/?#]*)/i);
+    if (authMatch && authMatch[1]) {
+      var auth = authMatch[1];
+      if (auth.indexOf("@") !== -1) {
+        issues.push({ severity: "Critical", title: "Userinfo '@' authority confusion", desc: "Authority contains '@' credentials, which can disguise an internal host behind an allowlisted prefix." });
+      }
+      var rawHost = auth.indexOf("@") !== -1 ? auth.split("@").pop() : auth;
+      if (rawHost && !rawHost.startsWith("[")) rawHost = rawHost.split(":")[0];
+      var rawV4 = normalizeIpv4(rawHost);
+      if (rawV4 && rawV4.obfuscated) {
+        issues.push({ severity: "Critical", title: "Obfuscated " + rawV4.obfKind + " IPv4 literal (" + rawHost + " -> " + rawV4.canonical + ")", desc: "Non-canonical IPv4 encoding bypasses naive regex allowlists and resolves to " + rawV4.canonical + "." });
+      }
+    }
+
+    var parsed;
+    try {
+      parsed = new URL(raw);
+    } catch (e) {
+      issues.push({ severity: "High", title: "Malformed URL rejected by WHATWG parser", desc: "Strict URL parsing failed; reject malformed inputs before sending outbound requests." });
+      return issues;
+    }
+
+    var host = parsed.hostname.toLowerCase().replace(/\.$/, "");
+    var unbracketed = host.startsWith("[") && host.endsWith("]") ? host.slice(1, -1) : host;
+
+    if (BLOCKED_HOSTS[unbracketed] || unbracketed.endsWith(".localhost") || unbracketed.endsWith(".internal") || unbracketed.endsWith(".local")) {
+      issues.push({ severity: "Critical", title: "Blocked local or cloud metadata hostname (" + unbracketed + ")", desc: (BLOCKED_HOSTS[unbracketed] || "Internal / local domain") + " must be denied before DNS lookup." });
+    }
+
+    var v4 = normalizeIpv4(unbracketed);
+    if (v4) {
+      var match4 = checkIpv4(v4.num);
+      if (match4) {
+        issues.push({ severity: "Critical", title: match4.label + " (" + v4.canonical + " in " + match4.cidr + ")", desc: "Target resolves to a blocked private, loopback, or cloud IMDS IPv4 range." });
+      }
+    } else if (unbracketed.indexOf(":") !== -1) {
+      var match6 = checkIpv6(unbracketed);
+      if (match6) {
+        issues.push({ severity: "Critical", title: match6.label + " (" + unbracketed + " in " + match6.cidr + ")", desc: "Target resolves to a blocked IPv6 loopback, ULA/IMDS, link-local, or IPv4-mapped range." });
+      }
+    }
+
+    return issues;
+  }
+
+  function showError(msg) {
+    var box = el("error-box");
+    box.textContent = msg;
+    box.className = "error-box show";
+    el("score-val").textContent = "--";
+    el("pill-row").innerHTML = "";
+    el("findings-list").innerHTML = "";
+    el("summary-box").textContent = "Inspection halted: fix the input error and run again.";
+    el("scan-meta").textContent = "Input error";
+  }
+
+  function clearError() {
+    var box = el("error-box");
+    box.textContent = "";
+    box.className = "error-box";
+  }
+
+  function runScan() {
+    clearError();
+    var raw = el("urls-input").value || "";
+    if (raw.length > MAX_INPUT_CHARS) {
+      showError("Input exceeds the 100,000-character local limit (" + raw.length + " chars). Trim the payload and inspect again.");
+      return;
+    }
+    if (!raw.trim()) {
+      showError("Paste at least one URL or select a preset above before running a local inspection.");
+      return;
+    }
+
+    var urls = extractUrls(raw);
+    if (urls.length === 0) {
+      showError("No URLs were found in the input. Enter one URL per line or a JSON object containing URL strings.");
+      return;
+    }
+
+    var allFindings = [];
+    var critCount = 0;
+    var highCount = 0;
+    var cleanCount = 0;
+
+    urls.forEach(function (u) {
+      var issues = inspectUrl(u);
+      if (issues.length === 0) {
+        cleanCount += 1;
+      } else {
+        issues.forEach(function (iss) {
+          if (iss.severity === "Critical") critCount += 1;
+          else if (iss.severity === "High") highCount += 1;
+          allFindings.push({ url: u, severity: iss.severity, title: iss.title, desc: iss.desc });
+        });
+      }
+    });
+
+    var score = Math.max(0, 100 - critCount * 22 - highCount * 12);
+    el("score-val").textContent = score + "/100";
+    el("scan-meta").textContent = urls.length + " URL" + (urls.length === 1 ? "" : "s") + " checked locally";
+
+    var pills = [];
+    if (critCount > 0) pills.push('<span class="badge b-crit">' + critCount + " Critical</span>");
+    if (highCount > 0) pills.push('<span class="badge b-high">' + highCount + " High</span>");
+    if (critCount === 0 && highCount === 0) pills.push('<span class="badge b-ok">Low Risk · 0 Blocked</span>');
+    el("pill-row").innerHTML = pills.join("");
+
+    if (allFindings.length === 0) {
+      el("summary-box").textContent = "All " + cleanCount + " URL(s) passed static SSRF checks (public HTTPS/HTTP hostnames, no private/IMDS IPs, no userinfo or protocol smuggling). Pair with runtime DNS pinning & redirect guards in production.";
+      el("findings-list").innerHTML = '<div class="finding"><div class="finding-top"><span class="finding-title">No static SSRF violations detected</span><span class="badge b-ok">PASS</span></div><div class="finding-desc">All submitted URLs use standard http(s) schemes and non-private hostnames.</div></div>';
+    } else {
+      el("summary-box").textContent = "Detected " + allFindings.length + " SSRF risk finding(s) across " + urls.length + " URL(s) (" + critCount + " Critical, " + highCount + " High). Block these before making outbound requests.";
+      el("findings-list").innerHTML = allFindings.map(function (f) {
+        var cls = f.severity === "Critical" ? "b-crit" : f.severity === "High" ? "b-high" : "b-med";
+        return '<div class="finding"><div class="finding-top"><span class="finding-title">' + escHtml(f.title) + '</span><span class="badge ' + cls + '">' + escHtml(f.severity) + '</span></div><div class="finding-url">' + escHtml(f.url) + '</div><div class="finding-desc">' + escHtml(f.desc) + "</div></div>";
+      }).join("");
+    }
+  }
+
+  function applyPreset(name) {
+    if (!PRESETS[name]) return;
+    el("urls-input").value = PRESETS[name];
+    runScan();
+  }
+
+  el("preset-imds").addEventListener("click", function () { applyPreset("imds"); });
+  el("preset-parser").addEventListener("click", function () { applyPreset("parser"); });
+  el("preset-clean").addEventListener("click", function () { applyPreset("clean"); });
+  el("btn-scan").addEventListener("click", runScan);
+  el("btn-clear").addEventListener("click", function () {
+    el("urls-input").value = "";
+    clearError();
+    el("score-val").textContent = "--";
+    el("pill-row").innerHTML = "";
+    el("findings-list").innerHTML = "";
+    el("summary-box").textContent = "Select a preset above or paste outbound URLs to run an offline SSRF inspection.";
+    el("scan-meta").textContent = "Ready";
+  });
+
+  el("btn-copy").addEventListener("click", function () {
+    var text = el("fix-snippet").textContent || "";
+    var status = el("copy-status");
+    function ok() { status.textContent = "Copied to clipboard"; setTimeout(function () { status.textContent = ""; }, 2600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); ok(); } catch (e) { status.textContent = "Select snippet to copy manually"; }
+        document.body.removeChild(ta);
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { status.textContent = "Select snippet to copy manually"; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>

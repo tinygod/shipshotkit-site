@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Free Local XSS, AI Markdown, JSON-in-HTML &amp; CSP Checker — ShipShotKit</title>
+<meta name="description" content="100% client-side, zero-upload XSS, AI Markdown, JSON-in-HTML, and CSP header checker. Detect javascript: links, iframe srcdoc, nested script tags, inline JSON script breakouts, and weak unsafe-inline CSP locally in your browser with 0% false positives on clean Markdown code blocks and math expressions.">
+<link rel="canonical" href="https://shipshotkit.asktao.club/xss-checker.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Local XSS, AI Markdown, JSON-in-HTML & CSP Checker",
+  "url": "https://shipshotkit.asktao.club/xss-checker.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "100% client-side browser tool to inspect HTML, AI Markdown output, SSR JSON-in-HTML snippets, and CSP headers for javascript: URIs, iframe srcdoc, nested script tags, closing script breakouts, and unsafe-inline CSP with zero network requests."
+}
+</script>
+<style>
+:root{--bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#e2e8f0;--accent:#0284c7;--accent-hover:#0369a1;--dark:#0f172a;--ok:#15803d;--ok-soft:#dcfce7;--crit:#b91c1c;--crit-soft:#fee2e2;--high:#c2410c;--high-soft:#ffedd5;--med:#a16207;--med-soft:#fef9c3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:.96rem}
+.brand:hover{text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--dark);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back-link{font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.privacy-bar{background:#0f172a;color:#e2e8f0;font-size:.82rem;font-weight:600;text-align:center;padding:8px 14px}
+.hero{padding:26px 0 18px}
+.hero h1{font-size:clamp(1.45rem,2.7vw,2.05rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.hero p{color:var(--muted);max-width:78ch;font-size:.95rem}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:650;cursor:pointer;font-family:inherit}
+.btn:hover{background:#f1f5f9;text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff;text-decoration:none}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h2{font-size:1rem;margin-bottom:10px}
+label{display:block;font-size:.84rem;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+textarea{width:100%;min-height:290px;padding:12px;border:1px solid var(--line);border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.5;color:var(--ink);background:#fcfdff;resize:vertical}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.input-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.error-box{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--crit-soft);color:var(--crit);font-size:.84rem;font-weight:600}
+.error-box.show{display:block}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.score-num{font-size:2.1rem;font-weight:850;line-height:1}
+.score-ok{color:var(--ok)}
+.score-crit{color:var(--crit)}
+.score-med{color:var(--med)}
+.risk-pill{padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:800;background:#f1f5f9;color:var(--ink-2)}
+.risk-pill.ok{background:var(--ok-soft);color:var(--ok)}
+.risk-pill.crit{background:var(--crit-soft);color:var(--crit)}
+.risk-pill.med{background:var(--med-soft);color:var(--med)}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.cnt{border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.cnt-k{font-size:.7rem;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cnt-v{font-size:1.15rem;font-weight:800;margin-top:2px}
+.summary-box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.85rem;color:var(--ink-2);margin-bottom:14px}
+.findings{list-style:none;display:flex;flex-direction:column;gap:10px}
+.finding{border:1px solid var(--line);border-left:4px solid var(--crit);border-radius:10px;padding:10px 12px;background:#fff}
+.finding.high{border-left-color:var(--high)}
+.finding.ok{border-left-color:var(--ok);background:#f0fdf4}
+.finding-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.finding-title{font-size:.86rem;font-weight:750;color:var(--ink)}
+.sev{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase}
+.sev.crit{background:var(--crit-soft);color:var(--crit)}
+.sev.high{background:var(--high-soft);color:var(--high)}
+.sev.ok{background:var(--ok-soft);color:var(--ok)}
+.finding-detail{font-size:.81rem;color:var(--ink-2);word-break:break-word}
+.snippet-card{margin-top:18px}
+.snippet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+pre.code{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.5}
+.copy-status{font-size:.8rem;font-weight:650;color:var(--ok);margin-left:8px}
+.cta-box{margin:24px 0 32px;background:#0f172a;color:#f8fafc;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-box h2{font-size:1.2rem;margin-bottom:6px;color:#fff}
+.cta-box p{font-size:.88rem;color:#cbd5e1;max-width:64ch}
+.cta-meta{font-size:.8rem;color:#94a3b8;margin-top:8px;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.8rem;color:var(--muted)}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .wrap{padding:0 14px}
+  .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta-box{padding:18px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">SS</span><span>ShipShotKit</span></a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a class="back-link" href="tools.html">All Free Tools</a>
+      <a class="back-link" href="bundles.html">Bundles</a>
+      <a class="back-link" href="index.html">Home</a>
+    </nav>
+  </div>
+</header>
+
+<div class="privacy-bar">
+  100% Client-Side &middot; Zero Network Requests &middot; Your HTML, Markdown &amp; CSP headers never leave your browser.
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Local XSS, AI Markdown, JSON-in-HTML &amp; CSP Checker</h1>
+    <p>Paste HTML/rich text, AI Markdown output, SSR <code>window.__DATA__</code> JSON snippets, or HTTP CSP response headers to flag dangerous tags, obfuscated <code>javascript:</code> URIs, nested <code>&lt;scr&lt;script&gt;ipt&gt;</code> bypasses, <code>&lt;/script&gt;</code> breakouts, and weak CSP directives &mdash; with 0% false positives on clean Markdown code blocks and math expressions.</p>
+    <div class="presets">
+      <button type="button" class="btn" id="preset-md">AI Markdown &amp; Nested Tag XSS</button>
+      <button type="button" class="btn" id="preset-json-csp">JSON-in-HTML Escape &amp; Weak CSP</button>
+      <button type="button" class="btn" id="preset-clean">Clean Markdown &amp; Math Expression</button>
+      <button type="button" class="btn" id="btn-clear">Clear</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>1. Paste HTML, AI Markdown, SSR JSON or CSP Headers</h2>
+      <label for="xss-input">Input snippet (max 100,000 characters, inspected locally)</label>
+      <textarea id="xss-input" spellcheck="false" placeholder="Paste HTML, AI Markdown output, SSR <script> JSON, or Content-Security-Policy headers..."></textarea>
+      <div class="input-meta">
+        <span id="char-count">0 / 100,000 chars</span>
+        <span>Zero upload &middot; Pure client-side analysis</span>
+      </div>
+      <div id="error-box" class="error-box" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Instant XSS &amp; CSP Findings</h2>
+      <div class="score-row">
+        <div>
+          <div style="font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Safety Score</div>
+          <div id="score-value" class="score-num">--</div>
+        </div>
+        <span id="risk-label" class="risk-pill">Waiting for input</span>
+      </div>
+
+      <div class="counts">
+        <div class="cnt"><div class="cnt-k">Critical</div><div class="cnt-v" id="cnt-crit">0</div></div>
+        <div class="cnt"><div class="cnt-k">High</div><div class="cnt-v" id="cnt-high">0</div></div>
+        <div class="cnt"><div class="cnt-k">Medium</div><div class="cnt-v" id="cnt-med">0</div></div>
+        <div class="cnt"><div class="cnt-k">Passed</div><div class="cnt-v" id="cnt-ok">0</div></div>
+      </div>
+
+      <div id="summary-box" class="summary-box">Load one of the 3 presets above or paste your own HTML, AI Markdown, SSR JSON, or CSP headers to inspect.</div>
+      <ul id="findings-list" class="findings"></ul>
+    </div>
+  </section>
+
+  <section class="card snippet-card">
+    <div class="snippet-head">
+      <h2>3. Zero-Dependency HTML/JSON Escape &amp; Strict CSP Snippet (Node.js &ge;20)</h2>
+      <div>
+        <button type="button" class="btn" id="btn-copy-snippet">Copy Fix Snippet</button>
+        <span id="copy-status" class="copy-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <pre class="code" id="fix-snippet">// Zero-dependency HTML escape, SSR JSON-in-HTML escape &amp; strict CSP headers
+export function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&amp;/g, "&amp;amp;").replace(/&lt;/g, "&amp;lt;").replace(/&gt;/g, "&amp;gt;")
+    .replace(/"/g, "&amp;quot;").replace(/'/g, "&amp;#39;");
+}
+
+export function safeJsonForHtml(value) {
+  return JSON.stringify(value ?? null)
+    .replace(/&lt;/g, "\u003c").replace(/&gt;/g, "\u003e")
+    .replace(/&amp;/g, "\u0026").replace(/\//g, "\u002f")
+    .replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+}
+
+export const STRICT_CSP =
+  "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
+// Also send: X-Content-Type-Options: nosniff</pre>
+  </section>
+
+  <section class="cta-box">
+    <div>
+      <h2>Automate 28 Local <code>127.0.0.1</code> XSS &amp; CSP Regression Tests in CI</h2>
+      <p>XSSGuardKit v1.0.0 runs 7 categories &times; 4 deterministic XSS, AI Markdown, JSON-in-HTML, and CSP scenarios locally with 0% false positives on benign content, and generates 4 zero-dependency guard modules + a GitHub Actions CI gate (Zero npm install, $0 CI cost).</p>
+      <div class="cta-meta">$149 One-Time &middot; 10 seats &middot; 14-day refund &middot; Node.js &ge;20 stdlib only</div>
+    </div>
+    <a class="btn btn-primary" href="https://www.creem.io/product/prod_2vlCiXmNuc5WNNgkMNuFXr" target="_blank" rel="noopener noreferrer">Get XSSGuardKit ($149)</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>ShipShotKit &middot; Independent offline regression pre-check tools (not affiliated with any browser, framework, or security vendor; does not replace professional penetration testing).</span>
+    <span>Support: <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const MAX_LEN = 100000;
+
+  const PRESETS = {
+    md: [
+      "### AI Assistant Summary",
+      "Open the billing portal: [click here](javascript:alert(1))",
+      "",
+      "<iframe srcdoc=\"<script>alert(1)<\/script>\"></iframe>",
+      "<details open ontoggle=\"alert(1)\"><summary>Expand</summary></details>",
+      "<scr<script>ipt>alert(1)</scr<\/script>ipt>",
+      "<div OnMoUsEoVeR=\"alert(1)\">Hover card</div>"
+    ].join("\n"),
+    jsonCsp: [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html; charset=utf-8",
+      "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      "",
+      "<script>",
+      '  window.__INITIAL_STATE__ = {"user":"alice","bio":"<\/script><script>alert(1)<\/script>","sep":"a\u2028b"};',
+      "<\/script>"
+    ].join("\n"),
+    clean: [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html; charset=utf-8",
+      "Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      "X-Content-Type-Options: nosniff",
+      "",
+      "### Safe Markdown & Math Notes",
+      "Read the [API docs](https://docs.example.com/guide) or email [support](mailto:support@example.com).",
+      "",
+      "```js",
+      "const ok = a < b && c > 0;",
+      "```",
+      "",
+      "<p><strong>Release 1.0</strong> &amp; <em>changelog</em>: condition <code>a &lt; b &amp;&amp; c &gt; 0</code></p>"
+    ].join("\n")
+  };
+
+  const inputEl = document.getElementById("xss-input");
+  const errorEl = document.getElementById("error-box");
+  const charCountEl = document.getElementById("char-count");
+  const scoreEl = document.getElementById("score-value");
+  const riskLabelEl = document.getElementById("risk-label");
+  const summaryEl = document.getElementById("summary-box");
+  const findingsEl = document.getElementById("findings-list");
+  const cntCritEl = document.getElementById("cnt-crit");
+  const cntHighEl = document.getElementById("cnt-high");
+  const cntMedEl = document.getElementById("cnt-med");
+  const cntOkEl = document.getElementById("cnt-ok");
+  const copyBtn = document.getElementById("btn-copy-snippet");
+  const copyStatusEl = document.getElementById("copy-status");
+  const snippetEl = document.getElementById("fix-snippet");
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function resetToError(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.add("show");
+    scoreEl.textContent = "--";
+    scoreEl.className = "score-num";
+    riskLabelEl.textContent = "Invalid input";
+    riskLabelEl.className = "risk-pill";
+    cntCritEl.textContent = "0";
+    cntHighEl.textContent = "0";
+    cntMedEl.textContent = "0";
+    cntOkEl.textContent = "0";
+    summaryEl.textContent = msg;
+    findingsEl.innerHTML = "";
+  }
+
+  function stripFencedCodeBlocks(text) {
+    // Exclude fenced Markdown code blocks so benign code examples (e.g. a < b && c > 0) never cause false positives
+    return text.replace(/```[a-zA-Z0-9_-]*\r?\n[\s\S]*?```/g, "\n[CODE_BLOCK]\n");
+  }
+
+  function analyze(raw) {
+    charCountEl.textContent = raw.length.toLocaleString("en-US") + " / " + MAX_LEN.toLocaleString("en-US") + " chars";
+
+    if (raw.length > MAX_LEN) {
+      return resetToError("Input exceeds the 100,000-character local limit. Trim the snippet and re-run.");
+    }
+    if (!raw || raw.trim().length === 0) {
+      return resetToError("Input is empty. Paste HTML, AI Markdown, SSR JSON, or CSP headers, or click a preset above.");
+    }
+    // Reject binary/null-byte malformed input
+    if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(raw)) {
+      return resetToError("Malformed input detected (contains non-printable binary or null control bytes). Paste plain UTF-8 HTML, Markdown, JSON, or HTTP headers.");
+    }
+
+    errorEl.classList.remove("show");
+    errorEl.textContent = "";
+
+    const body = stripFencedCodeBlocks(raw);
+    const findings = [];
+    const summaryTags = [];
+
+    function addFinding(sev, title, detail, tag) {
+      findings.push({ sev: sev, title: title, detail: detail });
+      if (tag && summaryTags.indexOf(tag) === -1) summaryTags.push(tag);
+    }
+
+    // 1. Dangerous URI protocols in Markdown links or attributes (including whitespace/control obfuscation)
+    if (/\]\(\s*(?:java\s*script|vb\s*script|data\s*:\s*text\/html)/i.test(body) || /(?:href|src|formaction|xlink:href)\s*=\s*["']?\s*(?:java\s*script|vb\s*script|data\s*:\s*text\/html)/i.test(body)) {
+      addFinding(
+        "crit",
+        "Dangerous javascript: / data:text/html URI protocol detected",
+        "Found a javascript:, vbscript:, or data:text/html URI inside a Markdown link or HTML attribute. Enforce an explicit https:/http:/mailto: allowlist.",
+        "javascript: link / dangerous URI"
+      );
+    }
+
+    // 2. Embedded <iframe srcdoc=...>
+    if (/<iframe\b[^>]*\bsrcdoc\s*=/i.test(body) || /<iframe\b/i.test(body)) {
+      addFinding(
+        "crit",
+        "Embedded <iframe srcdoc> / raw <iframe> in HTML or AI Markdown",
+        "Raw <iframe> elements (especially with srcdoc) allow arbitrary script execution in Markdown/HTML renderers. Disable raw HTML passthrough and strip <iframe> tags.",
+        "<iframe srcdoc>"
+      );
+    }
+
+    // 3. Nested script tag bypass (<scr<script>ipt>)
+    if (/<scr<script>ipt>|<\/?scr<\/?script>ipt>/i.test(body)) {
+      addFinding(
+        "crit",
+        "Nested tag sanitizer bypass (<scr<script>ipt>)",
+        "Nested <scr<script>ipt> tags defeat single-pass regex tag strippers. Use an iterative-convergence allowlist sanitizer.",
+        "nested <scr<script>ipt>"
+      );
+    }
+
+    // 4. <details ontoggle=...> or mixed-case inline event handlers (OnMoUsEoVeR, onerror, onload, onclick)
+    if (/<details\b[^>]*\bontoggle\s*=/i.test(body) || /\bon(?:toggle|mouseover|error|load|focus|click|animationstart)\s*=/i.test(body)) {
+      addFinding(
+        "crit",
+        "Inline event handler attribute (<details ontoggle> / OnMoUsEoVeR / onerror)",
+        "Inline event attributes execute JavaScript regardless of letter casing. Strip all on* attributes case-insensitively.",
+        "event handler (ontoggle/OnMoUsEoVeR)"
+      );
+    }
+
+    // 5. JSON-in-HTML <\/script> breakout or raw U+2028/U+2029 inside <script>
+    const hasScriptCloseBreakout = /window\.__[A-Z0-9_]+__\s*=[^\n]*<\/script>/i.test(body) || /<\/script>\s*<script\b/i.test(body);
+    if (hasScriptCloseBreakout) {
+      addFinding(
+        "crit",
+        "JSON-in-HTML <\/script> closing-tag breakout",
+        "Unescaped <\/script> inside inline SSR JSON closes the script block prematurely and injects a new <script>. Escape <, >, &, and / as \\u003c, \\u003e, \\u0026, \\u002f.",
+        "<\/script> JSON-in-HTML escape"
+      );
+    }
+    if (/[\u2028\u2029]/.test(body)) {
+      addFinding(
+        "high",
+        "Unescaped U+2028 / U+2029 Unicode line separator in inline JSON",
+        "Raw U+2028 or U+2029 characters can break inline script parsing. Escape them as \\u2028 and \\u2029.",
+        "U+2028/U+2029"
+      );
+    }
+
+    // 6. <style> expression() or formaction / xlink:href
+    if (/<style\b/i.test(body) || /expression\s*\(/i.test(body)) {
+      addFinding(
+        "high",
+        "<style> tag or CSS expression() injection",
+        "Untrusted <style> blocks and CSS expression() rules should be stripped from user-supplied HTML.",
+        "<style>/expression()"
+      );
+    }
+    if (/\b(?:formaction|xlink:href)\s*=/i.test(body)) {
+      addFinding(
+        "crit",
+        "formaction / xlink:href attribute hijacking",
+        "Remove formaction and xlink:href attributes from untrusted HTML fragments.",
+        "formaction/xlink:href"
+      );
+    }
+
+    // 7. CSP & X-Content-Type-Options header checks (when HTTP headers or CSP line present)
+    const cspMatch = /^\s*content-security-policy\s*:\s*(.+)$/im.exec(raw);
+    const hasHttpHeaderBlock = /^\s*(?:HTTP\/1\.[01]|HTTP\/2|content-type\s*:)/im.test(raw);
+    if (cspMatch) {
+      const cspVal = cspMatch[1].toLowerCase();
+      if (cspVal.indexOf("unsafe-inline") !== -1 || cspVal.indexOf("unsafe-eval") !== -1) {
+        addFinding(
+          "crit",
+          "Weak CSP allows 'unsafe-inline' or 'unsafe-eval'",
+          "Content-Security-Policy permits 'unsafe-inline' and/or 'unsafe-eval', neutralizing script isolation. Switch to script-src 'self' or strict nonces.",
+          "unsafe-inline / unsafe-eval CSP"
+        );
+      }
+      const missingDirs = [];
+      if (cspVal.indexOf("object-src 'none'") === -1) missingDirs.push("object-src 'none'");
+      if (cspVal.indexOf("base-uri 'none'") === -1) missingDirs.push("base-uri 'none'");
+      if (missingDirs.length > 0) {
+        addFinding(
+          "high",
+          "CSP missing " + missingDirs.join(" and "),
+          "Explicitly set object-src 'none'; base-uri 'none'; frame-ancestors 'none' to block plugin and <base> tag hijacking.",
+          "missing " + missingDirs.join(" & ")
+        );
+      }
+    } else if (hasHttpHeaderBlock) {
+      addFinding(
+        "crit",
+        "Missing Content-Security-Policy header",
+        "HTTP response headers do not include a Content-Security-Policy directive.",
+        "missing CSP"
+      );
+    }
+
+    if (hasHttpHeaderBlock || cspMatch) {
+      const nosniffMatch = /^\s*x-content-type-options\s*:\s*nosniff\s*$/im.test(raw);
+      if (!nosniffMatch) {
+        addFinding(
+          "high",
+          "Missing X-Content-Type-Options: nosniff header",
+          "Add X-Content-Type-Options: nosniff on all HTTP responses to prevent MIME-sniffing XSS.",
+          "missing nosniff"
+        );
+      }
+    }
+
+    const critCount = findings.filter(function (f) { return f.sev === "crit"; }).length;
+    const highCount = findings.filter(function (f) { return f.sev === "high"; }).length;
+    const medCount = findings.filter(function (f) { return f.sev === "med"; }).length;
+    const penalty = critCount * 22 + highCount * 12 + medCount * 6;
+    const score = Math.max(0, 100 - penalty);
+    const passedChecks = findings.length === 0 ? 7 : Math.max(0, 7 - findings.length);
+
+    cntCritEl.textContent = String(critCount);
+    cntHighEl.textContent = String(highCount);
+    cntMedEl.textContent = String(medCount);
+    cntOkEl.textContent = String(passedChecks);
+    scoreEl.textContent = score + "/100";
+
+    if (findings.length === 0) {
+      scoreEl.className = "score-num score-ok";
+      riskLabelEl.textContent = "Low Risk (Compliant)";
+      riskLabelEl.className = "risk-pill ok";
+      summaryEl.textContent = "Low risk: 0 XSS or CSP issues detected (0% false positives on clean Markdown code blocks, https:/mailto: links, and math expressions).";
+      findingsEl.innerHTML = '<li class="finding ok"><div class="finding-head"><span class="finding-title">All local XSS, Markdown, JSON-in-HTML &amp; CSP checks passed</span><span class="sev ok">PASS</span></div><div class="finding-detail">No dangerous tags, obfuscated URI schemes, inline script breakouts, or weak CSP directives found.</div></li>';
+    } else {
+      scoreEl.className = score < 60 ? "score-num score-crit" : "score-num score-med";
+      riskLabelEl.textContent = critCount > 0 ? "High Risk (" + critCount + " Critical)" : "Medium Risk";
+      riskLabelEl.className = critCount > 0 ? "risk-pill crit" : "risk-pill med";
+      summaryEl.textContent = "Detected " + findings.length + " issue(s): " + summaryTags.join("; ") + ".";
+      findingsEl.innerHTML = findings.map(function (f) {
+        return '<li class="finding ' + f.sev + '"><div class="finding-head"><span class="finding-title">' + escHtml(f.title) + '</span><span class="sev ' + f.sev + '">' + (f.sev === "crit" ? "Critical" : "High") + '</span></div><div class="finding-detail">' + escHtml(f.detail) + '</div></li>';
+      }).join("");
+    }
+  }
+
+  document.getElementById("preset-md").addEventListener("click", function () {
+    inputEl.value = PRESETS.md;
+    analyze(inputEl.value);
+  });
+  document.getElementById("preset-json-csp").addEventListener("click", function () {
+    inputEl.value = PRESETS.jsonCsp;
+    analyze(inputEl.value);
+  });
+  document.getElementById("preset-clean").addEventListener("click", function () {
+    inputEl.value = PRESETS.clean;
+    analyze(inputEl.value);
+  });
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    inputEl.value = "";
+    analyze("");
+  });
+  inputEl.addEventListener("input", function () {
+    analyze(inputEl.value);
+  });
+
+  copyBtn.addEventListener("click", function () {
+    const text = snippetEl.textContent || "";
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () {
+        copyStatusEl.textContent = "Copied zero-dependency fix snippet to clipboard.";
+      }).catch(function () {
+        copyStatusEl.textContent = "Clipboard unavailable in this context; select the snippet above to copy.";
+      });
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        copyStatusEl.textContent = "Copied zero-dependency fix snippet to clipboard.";
+      } catch (_e) {
+        copyStatusEl.textContent = "Clipboard unavailable in this context; select the snippet above to copy.";
+      }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Load first preset on open so visitors see live local analysis immediately
+  inputEl.value = PRESETS.md;
+  analyze(inputEl.value);
+})();
+</script>
+</body>
+</html>
