@@ -1,21 +1,21 @@
 # ShipShotKit & Indie Dev AI Automation Kits — Full Reference
 
-> Expanded Markdown reference for agents and developers covering the twelve paid products sold at https://shipshotkit.asktao.club/ (ten standalone Node.js 20+ kits and two bundles), the nine free zero-network-request browser tools, eight English engineering guides, exact Creem product URLs, runtime requirements, and refund/license terms.
+> Expanded Markdown reference for agents and developers covering the twenty-three paid products sold at https://shipshotkit.asktao.club/ (twenty standalone Node.js 20+ kits and three bundles), the nineteen free zero-network-request browser tools, nineteen English engineering guides, exact Creem product URLs, runtime requirements, and refund/license terms.
 
 Base URL: https://shipshotkit.asktao.club/
 
 Site: https://shipshotkit.asktao.club/
 Support: wang.yorick@gmail.com
 Merchant of Record: Creem (checkout, billing, and sales tax/VAT)
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 Free tools and guides directory: https://shipshotkit.asktao.club/tools.html
 Bundle comparison: https://shipshotkit.asktao.club/bundles.html
 
 ## Summary
 
-ShipShotKit is a product hub for indie developers and AI automation builders. It sells twelve downloadable, one-time-purchase products (ten standalone kits and two bundles) that run locally with zero `npm install`, and hosts nine free in-browser tools that perform checks without network requests or uploads.
+ShipShotKit is a product hub for indie developers and AI automation builders. It sells twenty-three downloadable, one-time-purchase products (twenty standalone kits and three bundles) that run locally with zero `npm install`, and hosts nineteen free in-browser tools that perform checks without network requests or uploads.
 
-The twelve paid products are:
+The twenty-three paid products are:
 
 1. Indie Dev & AI Automation All-Access Bundle — $249 one-time ($356 value / Save $107), 10 seats
 2. ShipShotKit — $49 one-time, 5 seats
@@ -29,12 +29,23 @@ The twelve paid products are:
 10. Complete Indie & AI Engineering All-Access Bundle v2 — $399 one-time ($922 value / Save $523), 10 seats
 11. AuthGuardKit — $149 one-time, 10 seats
 12. RAGGuardKit — $149 one-time, 10 seats
+13. SSRFGuardKit — $149 one-time, 10 seats
+14. SQLGuardKit — $149 one-time, 10 seats
+15. UploadGuardKit — $149 one-time, 10 seats
+16. RateLimitGuardKit — $149 one-time, 10 seats
+17. CORSGuardKit — $149 one-time, 10 seats
+18. SecretGuardKit — $149 one-time, 10 seats
+19. XSSGuardKit — $149 one-time, 10 seats
+20. ProtoGuardKit — $149 one-time, 10 seats
+21. AgentScopeGuardKit — $149 one-time, 10 seats
+22. GraphQLGuardKit — $149 one-time, 10 seats
+23. Complete Indie & AI Engineering All-Access Bundle v3 — $499 one-time ($1,965 value / Save $1,466 / 74.6% OFF), 10 seats
 
 There is no subscription. Each purchase is delivered as an instant ZIP download after Creem checkout.
 
 ## Free Browser Tools (Zero Network Requests)
 
-All nine tools run 100% client-side. No installation, account, or upload is required.
+All nineteen tools run 100% client-side. No installation, account, or upload is required.
 
 ### App Store Connect Character & Keywords Checker
 
@@ -99,6 +110,76 @@ All nine tools run 100% client-side. No installation, account, or upload is requ
 - Purpose: Inspect retrieved RAG chunks and answers for indirect prompt injection, cross-tenant ACL leaks, fabricated citations, and exposed PII.
 - Behavior: Fully offline in the browser with 0 network requests or uploads.
 - Related paid kit: RAGGuardKit ($149)
+
+### SSRF, Cloud IMDS & URL Parser Confusion Checker
+
+- URL: https://shipshotkit.asktao.club/ssrf-checker.html
+- Purpose: Inspect outbound URLs and webhook targets for private IPs, cloud IMDS endpoints, redirect tricks, and URL parser confusion.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: SSRFGuardKit ($149)
+
+### SQL, NoSQL, ORM raw() & Text-to-SQL Injection Checker
+
+- URL: https://shipshotkit.asktao.club/sql-checker.html
+- Purpose: Inspect SQL, ORM raw(), NoSQL filters, and Text-to-SQL queries for injection and unsafe dynamic clauses.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: SQLGuardKit ($149)
+
+### File Upload, Path Traversal, Magic-Byte & SVG XSS Checker
+
+- URL: https://shipshotkit.asktao.club/upload-checker.html
+- Purpose: Inspect upload filenames, magic bytes, SVG source, and ZIP manifests for path traversal, polyglots, SVG XSS/XXE, and Zip-Slip.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: UploadGuardKit ($149)
+
+### Rate-Limit, 429 Headers & AI Token-Drain Checker
+
+- URL: https://shipshotkit.asktao.club/ratelimit-checker.html
+- Purpose: Inspect rate-limit configs, 429 headers, proxy trust, and AI token budgets for spoofing and burst risk.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: RateLimitGuardKit ($149)
+
+### CORS, CSRF, Cookie & Cross-Origin Isolation Checker
+
+- URL: https://shipshotkit.asktao.club/cors-checker.html
+- Purpose: Inspect CORS headers, Set-Cookie flags, and cross-origin isolation headers for Origin reflection and CSRF gaps.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: CORSGuardKit ($149)
+
+### Secret Leak, Log Redaction & Outbound Prompt Checker
+
+- URL: https://shipshotkit.asktao.club/secret-checker.html
+- Purpose: Inspect logs, .env configs, headers, and AI prompts for secret leaks without uploading them.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: SecretGuardKit ($149)
+
+### XSS, AI Markdown, JSON-in-HTML & CSP Checker
+
+- URL: https://shipshotkit.asktao.club/xss-checker.html
+- Purpose: Inspect HTML, AI Markdown, JSON-in-HTML, and CSP headers for XSS vectors without uploading them.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: XSSGuardKit ($149)
+
+### Prototype Pollution, Mass Assignment & Schema Checker
+
+- URL: https://shipshotkit.asktao.club/proto-checker.html
+- Purpose: Inspect JSON merges and query payloads for prototype pollution and mass assignment without uploading them.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: ProtoGuardKit ($149)
+
+### Autonomous Coding Agent Diff-Scope & CI Workflow Checker
+
+- URL: https://shipshotkit.asktao.club/agent-scope-checker.html
+- Purpose: Inspect coding-agent diffs and CI workflows for out-of-scope edits, mutable Action tags, and test-integrity gaps.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: AgentScopeGuardKit ($149)
+
+### GraphQL Depth, Alias/Batch DoS, Introspection & Stacktrace Checker
+
+- URL: https://shipshotkit.asktao.club/graphql-checker.html
+- Purpose: Inspect GraphQL queries, batches, and error responses for introspection, depth/alias DoS, and stacktrace leaks.
+- Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Related paid kit: GraphQLGuardKit ($149)
 
 ## Paid Offline Developer Kits
 
@@ -265,7 +346,7 @@ All nine tools run 100% client-side. No installation, account, or upload is requ
 - Delivery: `complete-indie-ai-bundle-v2.0.0.zip`
 - Includes: ShipShotKit v1.0.0 + ShipShotKit Pro v1.0.0 + n8n B2B Speed-to-Lead & Outbound Starter Kit v1.0.0 + AgentReadyKit v1.0.0 + MCPGuardKit v1.0.0 + WebhookGuardKit v1.0.0 + LLMGuardKit v1.0.0 + APIGuardKit v1.0.0
 - Bundle extras: unified verification with `node verify-all.mjs --parallel`
-- Scope: Fixed eight-kit v2.0.0 package; AuthGuardKit and RAGGuardKit are sold separately. Does not include unannounced future products
+- Scope: Fixed eight-kit v2.0.0 package; AuthGuardKit and later security kits are sold separately. Does not include unannounced future products
 - Comparison: https://shipshotkit.asktao.club/bundles.html
 - Requirements: Node.js 20+; local Google Chrome / Chromium for screenshot kits; n8n Self-Hosted or n8n Cloud to import workflows; zero `npm install`
 - License: 10-seat commercial license for unlimited own and client projects; the bundle seat limit supersedes lower seat limits in individual included kits
@@ -303,10 +384,204 @@ All nine tools run 100% client-side. No installation, account, or upload is requ
   - Non-destructive guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
   - Pure Node.js 20+ CLI with zero `npm install`
 - Free browser checker: https://shipshotkit.asktao.club/rag-checker.html
+- Guide: https://shipshotkit.asktao.club/rag-security-testing-guide.html
 - Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
 - License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
 - Refund: 14-day refund via wang.yorick@gmail.com if RAGGuardKit fails to run on Node.js 20+ following `README.md`
 - Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### SSRFGuardKit — Local SSRF, Cloud IMDS & URL Parser Confusion Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_5FdNkLBnB1jx3I9y6dyE0n
+- Delivery: `ssrfguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - Private IPv4/IPv6, cloud IMDS, redirect, parser confusion, and DNS rebinding checks
+  - Non-destructive egress guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/ssrf-checker.html
+- Guide: https://shipshotkit.asktao.club/ssrf-security-testing-guide.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if SSRFGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### SQLGuardKit — Local SQL, NoSQL, ORM raw() & Text-to-SQL Injection Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_3NYkbT8jgjxh4kcBcuIoFQ
+- Delivery: `sqlguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - SQL injection, ORM raw(), NoSQL operators, and Text-to-SQL checks
+  - Non-destructive query guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/sql-checker.html
+- Guide: https://shipshotkit.asktao.club/sql-security-testing-guide.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if SQLGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### UploadGuardKit — Local File Upload, Path Traversal, Magic-Byte & SVG XSS Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_3RhFlh95IRz18FzfoFnhEV
+- Delivery: `uploadguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - Path traversal, magic-byte polyglots, SVG XSS/XXE, and Zip-Slip checks
+  - Non-destructive upload guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/upload-checker.html
+- Guide: https://shipshotkit.asktao.club/upload-security-testing-guide.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if UploadGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### RateLimitGuardKit — Local Rate-Limit, 429 Headers & AI Token-Drain Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_5yBganHsOXiXGuQh7lTbMo
+- Delivery: `ratelimitguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - X-Forwarded-For spoofing, fixed-window bursts, Retry-After/RateLimit headers, and AI token-budget checks
+  - Non-destructive rate-limit guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/ratelimit-checker.html
+- Guide: https://shipshotkit.asktao.club/ratelimit-security-testing-guide.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if RateLimitGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### CORSGuardKit — Local CORS, CSRF, Cookie & Cross-Origin Isolation Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_NY80NHPdePV5xbvfgk9Xx
+- Delivery: `corsguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - CORS origin reflection, CSRF, Set-Cookie flags, and COOP/CORP checks
+  - Non-destructive CORS/CSRF guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/cors-checker.html
+- Guide: https://shipshotkit.asktao.club/cors-security-testing-guide.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if CORSGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### SecretGuardKit — Local Secret Leak, Log Redaction & Outbound Prompt Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_anO8kaLiugifJHudsdczM
+- Delivery: `secretguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - .env/NEXT_PUBLIC_ leaks, log redaction, stack traces, and AI prompt secret checks
+  - Non-destructive redaction guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/secret-checker.html
+- Guide: https://shipshotkit.asktao.club/secret-security-testing-guide.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if SecretGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### XSSGuardKit — Local XSS, AI Markdown, JSON-in-HTML & CSP Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_2vlCiXmNuc5WNNgkMNuFXr
+- Delivery: `xssguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - Reflected/stored XSS, AI Markdown XSS, JSON-in-HTML, and CSP checks
+  - Non-destructive HTML/Markdown guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/xss-checker.html
+- Guide: https://shipshotkit.asktao.club/xss-security-testing-guide.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if XSSGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### ProtoGuardKit — Local Prototype Pollution, Mass Assignment & Schema Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_3DPw0REwazHGbkRLn4C6nm
+- Delivery: `protoguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - `__proto__` / `constructor.prototype`, mass assignment, and deep nesting checks
+  - Non-destructive merge/schema guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/proto-checker.html
+- Guide: https://shipshotkit.asktao.club/proto-security-testing-guide.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if ProtoGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### AgentScopeGuardKit — Local Autonomous Coding Agent Diff-Scope & CI Workflow Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH
+- Delivery: `agentscopeguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - Diff-scope, workflow SHA pinning, test integrity, and egress checks
+  - Non-destructive agent-scope guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/agent-scope-checker.html
+- Guide: https://shipshotkit.asktao.club/agent-scope-security-testing-guide.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if AgentScopeGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### GraphQLGuardKit — Local GraphQL Depth, Alias/Batch DoS, Introspection & Field-Auth Regression Kit
+
+- Price: $149 USD one-time
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_7k4h5sedkbCELXfoEBxiiz
+- Delivery: `graphqlguardkit-v1.0.0.zip`
+- Feature breakdown:
+  - 24 adversarial cases and 4 benign false-positive regression checks
+  - Introspection, depth/alias/batch DoS, field-level auth, and query-cost checks
+  - Non-destructive GraphQL guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
+  - Pure Node.js 20+ CLI with zero `npm install`
+- Free browser checker: https://shipshotkit.asktao.club/graphql-checker.html
+- Guide: https://shipshotkit.asktao.club/graphql-security-testing-guide.html
+- Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
+- License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
+- Refund: 14-day refund via wang.yorick@gmail.com if GraphQLGuardKit fails to run on Node.js 20+ following `README.md`
+- Disclaimer: Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits
+
+### Complete Indie & AI Engineering All-Access Bundle v3
+
+- Price: $499 USD one-time ($1,965 value / Save $1,466 / 74.6% OFF)
+- Seats: 10
+- Creem URL: https://www.creem.io/product/prod_5mK25l93Bqx9huFf94SOur
+- Delivery: `complete-indie-ai-bundle-v3.0.0.zip`
+- Includes: ShipShotKit + ShipShotKit Pro + n8n B2B Speed-to-Lead & Outbound Starter Kit + AgentReadyKit + MCPGuardKit + WebhookGuardKit + LLMGuardKit + APIGuardKit + AuthGuardKit + RAGGuardKit + SSRFGuardKit + SQLGuardKit + UploadGuardKit + RateLimitGuardKit + CORSGuardKit
+- Scope: Fixed fifteen-kit v3 package; SecretGuardKit, XSSGuardKit, ProtoGuardKit, AgentScopeGuardKit, and GraphQLGuardKit are sold separately. Does not include unannounced future products
+- Comparison: https://shipshotkit.asktao.club/bundles.html
+- Requirements: Node.js 20+; local Google Chrome / Chromium for screenshot kits; n8n Self-Hosted or n8n Cloud to import workflows; zero `npm install`
+- License: 10-seat commercial license for unlimited own and client projects; the bundle seat limit supersedes lower seat limits in individual included kits
+- Refund: 14-day run-failure fix or refund via wang.yorick@gmail.com if any kit fails to run under its documented prerequisites
 
 ## Exact Creem Product URLs
 
@@ -323,6 +598,17 @@ All nine tools run 100% client-side. No installation, account, or upload is requ
 - Complete Indie & AI Engineering All-Access Bundle v2: https://www.creem.io/product/prod_3cqwCsUDyAYl5RzEKKleso
 - AuthGuardKit: https://www.creem.io/product/prod_2cjM4tZx5YTtrl9uzhMFOY
 - RAGGuardKit: https://www.creem.io/product/prod_5rMwbOzkpA9xckOhmM2Baj
+- SSRFGuardKit: https://www.creem.io/product/prod_5FdNkLBnB1jx3I9y6dyE0n
+- SQLGuardKit: https://www.creem.io/product/prod_3NYkbT8jgjxh4kcBcuIoFQ
+- UploadGuardKit: https://www.creem.io/product/prod_3RhFlh95IRz18FzfoFnhEV
+- RateLimitGuardKit: https://www.creem.io/product/prod_5yBganHsOXiXGuQh7lTbMo
+- CORSGuardKit: https://www.creem.io/product/prod_NY80NHPdePV5xbvfgk9Xx
+- SecretGuardKit: https://www.creem.io/product/prod_anO8kaLiugifJHudsdczM
+- XSSGuardKit: https://www.creem.io/product/prod_2vlCiXmNuc5WNNgkMNuFXr
+- ProtoGuardKit: https://www.creem.io/product/prod_3DPw0REwazHGbkRLn4C6nm
+- AgentScopeGuardKit: https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH
+- GraphQLGuardKit: https://www.creem.io/product/prod_7k4h5sedkbCELXfoEBxiiz
+- Complete Indie & AI Engineering All-Access Bundle v3: https://www.creem.io/product/prod_5mK25l93Bqx9huFf94SOur
 
 ## Shared Runtime Notes
 
@@ -334,14 +620,14 @@ All nine tools run 100% client-side. No installation, account, or upload is requ
 
 ## License Restrictions (All Products)
 
-- Do not resell, sublicense, share, publish, or otherwise redistribute any of the twelve products themselves, in whole or in part, original or modified.
+- Do not resell, sublicense, share, publish, or otherwise redistribute any of the twenty-three products themselves, in whole or in part, original or modified.
 - Do not upload any source package to a public repository or file-sharing site.
 - Do not share a license beyond the seat limit of the product purchased.
 - Generated outputs (screenshots, previews, deployed workflows, audit reports, generated markdown, guard middleware) may be used and delivered under the license of the purchased product.
 
 ## 14-Day Refund Policy
 
-All twelve products include a 14-day refund policy. Contact wang.yorick@gmail.com within 14 days of purchase and include order details, product purchased, Node.js version, operating system, and command output or error message.
+All twenty-three products include a 14-day refund policy. Contact wang.yorick@gmail.com within 14 days of purchase and include order details, product purchased, Node.js version, operating system, and command output or error message.
 
 Refund applies when:
 
@@ -350,8 +636,8 @@ Refund applies when:
 - AgentReadyKit fails to run on Node.js 20+ as documented
 - MCPGuardKit fails to run on Node.js 20+ as documented
 - WebhookGuardKit fails to run on Node.js 20+ as documented
-- LLMGuardKit, APIGuardKit, AuthGuardKit, or RAGGuardKit fails to run on Node.js 20+ as documented
-- All-Access Bundle kits or unified `npm run verify` fail as documented and support cannot resolve the issue
+- LLMGuardKit, APIGuardKit, AuthGuardKit, RAGGuardKit, or any #13–#22 $149 security kit fails to run on Node.js 20+ as documented
+- All-Access Bundle v1/v2/v3 kits or unified verify entry points fail as documented and support cannot resolve the issue
 
 ## Engineering Guides
 
@@ -372,6 +658,29 @@ Refund applies when:
   Why UTF-8 character counters silently truncate CJK and emoji keywords, and how to validate all six App Store Connect metadata fields.
 - JWT, Session Cookie, OAuth PKCE & RBAC Local Testing Guide: https://shipshotkit.asktao.club/jwt-oauth-pkce-security-guide.html
   Catch JWT alg:none, algorithm confusion, weak session cookies, OAuth CSRF/PKCE downgrades, and cross-tenant IDOR locally on 127.0.0.1.
+
+- RAG Security Testing: Injection, Tenant ACL & Citations: https://shipshotkit.asktao.club/rag-security-testing-guide.html
+  Test RAG pipelines locally on 127.0.0.1 for indirect prompt injection, cross-tenant ACL leaks, fake citations, and PII exposure at $0 CI LLM API cost.
+- SSRF Testing on 127.0.0.1: IMDS, Redirects & DNS Rebinding: https://shipshotkit.asktao.club/ssrf-security-testing-guide.html
+  Test URL fetchers, webhooks, and AI agents locally for private IPv4/IPv6, cloud IMDS, redirect chains, parser confusion, and DNS rebinding.
+- SQL, NoSQL & Text-to-SQL Security Testing in Node.js (CI): https://shipshotkit.asktao.club/sql-security-testing-guide.html
+  Test SQLi, dynamic ORDER BY/LIMIT, ORM raw(), NoSQL operators, second-order bugs, and AI Text-to-SQL on 127.0.0.1.
+- Node.js File Upload Security Testing: SVG, Zip-Slip & MIME: https://shipshotkit.asktao.club/upload-security-testing-guide.html
+  Test path traversal, magic-byte polyglots, SVG XSS/XXE, Zip-Slip bombs, double extensions, and safe download headers on 127.0.0.1.
+- Node.js Rate Limit & AI Token-Drain Security Testing in CI: https://shipshotkit.asktao.club/ratelimit-security-testing-guide.html
+  Test X-Forwarded-For spoofing, credential stuffing, fixed-window 2x bursts, key normalization, noisy neighbors, and AI token drain on 127.0.0.1.
+- Node.js CORS, CSRF & Cookie Security Testing Offline in CI: https://shipshotkit.asktao.club/cors-security-testing-guide.html
+  Test CORS origin reflection, Origin: null, Vary: Origin cache poisoning, simple-request CSRF, __Host- cookies, and COOP/CORP on 127.0.0.1.
+- Node.js Secret Leak, Log Redaction & AI Prompt Testing in CI: https://shipshotkit.asktao.club/secret-security-testing-guide.html
+  Test .env, NEXT_PUBLIC_, stack traces, log redaction, Cache-Control: no-store, and AI prompt secret leaks on 127.0.0.1.
+- Node.js XSS, AI Markdown, JSON-in-HTML & CSP Testing Offline: https://shipshotkit.asktao.club/xss-security-testing-guide.html
+  Test reflected/stored XSS, AI Markdown rendering, javascript:/data: URIs, JSON-in-HTML breakouts, and strict CSP on 127.0.0.1.
+- Node.js Prototype Pollution & Mass Assignment Testing in CI: https://shipshotkit.asktao.club/proto-security-testing-guide.html
+  Test __proto__, constructor.prototype, query pollution, mass assignment (role/plan/credits/tenantId), and AI tool-call JSON payloads on 127.0.0.1.
+- Coding Agent Diff-Scope, Workflow & Test-Integrity in CI: https://shipshotkit.asktao.club/agent-scope-security-testing-guide.html
+  Enforce allowedPaths diff scope, .github/workflows SHA pinning, test integrity, and egress gates on coding agent PRs on 127.0.0.1.
+- GraphQL Depth, Alias/Batch DoS & Field-Auth Testing in CI: https://shipshotkit.asktao.club/graphql-security-testing-guide.html
+  Test GraphQL introspection, circular depth DoS, alias/batch amplification, field-level IDOR, fragment cycles, and query cost on 127.0.0.1.
 
 ## Directories
 

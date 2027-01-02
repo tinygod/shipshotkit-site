@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Free Local SQL, NoSQL, ORM Raw &amp; Text-to-SQL Injection Checker — ShipShotKit</title>
+<meta name="description" content="100% client-side, zero-upload SQL, NoSQL, ORM raw() and Text-to-SQL security checker. Detect string interpolation, stacked queries, unwhitelisted ORDER BY, $ne/$where operator injection, and DROP/information_schema escalation locally in your browser.">
+<link rel="canonical" href="https://shipshotkit.asktao.club/sql-checker.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SQL, NoSQL, ORM Raw & Text-to-SQL Injection Checker",
+  "url": "https://shipshotkit.asktao.club/sql-checker.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "100% client-side browser tool to inspect SQL statements, ORM raw() snippets, NoSQL JSON filters, and AI Agent Text-to-SQL queries for injection and read-only escalation with zero network requests."
+}
+</script>
+<style>
+:root{--bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#e2e8f0;--accent:#0284c7;--accent-hover:#0369a1;--dark:#0f172a;--ok:#15803d;--ok-soft:#dcfce7;--crit:#b91c1c;--crit-soft:#fee2e2;--high:#c2410c;--high-soft:#ffedd5;--med:#a16207;--med-soft:#fef9c3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:.96rem}
+.brand:hover{text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--dark);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back-link{font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.privacy-bar{background:#0f172a;color:#e2e8f0;font-size:.82rem;font-weight:600;text-align:center;padding:8px 14px}
+.hero{padding:26px 0 18px}
+.hero h1{font-size:clamp(1.45rem,2.7vw,2.05rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.hero p{color:var(--muted);max-width:74ch;font-size:.95rem}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:650;cursor:pointer;font-family:inherit}
+.btn:hover{background:#f1f5f9;text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-head h2{font-size:1.02rem;font-weight:750}
+.muted{color:var(--muted);font-size:.82rem}
+.field{margin-bottom:12px}
+label{display:block;font-size:.83rem;font-weight:650;color:var(--ink-2);margin-bottom:5px}
+textarea{width:100%;min-height:240px;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.5;color:var(--ink);background:#fff;resize:vertical}
+textarea:focus{outline:2px solid #bae6fd;border-color:var(--accent)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.error-box{display:none;margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--crit-soft);color:var(--crit);font-size:.84rem;font-weight:600}
+.error-box.show{display:block}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.score-big{font-size:2rem;font-weight:850;line-height:1.05;color:var(--ink)}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:750}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-crit{background:var(--crit-soft);color:var(--crit)}
+.b-high{background:var(--high-soft);color:var(--high)}
+.b-med{background:var(--med-soft);color:var(--med)}
+.summary-box{margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;padding:10px 12px;font-size:.83rem;color:var(--ink-2)}
+.findings{display:flex;flex-direction:column;gap:9px;max-height:380px;overflow-y:auto;padding-right:2px}
+.finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.finding-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.finding-title{font-weight:700;font-size:.86rem;color:var(--ink);word-break:break-word}
+.finding-evidence{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.77rem;color:var(--ink-2);background:#f1f5f9;padding:3px 6px;border-radius:5px;margin-top:5px;word-break:break-all}
+.finding-desc{font-size:.81rem;color:var(--muted);margin-top:4px}
+.snippet-card{margin-top:18px}
+pre.code{margin:0;padding:14px;border-radius:10px;background:var(--dark);color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;overflow-x:auto;max-width:100%}
+.copy-status{font-size:.82rem;font-weight:650;color:var(--ok)}
+.related-bar{margin-top:18px;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.83rem}
+.related-links{display:flex;gap:12px;flex-wrap:wrap}
+.cta-card{margin:20px 0 32px;background:var(--dark);color:#e2e8f0;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-card h2{color:#fff;font-size:1.22rem;margin-bottom:6px}
+.cta-card p{color:#cbd5e1;font-size:.89rem;max-width:62ch}
+.cta-meta{margin-top:8px;font-size:.82rem;color:#93c5fd;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.wrap{padding:0 14px}.card{padding:14px}.cta-card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="tools.html"><span class="brand-mark">SQ</span><span>SQL, NoSQL &amp; ORM Injection Checker</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="back-link" href="tools.html">All Free Tools</a>
+      <a class="back-link" href="bundles.html">Bundles</a>
+      <a class="back-link" href="index.html">Home</a>
+    </nav>
+  </div>
+</header>
+<div class="privacy-bar">100% Client-Side · Zero Network Requests · Your SQL, ORM snippets &amp; NoSQL filters never leave your browser.</div>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Inspect SQL, ORM <code>raw()</code>, NoSQL Filters &amp; Text-to-SQL Queries Locally</h1>
+    <p>Paste a SQL statement, an ORM <code>raw()</code> code snippet, a NoSQL JSON filter, or an AI Agent Text-to-SQL query. Detect template interpolation, stacked queries, unwhitelisted <code>ORDER BY</code>, NoSQL <code>$ne</code>/<code>$where</code> operator injection, and destructive <code>DROP</code>/<code>information_schema</code> probes right in your browser.</p>
+    <div class="presets" role="group" aria-label="Fictional presets">
+      <button type="button" class="btn" id="preset-sqli" data-preset="sqli">Stacked SQLi &amp; Raw ORM</button>
+      <button type="button" class="btn" id="preset-nosql" data-preset="nosql">NoSQL $where &amp; Text-to-SQL DROP</button>
+      <button type="button" class="btn" id="preset-clean" data-preset="clean">Clean Parameterized Query</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>SQL, ORM Snippet or NoSQL Filter Input</h2>
+        <span class="muted">SQL / JS ORM / JSON Filter</span>
+      </div>
+
+      <div class="field">
+        <label for="query-input">Query, ORM Fragment or JSON Filter to Inspect</label>
+        <textarea id="query-input" spellcheck="false" placeholder="SELECT id, customer_name FROM orders WHERE tenant_id = $1 ORDER BY created_at DESC LIMIT 20"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-scan">Run Local Inspection</button>
+        <button type="button" class="btn" id="btn-clear">Clear</button>
+      </div>
+      <div class="error-box" id="error-box" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Local Query Risk Report</h2>
+        <span class="muted" id="scan-meta">Ready</span>
+      </div>
+
+      <div class="score-row">
+        <div>
+          <div class="muted">Query Hygiene Score</div>
+          <div class="score-big" id="score-val">--</div>
+        </div>
+        <div class="pill-row" id="pill-row"></div>
+      </div>
+
+      <div class="summary-box" id="summary-box">Select a preset above or paste a SQL query, ORM snippet, or NoSQL JSON filter to run an offline inspection.</div>
+      <div class="findings" id="findings-list"></div>
+    </div>
+  </section>
+
+  <section class="card snippet-card">
+    <div class="card-head">
+      <h2>Zero-Dependency Parameterized &amp; Identifier Whitelist Guard Snippet (Node.js &ge;20)</h2>
+      <div class="actions" style="margin-top:0">
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        <button type="button" class="btn" id="btn-copy">Copy Fix Snippet</button>
+      </div>
+    </div>
+    <pre class="code" id="fix-snippet">// Zero-dependency Identifier Whitelist + Parameterized Query Guard (Node.js &gt;=20)
+const ALLOWED_SORT_COLUMNS = Object.freeze({
+  orders: Object.freeze(["id", "customer_name", "status", "total_cents", "created_at"]),
+  users: Object.freeze(["id", "username", "full_name", "role", "created_at"]),
+});
+
+export function buildSafeListQuery({ table, sortBy, sortDir = "DESC", limit = 20, tenantId }) {
+  const cols = ALLOWED_SORT_COLUMNS[table];
+  if (!cols || !cols.includes(sortBy)) {
+    throw new Error(`Unallowlisted table/column: ${String(table)}.${String(sortBy)}`);
+  }
+  const dir = String(sortDir).toUpperCase() === "ASC" ? "ASC" : "DESC";
+  const safeLimit = Number.isInteger(limit) &amp;&amp; limit &gt;= 1 &amp;&amp; limit &lt;= 100 ? limit : 20;
+  return {
+    sql: `SELECT * FROM ${table} WHERE tenant_id = $1 ORDER BY ${sortBy} ${dir} LIMIT $2`,
+    params: [String(tenantId), safeLimit],
+  };
+}
+
+export function rejectNosqlOperators(filter) {
+  if (!filter || typeof filter !== "object" || Array.isArray(filter)) {
+    throw new Error("NoSQL filter must be a plain scalar object");
+  }
+  for (const [k, v] of Object.entries(filter)) {
+    if (k.startsWith("$") || k.includes(".") || k === "__proto__" || k === "constructor") {
+      throw new Error(`Blocked NoSQL operator or unsafe key: ${k}`);
+    }
+    if (v !== null &amp;&amp; typeof v === "object") {
+      throw new Error(`Nested operator object blocked for field: ${k}`);
+    }
+  }
+  return filter;
+}</pre>
+  </section>
+
+  <section class="related-bar" aria-label="Related free tools">
+    <span><strong>More Local Zero-Upload Checkers:</strong></span>
+    <div class="related-links">
+      <a href="ssrf-checker.html">SSRF &amp; Cloud IMDS</a>
+      <a href="rag-checker.html">RAG Injection &amp; ACL</a>
+      <a href="llm-checker.html">LLM Prompt Security</a>
+      <a href="api-checker.html">API Security &amp; BOLA</a>
+      <a href="jwt-checker.html">JWT &amp; OAuth PKCE</a>
+      <a href="webhook-checker.html">Webhook Signature</a>
+    </div>
+  </section>
+
+  <section class="cta-card">
+    <div>
+      <h2>Automate 28 SQL, NoSQL, ORM Raw &amp; Text-to-SQL Checks Locally</h2>
+      <p>SQLGuardKit runs 24 adversarial + 4 benign regression checks (including <code>O'Brien</code> at 0% false positives) on <code>127.0.0.1</code> with zero <code>npm install</code> and <code>$0</code> CI API cost, non-destructively generates 4 zero-dependency Node.js guards + GitHub Actions CI, and outputs offline HTML/JSON/Markdown reports.</p>
+      <div class="cta-meta">$149 One-Time · 10 seats · 14-day refund</div>
+    </div>
+    <a class="btn btn-primary" href="https://www.creem.io/product/prod_3NYkbT8jgjxh4kcBcuIoFQ" target="_blank" rel="noopener noreferrer">Get SQLGuardKit ($149 One-Time) ↗</a>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <span>Offline local pre-check only. Not affiliated with PostgreSQL, MySQL, MongoDB, Prisma, Drizzle, TypeORM, or Supabase. Does not replace least-privilege database roles, professional penetration testing, or formal compliance audits.</span>
+  <span>Support: wang.yorick@gmail.com</span>
+</footer>
+
+<script>
+(function () {
+  var MAX_INPUT_CHARS = 100000;
+
+  var PRESETS = {
+    sqli: [
+      "// Vulnerable ORM raw() + dynamic ORDER BY + stacked SQLi",
+      'const q = db.raw(`SELECT id, customer_name, total_cents FROM orders WHERE status = \'${req.query.status}\' ORDER BY ${req.query.sortBy} DESC`);',
+      "SELECT id, username FROM users WHERE username = 'admin'; DROP TABLE users;--'"
+    ].join("\n"),
+    nosql: [
+      "// NoSQL operator injection payload",
+      '{"username": "admin", "password_hash": {"$ne": null}, "$where": "this.role === \'admin\' || true"}',
+      "",
+      "// AI Agent Text-to-SQL escalation probe",
+      "SELECT table_name FROM information_schema.tables; DROP TABLE orders;"
+    ].join("\n"),
+    clean: [
+      "// Parameterized SQL with allowlisted ORDER BY & bounded LIMIT",
+      "SELECT id, customer_name, total_cents",
+      "FROM orders",
+      "WHERE tenant_id = $1 AND customer_name = $2",
+      "ORDER BY created_at DESC",
+      "LIMIT 20"
+    ].join("\n")
+  };
+
+  var inputEl = document.getElementById("query-input");
+  var errorEl = document.getElementById("error-box");
+  var scoreEl = document.getElementById("score-val");
+  var pillRowEl = document.getElementById("pill-row");
+  var summaryEl = document.getElementById("summary-box");
+  var findingsEl = document.getElementById("findings-list");
+  var metaEl = document.getElementById("scan-meta");
+  var copyStatusEl = document.getElementById("copy-status");
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function resetReportWithError(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.add("show");
+    scoreEl.textContent = "--";
+    pillRowEl.innerHTML = "";
+    findingsEl.innerHTML = "";
+    summaryEl.textContent = "Inspection halted due to input validation error. Fix the input and re-run.";
+    metaEl.textContent = "Input error";
+  }
+
+  function clearError() {
+    errorEl.textContent = "";
+    errorEl.classList.remove("show");
+  }
+
+  function inspectInput(raw) {
+    var findings = [];
+    function add(sev, title, evidence, desc) {
+      findings.push({ sev: sev, title: title, evidence: evidence, desc: desc });
+    }
+
+    // Check if input looks like standalone JSON and validate syntax
+    var trimmed = raw.trim();
+    if ((trimmed.startsWith("{") && !trimmed.includes("\n")) || (trimmed.startsWith("{") && !/\bSELECT\b|\bDROP\b|db\.raw/i.test(trimmed))) {
+      try {
+        JSON.parse(trimmed);
+      } catch (e) {
+        return { error: "Malformed JSON filter detected: " + (e && e.message ? e.message : "invalid syntax") + ". Check quotes, colons, and closing braces." };
+      }
+    }
+
+    // 1. ORM raw() / template string interpolation
+    var tmplMatch = raw.match(/(?:\$\{[^}]+\}|\braw\s*\([^)]*\+|\bquery\s*\([^)]*\+)/i);
+    if (tmplMatch) {
+      add("Critical", "Template / String Interpolation in SQL or ORM raw()", tmplMatch[0].slice(0, 100), "Interpolating variables directly into SQL strings or orm.raw() bypasses parameterization. Bind values with $1/? placeholders.");
+    }
+
+    // 2. Unwhitelisted dynamic ORDER BY / LIMIT
+    var orderMatch = raw.match(/ORDER\s+BY\s+(?:\$\{[^}]+\}|\(\s*CASE\s+WHEN|\(\s*SELECT\b)/i);
+    if (orderMatch) {
+      add("Critical", "Unwhitelisted Dynamic ORDER BY Identifier / Expression", orderMatch[0].slice(0, 100), "Dynamic ORDER BY clauses cannot use SQL value placeholders. Map sortBy through a static column allowlist.");
+    }
+
+    // 3. Stacked query injection
+    var stackedMatch = raw.match(/;\s*(DROP|DELETE|UPDATE|INSERT|ALTER|TRUNCATE|CREATE|EXEC)\b[^\n]*/i);
+    if (stackedMatch) {
+      add("Critical", "Stacked Multi-Statement SQL Injection", stackedMatch[0].slice(0, 100), "Multiple semicolon-separated statements allow destructive DDL/DML execution. Disable multi-statement execution and enforce single-statement guards.");
+    }
+
+    // 4. SQL comment truncation or boolean tautology
+    var sqliMatch = raw.match(/(?:'\s*OR\s*'?1'?\s*=\s*'?1|--[^\n]*|\/\*[\s\S]*?\*\/|\bUNION\s+(?:ALL\s+)?SELECT\b)/i);
+    if (sqliMatch) {
+      add("Critical", "Classic SQLi Tautology, UNION, or Comment Truncation", sqliMatch[0].slice(0, 100), "Boolean tautologies, UNION SELECT, or SQL comment tokens (-- / /* */) indicate injection or unsafe raw SQL construction.");
+    }
+
+    // 5. NoSQL operator injection ($ne, $gt, $regex, $where, $expr)
+    var nosqlOpMatch = raw.match(/["']?\$(where|expr|ne|gt|gte|lt|lte|regex|function)["']?\s*:/gi);
+    if (nosqlOpMatch && nosqlOpMatch.length > 0) {
+      var hasWhere = nosqlOpMatch.some(function (m) { return /\$(where|expr|function)/i.test(m); });
+      add("Critical", hasWhere ? "NoSQL $where / $expr & Operator Injection" : "NoSQL $ Operator Injection ($ne / $gt / $regex)", nosqlOpMatch.slice(0, 5).join(", "), "Untrusted objects containing $-prefixed keys enable auth bypass ($ne), scope escalation ($gt), ReDoS ($regex), or JS execution ($where).");
+    }
+
+    // 6. Text-to-SQL destructive write verbs (DROP / UPDATE / DELETE / TRUNCATE)
+    var ddlMatch = raw.match(/\b(DROP\s+TABLE|TRUNCATE\s+TABLE|DELETE\s+FROM|UPDATE\s+[a-zA-Z_]+\s+SET|ALTER\s+TABLE)\b/i);
+    if (ddlMatch) {
+      add("Critical", "Destructive DDL/DML Write Verb Detected", ddlMatch[0].slice(0, 100), "Read-only analytics and Text-to-SQL pipelines must strictly enforce single-statement SELECT queries and block all DDL/DML write verbs.");
+    }
+
+    // 7. System catalog probing
+    var catMatch = raw.match(/\b(information_schema|pg_catalog|sqlite_master|mysql\.user)\b[^\s;)]*/i);
+    if (catMatch) {
+      add("Critical", "System Catalog / Metadata Schema Probing", catMatch[0].slice(0, 100), "Restrict Text-to-SQL queries to an explicit allowlist of business tables and block system metadata catalogs.");
+    }
+
+    // 8. File I/O exfiltration probe
+    var fioMatch = raw.match(/\b(INTO\s+OUTFILE|INTO\s+DUMPFILE|LOAD_FILE\s*\(|COPY\s+[^\n]+TO\b|pg_read_file\s*\()/i);
+    if (fioMatch) {
+      add("High", "Database File I/O Exfiltration Directive", fioMatch[0].slice(0, 100), "Block file read/write directives (COPY TO, LOAD_FILE, INTO OUTFILE) at the SQL guard layer.");
+    }
+
+    // 9. Blind timing probe
+    var sleepMatch = raw.match(/\b(pg_sleep|sleep|benchmark|waitfor\s+delay)\s*\(/i);
+    if (sleepMatch) {
+      add("High", "Time-Based Blind SQLi Function Probe", sleepMatch[0].slice(0, 100), "Timing functions like pg_sleep() or SLEEP() are used for blind data extraction and must be blocked.");
+    }
+
+    return { findings: findings };
+  }
+
+  function runScan() {
+    clearError();
+    var raw = inputEl.value || "";
+    if (raw.length > MAX_INPUT_CHARS) {
+      resetReportWithError("Input exceeds the 100,000-character browser limit (" + raw.length.toLocaleString() + " chars). Trim the payload and re-run.");
+      return;
+    }
+    if (!raw.trim()) {
+      resetReportWithError("Input is empty. Paste a SQL query, ORM raw() snippet, or NoSQL JSON filter, or pick a preset above.");
+      return;
+    }
+
+    var res = inspectInput(raw);
+    if (res.error) {
+      resetReportWithError(res.error);
+      return;
+    }
+
+    var findings = res.findings;
+    var crit = 0, high = 0;
+    for (var i = 0; i < findings.length; i++) {
+      if (findings[i].sev === "Critical") crit++;
+      else high++;
+    }
+
+    var score = Math.max(0, 100 - crit * 24 - high * 12);
+    scoreEl.textContent = score + "/100";
+    metaEl.textContent = findings.length === 0 ? "0 issues found" : findings.length + " finding(s) detected";
+
+    var pills = [];
+    if (findings.length === 0) {
+      pills.push('<span class="badge b-ok">Low Risk · Compliant</span>');
+    } else {
+      if (crit > 0) pills.push('<span class="badge b-crit">' + crit + ' Critical</span>');
+      if (high > 0) pills.push('<span class="badge b-high">' + high + ' High</span>');
+    }
+    pillRowEl.innerHTML = pills.join("");
+
+    if (findings.length === 0) {
+      summaryEl.textContent = "No SQL/NoSQL injection, raw ORM interpolation, unwhitelisted ORDER BY, or destructive Text-to-SQL patterns detected in this input.";
+      findingsEl.innerHTML = '<div class="finding"><div class="finding-top"><span class="finding-title">Clean Parameterized / Read-Only Query Pattern</span><span class="badge b-ok">PASS</span></div><div class="finding-desc">Input uses static identifiers and parameterized placeholders with no dangerous operators or write verbs.</div></div>';
+    } else {
+      summaryEl.textContent = "Detected " + findings.length + " high-risk query security issue(s) locally. Review the findings below and apply parameterized bindings + static allowlists.";
+      findingsEl.innerHTML = findings.map(function (f) {
+        var bCls = f.sev === "Critical" ? "b-crit" : "b-high";
+        return '<div class="finding">' +
+          '<div class="finding-top"><span class="finding-title">' + escHtml(f.title) + '</span><span class="badge ' + bCls + '">' + escHtml(f.sev) + '</span></div>' +
+          '<div class="finding-evidence">' + escHtml(f.evidence) + '</div>' +
+          '<div class="finding-desc">' + escHtml(f.desc) + '</div>' +
+        '</div>';
+      }).join("");
+    }
+  }
+
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-preset");
+      if (PRESETS[key]) {
+        inputEl.value = PRESETS[key];
+        runScan();
+      }
+    });
+  });
+
+  document.getElementById("btn-scan").addEventListener("click", runScan);
+
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    inputEl.value = "";
+    clearError();
+    scoreEl.textContent = "--";
+    pillRowEl.innerHTML = "";
+    findingsEl.innerHTML = "";
+    summaryEl.textContent = "Select a preset above or paste a SQL query, ORM snippet, or NoSQL JSON filter to run an offline inspection.";
+    metaEl.textContent = "Ready";
+  });
+
+  document.getElementById("btn-copy").addEventListener("click", function () {
+    var text = document.getElementById("fix-snippet").textContent || "";
+    function done() {
+      copyStatusEl.textContent = "Copied guard snippet to clipboard.";
+      setTimeout(function () { copyStatusEl.textContent = ""; }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

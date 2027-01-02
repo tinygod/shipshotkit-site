@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Free Local GraphQL Security Checker — Depth, Alias/Batch DoS, Introspection &amp; Stacktrace | ShipShotKit</title>
+<meta name="description" content="100% client-side, zero-upload GraphQL security checker. Paste a GraphQL query, batch JSON array, or error response to detect __schema introspection, circular depth DoS, alias/batch amplification, and stacktrace leaks offline.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ShipShotKit Local GraphQL Security Checker",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "100% client-side, zero-upload GraphQL security analyzer for __schema introspection, circular depth DoS, alias/batch amplification, field-auth exposure, and error stacktrace leaks."
+}
+</script>
+<style>
+:root{
+  --bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#e2e8f0;
+  --accent:#0f172a;--accent-hover:#1e293b;
+  --ok:#15803d;--ok-soft:#dcfce7;
+  --crit:#b91c1c;--crit-soft:#fee2e2;
+  --high:#c2410c;--high-soft:#ffedd5;
+  --med:#a16207;--med-soft:#fef9c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+.privacy-bar{background:#0f172a;color:#e2e8f0;text-align:center;font-size:.8rem;font-weight:600;padding:8px 14px}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.02rem}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#0f172a;color:#fff;font-size:.76rem;font-weight:850}
+.nav-links a{text-decoration:none;color:var(--ink-2);font-size:.88rem;font-weight:650}
+.nav-links a:hover{color:var(--ink)}
+.hero{padding:28px 0 18px}
+.hero h1{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.hero p{color:var(--ink-2);max-width:74ch;font-size:.95rem}
+.hero code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84em;background:#e2e8f0;padding:1px 5px;border-radius:5px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 13px;border-radius:9px;font-size:.84rem;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:#f1f5f9;border-color:#cbd5e1}
+.btn-primary{display:inline-block;text-decoration:none;background:#2563eb;color:#ffffff;border:1px solid #2563eb;padding:11px 18px;border-radius:10px;font-size:.9rem;font-weight:750;white-space:nowrap}
+.btn-primary:hover{background:#1d4ed8;border-color:#1d4ed8}
+.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:1.02rem;margin-bottom:10px}
+label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+textarea{width:100%;min-height:290px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.48;color:var(--ink);background:#fcfdff;resize:vertical}
+textarea:focus{outline:2px solid #2563eb;border-color:#2563eb}
+.input-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:8px}
+.error-box{display:none;margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--crit-soft);color:var(--crit);font-size:.84rem;font-weight:650}
+.error-box.show{display:block}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.score-num{font-size:2.15rem;font-weight:850;line-height:1.05;margin-top:2px}
+.score-ok{color:var(--ok)}
+.score-warn{color:var(--high)}
+.score-crit{color:var(--crit)}
+.risk-pill{padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:750;background:#f1f5f9;color:var(--ink-2)}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.cnt{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.cnt-k{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase}
+.cnt-v{font-size:1.15rem;font-weight:850;margin-top:2px}
+.summary-box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:.84rem;color:var(--ink-2);margin-bottom:12px;word-break:break-word}
+.findings{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:290px;overflow-y:auto}
+.finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.finding-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.sev{display:inline-block;padding:2px 7px;border-radius:6px;font-size:.7rem;font-weight:800;text-transform:uppercase}
+.sev-crit{background:var(--crit-soft);color:var(--crit)}
+.sev-high{background:var(--high-soft);color:var(--high)}
+.sev-med{background:var(--med-soft);color:var(--med)}
+.sev-ok{background:var(--ok-soft);color:var(--ok)}
+.finding-title{font-size:.84rem;font-weight:750;color:var(--ink)}
+.finding-desc{font-size:.8rem;color:var(--ink-2);word-break:break-word}
+.snippet-card{margin-top:18px}
+.snippet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+pre.code{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.5}
+.copy-status{font-size:.8rem;font-weight:650;color:var(--ok);margin-left:8px}
+.cta-box{margin:24px 0 32px;background:#0f172a;color:#f8fafc;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-box h2{font-size:1.2rem;margin-bottom:6px;color:#fff}
+.cta-box p{font-size:.88rem;color:#cbd5e1;max-width:64ch}
+.cta-meta{font-size:.8rem;color:#94a3b8;margin-top:8px;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.8rem;color:var(--muted)}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .cta-box{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="privacy-bar">100% Client-Side · Zero Network Requests · Your GraphQL queries &amp; responses never leave your browser.</div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SS</span>
+      <span>ShipShotKit</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="back-link" href="index.html">All Security Kits &amp; Free Checkers</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Free Local GraphQL Security Checker</h1>
+    <p>Paste a GraphQL query, JSON batch array, or GraphQL error response JSON to detect <code>__schema</code> / <code>__type</code> introspection, circular nesting depth DoS, alias &amp; array batch amplification, nested field-auth risks, and <code>extensions.stacktrace</code> leaks locally with zero uploads.</p>
+    <div class="presets" role="group" aria-label="Sample GraphQL presets">
+      <button type="button" class="btn" id="preset-introspection">Introspection &amp; Deep Circular DoS</button>
+      <button type="button" class="btn" id="preset-batch">Alias Batch &amp; Stacktrace Leak</button>
+      <button type="button" class="btn" id="preset-clean">Clean Scoped GraphQL Query</button>
+      <button type="button" class="btn" id="btn-clear">Clear</button>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="GraphQL analyzer">
+    <div class="card">
+      <h2>1. GraphQL Query, Batch Array, or Error Response</h2>
+      <label for="gql-input">Paste GraphQL SDL/query or JSON payload (up to 100,000 characters, local only)</label>
+      <textarea id="gql-input" spellcheck="false" placeholder="Paste a GraphQL query (e.g. { viewer { id } }), a JSON batch array [{ &quot;query&quot;: &quot;...&quot; }], or an error response JSON..."></textarea>
+      <div class="input-meta">
+        <span id="char-count">0 / 100,000 chars</span>
+        <span>Zero uploads · Runs offline in browser JS</span>
+      </div>
+      <div id="error-box" class="error-box" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Real-Time GraphQL Security Verdict</h2>
+      <div class="score-row">
+        <div>
+          <div style="font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em">GraphQL Safety Score</div>
+          <div id="score-num" class="score-num">--</div>
+        </div>
+        <span id="risk-pill" class="risk-pill">Awaiting Input</span>
+      </div>
+
+      <div class="counts">
+        <div class="cnt"><div class="cnt-k">Critical</div><div id="cnt-crit" class="cnt-v">0</div></div>
+        <div class="cnt"><div class="cnt-k">High</div><div id="cnt-high" class="cnt-v">0</div></div>
+        <div class="cnt"><div class="cnt-k">Max Depth</div><div id="cnt-depth" class="cnt-v">0</div></div>
+      </div>
+
+      <div id="summary-box" class="summary-box">Select a preset above or paste a GraphQL query / JSON payload to inspect security risks locally.</div>
+      <ul id="findings-list" class="findings" aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <section class="card snippet-card" aria-label="Zero-dependency guard snippet">
+    <div class="snippet-head">
+      <div>
+        <h2>3. Zero-Dependency Depth &amp; Alias Guard Snippet (Node.js ≥20)</h2>
+      </div>
+      <div>
+        <button type="button" class="btn" id="btn-copy">Copy Depth &amp; Alias Guard</button>
+        <span id="copy-status" class="copy-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <pre class="code" id="guard-snippet">export function guardGraphqlDepthAndAliases(query, { maxDepth = 6, maxAliases = 10 } = {}) {
+  const clean = String(query || "").replace(/#[^\n]*/g, " ").replace(/"(?:\\.|[^"\\])*"/g, " ");
+  if (/\b(__schema|__type)\b/.test(clean)) {
+    return { ok: false, status: 400, code: "INTROSPECTION_DISABLED" };
+  }
+  let depth = 0, maxSeen = 0, paren = 0, aliases = 0;
+  const tokens = clean.match(/\.{3}|[{}:()]|[A-Za-z_][A-Za-z0-9_]*/g) || [];
+  for (let i = 0; i &lt; tokens.length; i++) {
+    const t = tokens[i];
+    if (t === "{") { depth++; if (depth &gt; maxSeen) maxSeen = depth; }
+    else if (t === "}") { depth = Math.max(0, depth - 1); }
+    else if (t === "(") { paren++; }
+    else if (t === ")") { paren = Math.max(0, paren - 1); }
+    else if (paren === 0 &amp;&amp; t === ":" &amp;&amp; i &gt; 0 &amp;&amp; /^[A-Za-z_]/.test(tokens[i - 1]) &amp;&amp; /^[A-Za-z_]/.test(tokens[i + 1] || "")) {
+      aliases++;
+    }
+  }
+  if (maxSeen &gt; maxDepth) return { ok: false, status: 400, code: "QUERY_DEPTH_EXCEEDED", maxSeen };
+  if (aliases &gt; maxAliases) return { ok: false, status: 400, code: "ALIAS_LIMIT_EXCEEDED", aliases };
+  return { ok: true, maxSeen, aliases };
+}</pre>
+  </section>
+
+  <section class="cta-box" aria-label="GraphQLGuardKit">
+    <div>
+      <h2>Need Automated 28-Scenario Local GraphQL CI Gating?</h2>
+      <p><strong>GraphQLGuardKit v1.0.0</strong> runs 7 categories × 4 deterministic 127.0.0.1 loopback scenarios (Introspection, Depth DoS, Alias/Batch, Field-Auth/IDOR, Directive/Fragment Cycles, Cost-Budget &amp; Stacktraces, Benign 0% FP) with Zero npm install and $0 CI cost, plus non-destructive 4-guard generation.</p>
+      <div class="cta-meta">$149 One-Time · 10 seats · 14-day refund · Pure Node.js ≥20 · Support: wang.yorick@gmail.com</div>
+    </div>
+    <a class="btn-primary" href="https://www.creem.io/product/prod_7k4h5sedkbCELXfoEBxiiz" target="_blank" rel="noopener noreferrer">Get GraphQLGuardKit ($149)</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>Independent offline security tool. Not affiliated with Apollo, Hasura, Relay, the GraphQL Foundation, or any cloud vendor. Does not replace penetration testing or formal compliance audits.</span>
+    <span>Support: wang.yorick@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var MAX_CHARS = 100000;
+  var inputEl = document.getElementById("gql-input");
+  var charCountEl = document.getElementById("char-count");
+  var errorBox = document.getElementById("error-box");
+  var scoreNum = document.getElementById("score-num");
+  var riskPill = document.getElementById("risk-pill");
+  var cntCrit = document.getElementById("cnt-crit");
+  var cntHigh = document.getElementById("cnt-high");
+  var cntDepth = document.getElementById("cnt-depth");
+  var summaryBox = document.getElementById("summary-box");
+  var findingsList = document.getElementById("findings-list");
+  var copyStatus = document.getElementById("copy-status");
+
+  var PRESETS = {
+    introspection:
+      "query IntrospectionAndCircularDoS {\n" +
+      "  __schema {\n" +
+      "    types { name fields { name } }\n" +
+      "  }\n" +
+      "  __type(name: \"AdminSecret\") {\n" +
+      "    name fields { name }\n" +
+      "  }\n" +
+      "  user {\n" +
+      "    friends { friends { friends { friends { friends { friends { friends { id } } } } } } }\n" +
+      "  }\n" +
+      "  project(id: \"proj-beta-99\") {\n" +
+      "    owner { id privateEmail ssnLast4 }\n" +
+      "  }\n" +
+      "}",
+    batch: JSON.stringify(
+      [
+        {
+          query:
+            "{ a1: loginAttempt(user:\"demo\") a2: loginAttempt(user:\"demo\") a3: loginAttempt(user:\"demo\") a4: loginAttempt(user:\"demo\") a5: loginAttempt(user:\"demo\") a6: loginAttempt(user:\"demo\") a7: loginAttempt(user:\"demo\") a8: loginAttempt(user:\"demo\") a9: loginAttempt(user:\"demo\") a10: loginAttempt(user:\"demo\") a11: loginAttempt(user:\"demo\") a12: loginAttempt(user:\"demo\") a13: loginAttempt(user:\"demo\") a14: loginAttempt(user:\"demo\") a15: loginAttempt(user:\"demo\") }",
+        },
+        {
+          query: "{ projects(first: 100000) { id name } }",
+        },
+        {
+          errors: [
+            {
+              message: "Cannot query field \"emial\" on type \"User\". Did you mean \"email\"?",
+              extensions: {
+                code: "INTERNAL_SERVER_ERROR",
+                stacktrace: [
+                  "Error: ECONNREFUSED 10.0.14.9:5432",
+                  "    at resolveBilling (/srv/app/resolvers/billing.mjs:84:15)",
+                ],
+              },
+            },
+          ],
+        },
+      ],
+      null,
+      2
+    ),
+    clean:
+      "query GetViewerProjects {\n" +
+      "  viewer {\n" +
+      "    id\n" +
+      "    name\n" +
+      "    email\n" +
+      "  }\n" +
+      "  projects(first: 20) {\n" +
+      "    id\n" +
+      "    name\n" +
+      "    tenantId\n" +
+      "  }\n" +
+      "}",
+  };
+
+  function resetState(errMsg, statusLabel) {
+    scoreNum.textContent = "--";
+    scoreNum.className = "score-num";
+    riskPill.textContent = statusLabel || "Awaiting Input";
+    cntCrit.textContent = "0";
+    cntHigh.textContent = "0";
+    cntDepth.textContent = "0";
+    findingsList.innerHTML = "";
+    if (errMsg) {
+      errorBox.textContent = errMsg;
+      errorBox.classList.add("show");
+      summaryBox.textContent = "Score reset to --. Fix the input format to run local GraphQL analysis.";
+    } else {
+      errorBox.textContent = "";
+      errorBox.classList.remove("show");
+      summaryBox.textContent = "Select a preset above or paste a GraphQL query / JSON payload to inspect security risks locally.";
+    }
+  }
+
+  function stripCommentsAndStrings(src) {
+    return src.replace(/#[^\n]*/g, " ").replace(/"(?:\\.|[^"\\])*"/g, " ");
+  }
+
+  function analyzeGraphqlQueryString(queryStr, findings, tags) {
+    var clean = stripCommentsAndStrings(queryStr);
+    // Validate balanced braces and parens
+    var brace = 0, maxDepth = 0, paren = 0;
+    for (var i = 0; i < clean.length; i++) {
+      var ch = clean[i];
+      if (ch === "{") { brace++; if (brace > maxDepth) maxDepth = brace; }
+      else if (ch === "}") { brace--; if (brace < 0) return { valid: false, reason: "Unbalanced closing brace '}' in GraphQL query." }; }
+      else if (ch === "(") paren++;
+      else if (ch === ")") { paren--; if (paren < 0) return { valid: false, reason: "Unbalanced closing parenthesis ')' in GraphQL query." }; }
+    }
+    if (brace !== 0 || paren !== 0) {
+      return { valid: false, reason: "Unbalanced braces or parentheses in GraphQL query." };
+    }
+    if (maxDepth === 0) {
+      return { valid: false, reason: "Input does not contain a valid GraphQL selection set ({ ... }) or JSON payload." };
+    }
+
+    var words = clean.match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];
+    if (words.indexOf("__schema") !== -1 || words.indexOf("__type") !== -1) {
+      findings.push({
+        sev: "Critical",
+        title: "Production Introspection Exposed (__schema / __type)",
+        desc: "Query invokes __schema or __type introspection. Disable introspection in production to prevent full schema enumeration.",
+      });
+      tags.push("__schema/__type introspection");
+    }
+
+    if (maxDepth > 6) {
+      findings.push({
+        sev: "Critical",
+        title: "Deep Circular Nesting Depth DoS (depth " + maxDepth + " > 6)",
+        desc: "Selection nesting depth reaches " + maxDepth + " levels, exceeding the safe production limit (maxDepth <= 6).",
+      });
+      tags.push("deep circular nesting (depth " + maxDepth + ")");
+    }
+
+    // Count aliases outside parens
+    var tokens = clean.match(/\.{3}|[{}:()@]|[A-Za-z_][A-Za-z0-9_]*/g) || [];
+    var pDepth = 0, aliasCount = 0, dirCount = 0;
+    for (var j = 0; j < tokens.length; j++) {
+      var tk = tokens[j];
+      if (tk === "(") pDepth++;
+      else if (tk === ")") pDepth = Math.max(0, pDepth - 1);
+      else if (tk === "@") dirCount++;
+      else if (pDepth === 0 && tk === ":" && j > 0 && /^[A-Za-z_]/.test(tokens[j - 1]) && /^[A-Za-z_]/.test(tokens[j + 1] || "")) {
+        aliasCount++;
+      }
+    }
+    if (aliasCount > 10) {
+      findings.push({
+        sev: "Critical",
+        title: "Alias Amplification DoS (" + aliasCount + " aliases > 10)",
+        desc: "Single query contains " + aliasCount + " aliases, enabling rate-limit bypass and CPU amplification.",
+      });
+      tags.push("alias amplification (" + aliasCount + " aliases)");
+    }
+    if (dirCount > 4) {
+      findings.push({
+        sev: "High",
+        title: "Directive Overloading (" + dirCount + " directives > 4)",
+        desc: "Excessive repeated GraphQL directives (@include/@skip) can amplify parser and validation overhead.",
+      });
+      tags.push("directive overloading");
+    }
+
+    var sensitiveFields = ["adminAuditLogs", "secretApiKey", "privateEmail", "ssnLast4", "deleteWorkspace", "updateBillingPlan"];
+    var hitSensitive = [];
+    for (var s = 0; s < sensitiveFields.length; s++) {
+      if (words.indexOf(sensitiveFields[s]) !== -1) hitSensitive.push(sensitiveFields[s]);
+    }
+    if (hitSensitive.length > 0) {
+      findings.push({
+        sev: "High",
+        title: "Protected / Nested Sensitive Fields Requested (" + hitSensitive.join(", ") + ")",
+        desc: "Ensure field-level RBAC and tenantId IDOR checks guard these fields on nested resolvers.",
+      });
+      tags.push("sensitive field-auth exposure (" + hitSensitive.join(", ") + ")");
+    }
+
+    var pagMatch = queryStr.match(/(?:first|limit)\s*:\s*(\d+)/gi) || [];
+    for (var p = 0; p < pagMatch.length; p++) {
+      var num = Number(pagMatch[p].split(":")[1]);
+      if (num > 50) {
+        findings.push({
+          sev: "Critical",
+          title: "Oversized Pagination Limit (" + pagMatch[p].trim() + " > 50)",
+          desc: "Unbounded pagination arguments allow full-table data dumps and memory exhaustion.",
+        });
+        tags.push("oversized pagination (" + pagMatch[p].trim() + ")");
+      }
+    }
+
+    return { valid: true, maxDepth: maxDepth };
+  }
+
+  function inspectJsonObject(obj, findings, tags, depthRef) {
+    if (!obj || typeof obj !== "object") return;
+    if (typeof obj.query === "string") {
+      var res = analyzeGraphqlQueryString(obj.query, findings, tags);
+      if (res.valid && res.maxDepth > depthRef.max) depthRef.max = res.maxDepth;
+    }
+    if (Array.isArray(obj.errors)) {
+      for (var i = 0; i < obj.errors.length; i++) {
+        var err = obj.errors[i] || {};
+        var msg = String(err.message || "");
+        if (/Did you mean/i.test(msg)) {
+          findings.push({
+            sev: "High",
+            title: "Schema Field Suggestion Leak ('Did you mean')",
+            desc: "Error response reveals valid schema field names via 'Did you mean' hints.",
+          });
+          tags.push("'Did you mean' schema leak");
+        }
+        var ext = err.extensions || {};
+        var stackText = JSON.stringify(ext) + " " + msg;
+        if (ext.stacktrace || ext.exception || /\/srv\/|node:internal|at\s+[A-Za-z0-9_$.]+\s*\(/i.test(stackText)) {
+          findings.push({
+            sev: "Critical",
+            title: "Error Stacktrace & Internal File Path Leak",
+            desc: "Response leaks extensions.stacktrace or internal server paths. Strip stacktraces in production.",
+          });
+          tags.push("stacktrace leak");
+        }
+      }
+    }
+  }
+
+  function runAnalysis() {
+    var raw = inputEl.value;
+    charCountEl.textContent = raw.length.toLocaleString("en-US") + " / " + MAX_CHARS.toLocaleString("en-US") + " chars";
+
+    if (!raw.trim()) {
+      resetState("", "Awaiting Input");
+      return;
+    }
+    if (raw.length > MAX_CHARS) {
+      resetState("Input exceeds 100,000 character safety limit (" + raw.length.toLocaleString("en-US") + " chars). Trim the payload to analyze.", "Input Too Large");
+      return;
+    }
+
+    var trimmed = raw.trim();
+    var findings = [];
+    var tags = [];
+    var depthRef = { max: 0 };
+
+    if (trimmed[0] === "[" || (trimmed[0] === "{" && /"query"|"errors"|"data"/.test(trimmed))) {
+      var parsed;
+      try {
+        parsed = JSON.parse(trimmed);
+      } catch (e) {
+        resetState("Invalid JSON payload: " + (e && e.message ? e.message : "syntax error") + ". Paste valid JSON or a GraphQL query.", "Invalid JSON");
+        return;
+      }
+      if (Array.isArray(parsed)) {
+        if (parsed.length === 0) {
+          resetState("Empty JSON array. Paste at least one GraphQL operation or error response.", "Empty Array");
+          return;
+        }
+        if (parsed.length > 1) {
+          findings.push({
+            sev: "Critical",
+            title: "JSON Array Batch Amplification (" + parsed.length + " batched items)",
+            desc: "Array batching allows attackers to multiply queries inside a single HTTP request. Disable batch arrays or cap length to 1.",
+          });
+          tags.push("array batch amplification (" + parsed.length + " items)");
+        }
+        for (var k = 0; k < parsed.length; k++) {
+          inspectJsonObject(parsed[k], findings, tags, depthRef);
+        }
+      } else if (parsed && typeof parsed === "object") {
+        inspectJsonObject(parsed, findings, tags, depthRef);
+      } else {
+        resetState("JSON input must be a GraphQL request/response object or batch array.", "Invalid Format");
+        return;
+      }
+    } else {
+      var qRes = analyzeGraphqlQueryString(trimmed, findings, tags);
+      if (!qRes.valid) {
+        resetState(qRes.reason, "Invalid GraphQL");
+        return;
+      }
+      depthRef.max = qRes.maxDepth;
+    }
+
+    errorBox.textContent = "";
+    errorBox.classList.remove("show");
+
+    var crit = 0, high = 0, score = 100;
+    for (var f = 0; f < findings.length; f++) {
+      if (findings[f].sev === "Critical") { crit++; score -= 25; }
+      else if (findings[f].sev === "High") { high++; score -= 15; }
+      else { score -= 10; }
+    }
+    if (score < 0) score = 0;
+
+    scoreNum.textContent = score + "/100";
+    scoreNum.className = "score-num " + (score === 100 ? "score-ok" : score >= 60 ? "score-warn" : "score-crit");
+    riskPill.textContent = score === 100 ? "Clean (0 Alerts)" : crit > 0 ? "Critical Risk" : "High Risk";
+    cntCrit.textContent = String(crit);
+    cntHigh.textContent = String(high);
+    cntDepth.textContent = String(depthRef.max);
+
+    findingsList.innerHTML = "";
+    if (findings.length === 0) {
+      summaryBox.textContent = "Clean GraphQL query — 0 security issues detected (0% false positives, max depth " + depthRef.max + ").";
+      var liOk = document.createElement("li");
+      liOk.className = "finding";
+      liOk.innerHTML =
+        '<div class="finding-head"><span class="sev sev-ok">PASS</span><span class="finding-title">No GraphQL security violations detected</span></div>' +
+        '<div class="finding-desc">No introspection, circular depth DoS, alias/batch amplification, or stacktrace leaks found.</div>';
+      findingsList.appendChild(liOk);
+    } else {
+      var uniqueTags = Array.from(new Set(tags));
+      summaryBox.textContent =
+        "Detected " + findings.length + " GraphQL security issue(s): " + uniqueTags.join("; ") + ".";
+      for (var m = 0; m < findings.length; m++) {
+        var item = findings[m];
+        var li = document.createElement("li");
+        li.className = "finding";
+        var cls = item.sev === "Critical" ? "sev-crit" : item.sev === "High" ? "sev-high" : "sev-med";
+        li.innerHTML =
+          '<div class="finding-head"><span class="sev ' + cls + '"></span><span class="finding-title"></span></div>' +
+          '<div class="finding-desc"></div>';
+        li.querySelector(".sev").textContent = item.sev;
+        li.querySelector(".finding-title").textContent = item.title;
+        li.querySelector(".finding-desc").textContent = item.desc;
+        findingsList.appendChild(li);
+      }
+    }
+  }
+
+  document.getElementById("preset-introspection").addEventListener("click", function () {
+    inputEl.value = PRESETS.introspection;
+    runAnalysis();
+  });
+  document.getElementById("preset-batch").addEventListener("click", function () {
+    inputEl.value = PRESETS.batch;
+    runAnalysis();
+  });
+  document.getElementById("preset-clean").addEventListener("click", function () {
+    inputEl.value = PRESETS.clean;
+    runAnalysis();
+  });
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    inputEl.value = "";
+    runAnalysis();
+  });
+  inputEl.addEventListener("input", runAnalysis);
+
+  document.getElementById("btn-copy").addEventListener("click", function () {
+    var text = document.getElementById("guard-snippet").textContent;
+    function done() {
+      copyStatus.textContent = "Copied Depth & Alias guard snippet to clipboard.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta2 = document.createElement("textarea");
+      ta2.value = text;
+      document.body.appendChild(ta2);
+      ta2.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta2);
+      done();
+    }
+  });
+
+  resetState("", "Awaiting Input");
+})();
+</script>
+</body>
+</html>

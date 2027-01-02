@@ -2,86 +2,174 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://shipshotkit.asktao.club/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/checker.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/n8n-checker.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/ax-checker.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/mcp-checker.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/webhook-checker.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/llm-checker.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/api-checker.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/jwt-checker.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/rag-checker.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/ssrf-checker.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/sql-checker.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/upload-checker.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/ratelimit-checker.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/cors-checker.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/secret-checker.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/xss-checker.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/proto-checker.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/agent-scope-checker.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/graphql-checker.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/tools.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/bundles.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/mcp-security-checklist.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/llms-txt-guide.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/billing-webhooks-guide.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/llm-prompt-security-guide.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/api-security-testing-guide.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/n8n-speed-to-lead-guide.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/app-store-keyword-bytes-guide.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/jwt-oauth-pkce-security-guide.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/rag-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/ssrf-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/sql-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/upload-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/ratelimit-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/cors-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/secret-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/xss-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/proto-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/agent-scope-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/graphql-security-testing-guide.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://shipshotkit.asktao.club/terms.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://shipshotkit.asktao.club/privacy.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>

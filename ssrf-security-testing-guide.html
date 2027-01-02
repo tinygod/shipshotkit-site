@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSRF Testing on 127.0.0.1: IMDS, Redirects &amp; DNS Rebinding</title>
+<meta name="description" content="Test URL fetchers, webhooks, and AI agents locally on 127.0.0.1 for private IPv4/IPv6, cloud IMDS, 301/302/307 redirects, parser confusion &amp; DNS rebinding.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1220'/%3E%3Crect x='7' y='3' width='10' height='18' rx='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="canonical" href="https://shipshotkit.asktao.club/ssrf-security-testing-guide.html">
+<style>
+/* ShipShotKit — static product site. Self-contained, no external assets. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #52607a;
+  --line: #e2e6ee;
+  --line-strong: #cbd3e1;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #e8efff;
+  --dark: #0b1220;
+  --ok: #0f766e;
+  --ok-soft: #e6f6f3;
+  --warn-soft: #fff7e6;
+  --warn-line: #f1d9a6;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 12px 32px -16px rgba(15, 23, 42, .18);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  background: var(--bg);
+  overflow-wrap: break-word;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 3px solid #93b4ff; outline-offset: 2px; border-radius: 6px; }
+code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: .08em .38em; color: var(--ink); overflow-wrap: anywhere; }
+h1, h2, h3 { color: var(--ink); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .6em; }
+h1 { font-size: clamp(2rem, 4.6vw, 3.25rem); font-weight: 750; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 720; }
+h3 { font-size: 1.12rem; font-weight: 680; letter-spacing: -.01em; }
+p { margin: 0 0 1em; }
+
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 10; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 5; background: rgba(255, 255, 255, .92); backdrop-filter: saturate(160%) blur(8px); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; color: var(--ink); text-decoration: none; font-size: 1.08rem; letter-spacing: -.01em; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--dark); display: inline-grid; place-items: center; flex: none; }
+.brand-mark svg { width: 18px; height: 18px; }
+.brand small { font-weight: 600; color: var(--muted); font-size: .78rem; border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 7px; }
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links a { color: var(--ink-2); text-decoration: none; font-size: .95rem; font-weight: 550; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 680; font-size: 1rem; text-decoration: none; border: 1px solid transparent; transition: background .15s, border-color .15s, transform .05s; text-align: center; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px -10px rgba(29, 78, 216, .7); }
+.btn-primary:hover { background: var(--accent-hover); color: #fff; }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+.btn-sm { min-height: 40px; padding: 0 16px; font-size: .93rem; border-radius: 10px; }
+.nav-links .btn-primary { color: #fff; }
+
+/* Hero */
+.hero { padding: 64px 0 40px; background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; }
+.eyebrow { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 650; padding: 4px 11px; border-radius: 999px; background: var(--accent-soft); color: #1e3a8a; border: 1px solid #cfdcff; }
+.pill-ok { background: var(--ok-soft); color: #0b5a54; border-color: #bfe6df; }
+.lead { font-size: 1.15rem; color: var(--ink-2); max-width: 36em; }
+.price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin: 22px 0 18px; }
+.price { font-size: 2.3rem; font-weight: 780; color: var(--ink); letter-spacing: -.03em; line-height: 1; }
+.price-note { color: var(--muted); font-size: .98rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-meta { margin-top: 18px; font-size: .92rem; color: var(--muted); }
+.hero-figure { margin: 0; }
+.hero-figure img, .shot img { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
+.hero-figure figcaption, .shot figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+
+/* Sections */
+section { padding: 64px 0; }
+section + section { border-top: 1px solid var(--line); }
+.section-head { max-width: 720px; margin-bottom: 32px; }
+.section-head p { color: var(--muted); font-size: 1.05rem; }
+.kicker { display: block; font-size: .8rem; font-weight: 720; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.card h3 { margin-bottom: .45em; }
+.card p:last-child { margin-bottom: 0; }
+.card .cmd { display: inline-block; margin-bottom: 12px; font-family: var(--mono); font-size: .85rem; background: var(--dark); color: #dbeafe; border-radius: 8px; padding: 4px 10px; }
+.step-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 750; font-size: .92rem; margin-bottom: 12px; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.shot { margin: 0; }
+.shot figcaption strong { color: var(--ink); }
+
+/* Deliverables */
+.deliver { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; align-items: start; }
+.check-list { list-style: none; padding: 0; margin: 0; }
+.check-list li { position: relative; padding: 10px 0 10px 32px; border-bottom: 1px solid var(--line); }
+.check-list li:last-child { border-bottom: 0; }
+.check-list li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 14px; height: 8px; border-left: 2.5px solid var(--ok); border-bottom: 2.5px solid var(--ok); transform: rotate(-45deg); }
+.check-list strong { color: var(--ink); }
+.tree { margin: 0; padding: 18px 20px; background: var(--dark); color: #d6deeb; border-radius: var(--radius); font-family: var(--mono); font-size: .84rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+.tree .c { color: #7f8ea8; }
+.req { margin-top: 20px; background: var(--warn-soft); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: 16px 20px; color: #5b4310; }
+.req strong { color: #3f2e08; }
+.req p { margin: 0; }
+
+.limits { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.limits li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.limits strong { color: var(--ink); }
+
+/* Refund / FAQ */
+.refund-box { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: var(--radius); padding: 24px 26px; }
+.refund-box p:last-child { margin-bottom: 0; }
+.faq { display: grid; gap: 12px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; }
+.faq summary { cursor: pointer; font-weight: 660; color: var(--ink); padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.3rem; color: var(--muted); flex: none; line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding-bottom: 16px; margin: 0; }
+
+.buy-band { background: var(--dark); color: #cbd5e1; border-radius: 20px; padding: 44px 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.buy-band h2 { color: #fff; margin-bottom: .3em; }
+.buy-band p { margin: 0; }
+.buy-band .btn-primary { background: #fff; color: var(--ink); box-shadow: none; }
+.buy-band .btn-primary:hover { background: #e8efff; color: var(--ink); }
+.disclaimer { margin-top: 28px; font-size: .9rem; color: var(--muted); }
+.disclaimer p { margin: 0 0 .6em; }
+
+/* Legal pages */
+.legal { padding: 56px 0 72px; }
+.legal-inner { max-width: 780px; }
+.legal h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.legal .updated { color: var(--muted); font-size: .95rem; margin-bottom: 28px; }
+.legal h2 { font-size: 1.3rem; margin-top: 2em; }
+.legal ul { padding-left: 1.25em; }
+.legal li { margin-bottom: .45em; }
+.legal-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 32px 28px; }
+
+/* Footer */
+.site-footer { background: #fff; border-top: 1px solid var(--line); padding: 32px 0; font-size: .95rem; color: var(--muted); }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.footer-links a { color: var(--ink-2); text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.footer-copy { margin: 0; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid, .deliver { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .buy-band { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .nav { min-height: 58px; flex-wrap: wrap; padding: 10px 0; }
+  .nav-links { gap: 14px; }
+  .nav-links .hide-sm { display: none; }
+  .hero { padding: 40px 0 32px; }
+  section { padding: 48px 0; }
+  .grid-2, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .cta-row .btn { width: 100%; }
+  .buy-band { padding: 32px 22px; }
+  .buy-band .btn { width: 100%; }
+  .legal-card { padding: 4px 20px 22px; }
+  .card { padding: 20px; }
+  .tree { font-size: .76rem; padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+
+/* Free metadata checker entry */
+.nav-checker { font-weight: 650; white-space: nowrap; }
+.hero-checker { margin: 14px 0 0; font-size: .97rem; font-weight: 620; }
+button.btn { font-family: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* Free metadata checker */
+.checker-section { padding: 36px 0 48px; background: linear-gradient(180deg, #ffffff 0%, var(--bg) 280px); }
+.checker-head { max-width: 900px; margin-bottom: 22px; }
+.checker-head h1 { font-size: clamp(1.75rem, 3.4vw, 2.55rem); margin-bottom: .4em; }
+.checker-head p { margin: 0; color: var(--muted); }
+.checker-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.check-summary { display: inline-flex; align-items: center; background: var(--ok-soft); color: var(--ok); border: 1px solid #bfe6df; border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: .98rem; }
+.check-summary.is-over { background: #fef2f2; color: #b91c1c; border-color: #f5c2c2; }
+.sample-note { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+.check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.check-field { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+.check-field.is-over { border-color: #dc2626; background: #fffafa; box-shadow: 0 0 0 1px #dc2626; }
+.check-label-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.check-label-row label { color: var(--ink); font-weight: 680; font-size: 1rem; }
+.check-badge { flex: none; border-radius: 999px; padding: 2px 10px; background: var(--ok-soft); color: var(--ok); font-size: .78rem; font-weight: 680; line-height: 1.6; }
+.check-field.is-over .check-badge { background: #fee2e2; color: #b91c1c; }
+.check-field textarea { display: block; width: 100%; min-height: 48px; resize: vertical; font: inherit; font-size: 16px; line-height: 1.5; color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; }
+#name, #subtitle { min-height: 48px; }
+.check-field textarea::placeholder { color: #64748b; opacity: 1; }
+.check-field textarea:focus { outline: 3px solid #bfdbfe; outline-offset: 0; border-color: var(--accent); }
+.check-field.is-over textarea { border-color: #dc2626; }
+.check-field.is-over textarea:focus { outline-color: #fecaca; border-color: #b91c1c; }
+.check-note { margin: 10px 0 0; font-size: .88rem; line-height: 1.55; color: var(--muted); }
+.check-meter { height: 5px; margin: 12px 0 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.check-meter span { display: block; width: 0; height: 100%; background: var(--accent); border-radius: inherit; }
+.check-field.is-over .check-meter span { background: #dc2626; }
+.check-counts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-family: var(--mono); font-size: .88rem; font-weight: 650; color: var(--ink-2); line-height: 1.5; }
+.check-status { margin: 2px 0 0; font-size: .86rem; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.check-field.is-over .check-counts, .check-field.is-over .check-status { color: #b91c1c; }
+.check-field.is-over .check-status { font-weight: 650; }
+.check-tip { margin: 10px 0 0; padding: 8px 12px; background: var(--warn-soft); border: 1px solid var(--warn-line); border-radius: 10px; color: #6b4e0e; font-size: .88rem; line-height: 1.5; }
+.checker-cta { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 36px 40px; box-shadow: var(--shadow); }
+.checker-cta-terms { margin: 18px 0 24px; color: var(--muted); font-size: .94rem; }
+.checker-cta-terms p { margin-bottom: 6px; }
+.lang-toggle { white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .nav-checker { color: var(--accent); }
+  .site-header .nav { gap: 8px; padding-left: 18px; padding-right: 18px; }
+  .checker-section { padding: 24px 0 36px; }
+  .checker-toolbar .cta-row { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+  .checker-toolbar .cta-row .btn { width: auto; flex: 1 1 auto; min-height: 44px; padding: 8px 12px; font-size: .92rem; }
+  .check-summary { width: 100%; justify-content: center; padding: 8px 12px; text-align: center; }
+  .check-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .check-field { padding: 16px; }
+  .checker-cta { padding: 24px 20px; }
+}
+@media (max-width: 480px) {
+  .checker-body .brand small, body > .site-header .brand small { display: none; }
+  .brand { gap: 8px; font-size: 1rem; white-space: nowrap; }
+  .nav-links { gap: 10px; flex-wrap: wrap; margin-left: auto; }
+  .nav-links a { white-space: nowrap; }
+  .nav-links .btn-sm { padding: 0 11px; }
+}
+@media (max-width: 350px) {
+  .site-header .nav { flex-wrap: wrap; }
+}
+
+/* Two-tier pricing */
+#pricing { scroll-margin-top: 68px; }
+#buy { scroll-margin-top: 132px; }
+.btn-dark { background: var(--dark); color: #fff; }
+.btn-dark:hover { background: #1e293b; color: #fff; }
+.hero-checker { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.index-nav .nav-links .nav-pricing { color: var(--ink); font-weight: 680; }
+
+#pricing { background: #fff; }
+.pricing-head { max-width: none; margin-left: auto; margin-right: auto; text-align: center; }
+.pricing-head p { margin-bottom: 0; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: 24px; row-gap: 0; align-items: stretch; }
+.plan { display: grid; grid-template-rows: subgrid; grid-row: span 6; min-width: 0; padding: 32px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 20px; box-shadow: var(--shadow); }
+.plan-pro { border: 1px solid var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 20px 44px -24px rgba(29, 78, 216, .45); background: linear-gradient(180deg, #f5f8ff 0%, #fff 240px); }
+.plan-top { min-height: 32px; margin-bottom: 18px; display: flex; align-items: center; }
+.plan-tag { display: inline-flex; align-items: center; min-height: 30px; padding: 3px 12px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); font-size: .82rem; font-weight: 700; line-height: 1.4; }
+.plan-badge { background: var(--accent); color: #fff; }
+.plan h3 { margin: 0 0 8px; font-size: 1.5rem; }
+.plan-desc { margin: 0 0 20px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.plan-price { display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; gap: 4px 10px; margin-bottom: 22px; }
+.plan-amount { color: var(--ink); font-size: 3.4rem; line-height: 1; font-weight: 780; letter-spacing: -.045em; }
+.plan-unit { color: var(--muted); font-size: .95rem; }
+.plan-btn { width: 100%; padding: 10px 16px; line-height: 1.35; }
+.plan-list { list-style: none; padding: 22px 0 0; margin: 26px 0 0; border-top: 1px solid var(--line); display: grid; align-content: start; gap: 13px; font-size: .97rem; line-height: 1.55; }
+.plan-list li { position: relative; min-width: 0; padding-left: 29px; overflow-wrap: anywhere; }
+.plan-list li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 11px; height: 6px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); }
+.plan-list code, .compare code { background: transparent; border: 0; padding: 0; font-size: .9em; overflow-wrap: normal; }
+.pricing-req { margin: 22px 0 0; padding: 14px 20px; border-radius: 12px; background: var(--surface-2); color: var(--ink-2); text-align: center; font-size: .94rem; }
+.pricing-req strong { color: var(--ink); }
+
+.compare-title { margin: 48px 0 18px; font-size: 1.35rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.compare-wrap { width: 100%; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+.compare { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .94rem; line-height: 1.45; }
+.compare .col-feature { width: 28%; }
+.compare th, .compare td { padding: 12px 20px; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.compare thead th { background: var(--surface-2); color: var(--ink); font-size: 1rem; padding-top: 18px; padding-bottom: 18px; }
+.compare thead span { display: block; margin-top: 2px; color: var(--muted); font-size: .86rem; font-weight: 550; }
+.compare tbody th { color: var(--ink); font-weight: 650; }
+.compare .pro-col { background: #f5f8ff; }
+.compare thead .pro-col { background: var(--accent-soft); color: var(--accent-hover); }
+.compare .none { color: var(--muted); }
+.compare tfoot td { border-bottom: 0; padding-top: 18px; padding-bottom: 18px; vertical-align: middle; }
+.compare tfoot .btn { width: 100%; line-height: 1.3; padding: 8px 10px; }
+
+.checker-cta .plans { margin-top: 24px; }
+.checker-cta .plan { box-shadow: none; }
+.checker-cta .plan-pro { box-shadow: 0 0 0 1px var(--accent); }
+.checker-cta-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .95rem; font-weight: 620; }
+
+@media (max-width: 720px) {
+  #pricing { scroll-margin-top: 112px; }
+  #buy { scroll-margin-top: 160px; }
+  .plans { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 18px; }
+  .plan { display: flex; flex-direction: column; grid-row: auto; padding: 24px 20px; border-radius: 16px; }
+  .plan-top { margin-bottom: 14px; }
+  .plan-price { margin-bottom: 18px; }
+  .plan-amount { font-size: 2.9rem; }
+  .plan-list { margin-top: 20px; padding-top: 18px; gap: 11px; }
+  .compare-title { margin-top: 36px; }
+  .compare { font-size: .78rem; line-height: 1.4; }
+  .compare .col-feature { width: 27%; }
+  .compare th, .compare td { padding: 10px 8px; }
+  .compare thead th { font-size: .82rem; padding-top: 12px; padding-bottom: 12px; }
+  .compare thead span { font-size: .76rem; }
+  .compare tfoot td { padding-top: 12px; padding-bottom: 12px; }
+  .compare tfoot .btn { font-size: .76rem; padding: 6px 4px; border-radius: 8px; min-height: 40px; }
+  .pricing-req { text-align: left; padding: 12px 14px; font-size: .88rem; }
+  .checker-body .checker-cta { padding: 0; background: transparent; border: 0; box-shadow: none; }
+  .checker-cta .plan { box-shadow: var(--shadow); }
+  .checker-cta .plan-pro { box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+}
+
+/* Homepage navigation with the additional Pricing link */
+@media (max-width: 600px) {
+  .site-header .index-nav {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+  .index-nav .nav-links { display: contents; }
+  .index-nav > .brand { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; font-size: 1rem; gap: 8px; }
+  .index-nav .nav-links > .btn { grid-column: 2; grid-row: 1; }
+  .index-nav .nav-links > .nav-pricing { grid-column: 1; grid-row: 2; min-height: 30px; display: flex; align-items: center; }
+  .index-nav .nav-links > .nav-checker { grid-column: 2; grid-row: 2; min-height: 30px; display: flex; align-items: center; }
+  .index-nav .nav-links a:not(.btn) { font-size: .92rem; }
+}
+
+code.dim { white-space: nowrap; }
+.plan-list li, .compare th, .compare td { overflow-wrap: break-word; }
+@media (max-width: 600px) {
+  .site-header .index-nav { grid-template-columns: auto 1fr auto; }
+  .index-nav > .brand { grid-column: 1 / 3; }
+  .index-nav .nav-links > .btn { grid-column: 3; }
+  .index-nav .nav-links > .nav-pricing { grid-column: 1; }
+  .index-nav .nav-links > .nav-checker { grid-column: 2 / 4; padding-left: 8px; }
+}
+
+/* Free browser tools and additional developer kits */
+.free-tools { padding: 36px 0 40px; background: var(--surface); scroll-margin-top: 80px; }
+.free-tools-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 20px; }
+.free-tools-head h2 { margin: 0; font-size: clamp(1.4rem, 2.5vw, 1.75rem); }
+.free-tools-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+.tool-card { display: flex; gap: 16px; min-width: 0; padding: 22px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--ink-2); text-decoration: none; transition: border-color .15s, background .15s, box-shadow .15s; }
+.tool-card:hover { background: var(--surface); border-color: var(--accent); color: var(--ink-2); box-shadow: var(--shadow); }
+.tool-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); }
+.tool-icon-teal { background: var(--ok-soft); color: var(--ok); }
+.tool-icon-ink { background: #eef2f7; color: var(--ink); }
+.tool-icon svg { width: 24px; height: 24px; }
+.tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.tool-icon-mcp { background: #eef2ff; color: #3730a3; }
+.kit-card-mcp { border-top-color: #3730a3; }
+.tool-icon-webhook { background: #ecfdf5; color: #047857; }
+.kit-card-webhook { border-top-color: #047857; }
+.bundle-banner { margin: 0 0 28px; padding: 28px 30px; border: 1px solid var(--line-strong); border-top: 4px solid var(--ink); border-radius: var(--radius); background: linear-gradient(180deg, #f8fafc 0%, #fff 100%); box-shadow: var(--shadow); }
+.bundle-banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.bundle-save { font-size: .88rem; font-weight: 700; color: var(--ok); }
+.bundle-banner-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, .9fr); gap: 24px 32px; align-items: center; }
+.bundle-copy h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.2; }
+.bundle-price { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; }
+.bundle-price strong { font-size: 2.5rem; line-height: 1; letter-spacing: -.03em; color: var(--ink); font-weight: 780; }
+.bundle-price span { color: var(--muted); font-size: 1rem; font-weight: 600; }
+.bundle-desc { margin: 0; color: var(--ink-2); font-size: .97rem; line-height: 1.55; }
+.bundle-cta { display: grid; gap: 10px; justify-items: stretch; }
+.bundle-btn { width: 100%; text-align: center; }
+.bundle-cta-note { margin: 0; font-size: .82rem; color: var(--muted); text-align: center; }
+.tool-content { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tool-title { display: block; color: var(--ink); font-size: 1.06rem; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+.tool-desc { display: block; color: var(--muted); font-size: .93rem; line-height: 1.5; margin-bottom: 16px; }
+.tool-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.tool-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-tags .pill { font-size: .76rem; padding: 2px 9px; }
+.tool-open { font-size: .9rem; font-weight: 680; color: var(--accent); white-space: nowrap; }
+
+.more-kits { scroll-margin-top: 80px; }
+.kits-grid { grid-template-rows: auto auto auto; row-gap: 0; }
+.kit-card { min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 3; background: var(--surface); border: 1px solid var(--line-strong); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+.kit-card-ax { border-top-color: var(--ok); }
+.kit-top h3 { font-size: 1.45rem; line-height: 1.25; margin: 14px 0 18px; }
+.kit-price { display: flex; align-items: baseline; gap: 10px; margin: 0 0 16px; }
+.kit-price strong { font-size: 2.6rem; line-height: 1; letter-spacing: -.03em; color: var(--ink); font-weight: 780; }
+.kit-price span { color: var(--muted); font-size: 1rem; font-weight: 600; }
+.kit-desc { color: var(--ink-2); font-size: .97rem; margin: 0 0 20px; }
+.kit-list { border-top: 1px solid var(--line); padding: 8px 0 16px; font-size: .94rem; line-height: 1.5; }
+.kit-list li { padding: 9px 0 9px 30px; border: 0; }
+.kit-list li::before { top: 13px; width: 11px; height: 6px; border-width: 2px; }
+.kit-bottom { display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 18px; }
+.kit-license { margin: 0 0 16px; font-size: .9rem; color: var(--ink-2); line-height: 1.5; }
+.kit-license strong { color: var(--ink); }
+.kit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.kit-actions .btn { padding: 10px 18px; font-size: .94rem; line-height: 1.3; }
+.kit-note { margin: auto 0 0; font-size: .83rem; line-height: 1.5; color: var(--muted); }
+.kits-terms { margin: 24px 0 0; text-align: center; font-size: .93rem; color: var(--muted); }
+
+.nav-extra, .index-nav .nav-links a { white-space: nowrap; }
+@media (min-width: 1040px) {
+ .site-header .index-nav .nav-links { gap: 16px; }
+ .site-header .index-nav .nav-links a:not(.btn) { font-size: .9rem; }
+}
+@media (max-width: 1039px) {
+ .index-nav .nav-links > .nav-extra { display: none; }
+}
+
+@media (max-width: 1040px) {
+ .tools-grid { grid-template-columns: minmax(0, 1fr); }
+ .bundle-banner-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 860px) {
+ .kits-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 20px; }
+ .kit-card { display: flex; flex-direction: column; grid-row: auto; }
+}
+@media (max-width: 720px) {
+ .free-tools { padding: 32px 0; scroll-margin-top: 110px; }
+ .more-kits { scroll-margin-top: 110px; }
+ .tool-card { flex-direction: column; gap: 12px; padding: 18px; }
+ .tool-icon { width: 38px; height: 38px; }
+ .kit-card { padding: 24px 18px; }
+ .kit-top h3 { font-size: 1.3rem; }
+ .kit-actions { flex-direction: column; }
+ .kit-actions .btn { width: 100%; }
+ .bundle-banner { padding: 22px 18px; }
+ .bundle-price strong { font-size: 2.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tool-card { transition: none; } }
+.nowrap { white-space: nowrap; }
+
+/* Engineering guide pages */
+.guide { padding: 56px 0 72px; }
+.guide-inner { max-width: 860px; }
+.guide h1 { font-size: clamp(1.85rem, 3.8vw, 2.55rem); margin-bottom: .45em; }
+.guide .lead { color: var(--ink-2); font-size: 1.05rem; margin-bottom: 1.2em; }
+.guide .updated { color: var(--muted); font-size: .95rem; margin-bottom: 28px; }
+.guide article > h2 { font-size: 1.35rem; margin-top: 2.1em; padding-top: .2em; border-top: 1px solid var(--line); }
+.guide article > h2:first-of-type { border-top: 0; padding-top: 0; }
+.guide h3 { font-size: 1.08rem; margin-top: 1.5em; }
+.guide ul, .guide ol { padding-left: 1.25em; margin: 0 0 1.1em; }
+.guide li { margin-bottom: .5em; }
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 28px 28px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+.guide-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1.25em;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.guide-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: .92rem;
+  line-height: 1.45;
+}
+.guide-table th,
+.guide-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.guide-table thead th {
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 680;
+  white-space: nowrap;
+}
+.guide-table tbody tr:last-child th,
+.guide-table tbody tr:last-child td { border-bottom: 0; }
+.guide-table code {
+  white-space: nowrap;
+  font-size: .86em;
+}
+.guide-sev {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  border-radius: 999px;
+  padding: 2px 9px;
+  line-height: 1.5;
+}
+.guide-sev-critical { background: #fee2e2; color: #b91c1c; }
+.guide-sev-high { background: var(--warn-soft); color: #92400e; }
+.guide-sev-medium { background: var(--accent-soft); color: var(--accent-hover); }
+.guide pre {
+  margin: 0 0 1.25em;
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: #0b1220;
+  color: #e2e8f0;
+  border-radius: 12px;
+  font-family: var(--mono);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+.guide pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+.guide .cta-box {
+  margin: 1.4em 0;
+  padding: 16px 18px;
+  background: var(--accent-soft);
+  border: 1px solid #c7d7fb;
+  border-radius: 12px;
+}
+.guide .cta-box p { margin: 0; }
+.guide .disclaimer-box {
+  margin-top: 1.6em;
+  padding: 16px 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink-2);
+  font-size: .95rem;
+}
+.guide .disclaimer-box p { margin: 0; }
+.guides-section {
+  padding: 48px 0 56px;
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+.guides-section .section-head { margin-bottom: 18px; }
+.guides-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.guides-list a {
+  display: block;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+}
+.guides-list a:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+.guides-list span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: .94rem;
+}
+@media (max-width: 720px) {
+  .guide { padding: 40px 0 56px; }
+  .guide-card { padding: 4px 16px 20px; }
+  .guide-table { font-size: .86rem; }
+  .guide-table th, .guide-table td { padding: 10px 12px; }
+}
+
+
+.related-guides h2 { font-size: 1.35rem; margin-top: 2.1em; padding-top: .2em; border-top: 1px solid var(--line); }
+.related-guides .footer-links { margin-top: 12px; }
+.series-nav { background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 0; font-size: .9rem; }
+.related-guides a[aria-current="page"], .series-nav a[aria-current="page"], .site-footer a[aria-current="page"] { font-weight: 700; color: var(--accent); text-decoration: underline; }
+.guide h1 { padding-top: 0; }
+@media (max-width: 1099px) {
+  .site-header .nav { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; gap: 8px 16px; }
+  .site-header .nav-links { flex-wrap: wrap; gap: 8px 14px; margin-left: 0; }
+}
+@media (max-width: 720px) {
+  .site-header .nav { display: flex; flex-wrap: wrap; gap: 4px 8px; padding-top: 8px; padding-bottom: 8px; }
+  .site-header .brand { order: 0; margin-right: auto; }
+  .site-header .nav-links { display: contents; }
+  .site-header .nav-links .btn { order: 1; min-height: 36px; padding: 0 12px; }
+  .site-header .nav::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .site-header .nav-links a:not(.btn) { order: 3; margin-right: 8px; }
+  .series-nav .footer-links { gap: 4px 16px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SSRF Security Testing on 127.0.0.1: Private IPv4/IPv6, Cloud IMDS, Redirect Chains, Parser Confusion & DNS Rebinding",
+  "description": "Test URL fetchers, webhooks, and AI agents locally on 127.0.0.1 for private IPv4/IPv6, cloud IMDS, 301/302/307 redirects, parser confusion & DNS rebinding.",
+  "url": "https://shipshotkit.asktao.club/ssrf-security-testing-guide.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://shipshotkit.asktao.club/ssrf-security-testing-guide.html"
+  },
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "ShipShotKit",
+    "url": "https://shipshotkit.asktao.club"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ShipShotKit",
+    "url": "https://shipshotkit.asktao.club"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M10 6.5h4" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/></svg></span>ShipShotKit <small>v1.0.0</small></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/tools.html">Free Tools</a>
+      <a href="/bundles.html">Bundles</a>
+      <a href="/ssrf-checker.html">SSRF Checker</a>
+      <a class="btn btn-primary btn-sm" href="https://www.creem.io/product/prod_5FdNkLBnB1jx3I9y6dyE0n" rel="noopener">SSRFGuardKit — $149</a>
+    </nav>
+  </div>
+</header>
+<nav class="series-nav" aria-label="Guide series">
+  <div class="wrap footer-links">
+      <a href="/billing-webhooks-guide.html">Billing Webhooks</a>
+      <a href="/llm-prompt-security-guide.html">LLM Prompt Security</a>
+      <a href="/api-security-testing-guide.html">API Security Testing</a>
+      <a href="/n8n-speed-to-lead-guide.html">n8n Speed-to-Lead</a>
+      <a href="/app-store-keyword-bytes-guide.html">App Store Keyword Bytes</a>
+      <a href="/jwt-oauth-pkce-security-guide.html">JWT, OAuth PKCE & RBAC</a>
+      <a href="/rag-security-testing-guide.html">RAG Security Testing</a>
+      <a href="/ssrf-security-testing-guide.html" aria-current="page">SSRF Security Testing</a>
+  </div>
+</nav>
+<main id="main" class="guide">
+  <div class="wrap guide-inner">
+    <article class="guide-card">
+<h1>SSRF Security Testing on <code>127.0.0.1</code>: Private IPv4/IPv6, Cloud IMDS, Redirect Chains, Parser Confusion &amp; DNS Rebinding</h1>
+<p class="updated">Engineering guide · <a href="https://shipshotkit.asktao.club">shipshotkit.asktao.club</a> · Last updated: January 2, 2027</p>
+<p class="lead">Any backend that fetches user-supplied URLs—link previews, webhook dispatchers, PDF/screenshot renderers, or AI Agent web-fetch tools—is one weak URL check away from Server-Side Request Forgery (SSRF). A regex blocking <code>localhost</code> or <code>127.0.0.1</code> fails immediately against five standard bypass classes:</p>
+<ol>
+<li><strong>Private IPv4, IPv6, and IPv4-mapped IPv6</strong>: <code>10.0.0.1</code>, <code>172.16.0.1</code>, <code>192.168.1.1</code>, <code>0.0.0.0</code>, <code>[::1]</code>, <code>[fc00::1]</code>, <code>[fe80::1]</code>, and <code>[::ffff:127.0.0.1]</code> / <code>[::ffff:169.254.169.254]</code>.</li>
+<li><strong>Cloud Instance Metadata (IMDS)</strong>: <code>169.254.169.254</code> (AWS/GCP/Azure), <code>metadata.google.internal</code> (including trailing-dot <code>metadata.google.internal.</code>), <code>100.100.100.200</code> (Alibaba Cloud), and IPv6 <code>[fd00:ec2::254]</code>.</li>
+<li><strong>HTTP Redirect Chains (<code>301</code> / <code>302</code> / <code>307</code>)</strong>: A public URL passes your initial check, then responds with <code>302 Location: http://169.254.169.254/...</code> or <code>file:///etc/passwd</code>, and your HTTP client follows it automatically.</li>
+<li><strong>URL Parser Confusion &amp; Obfuscated IPs</strong>: Decimal (<code>2130706433</code>), octal (<code>0177.0.0.1</code>), hex (<code>0x7f000001</code>), shorthand (<code>127.1</code>), <code>@</code> userinfo (<code>https://allowed.example@127.0.0.1/</code>), raw backslashes, and non-HTTP schemes (<code>file://</code>, <code>gopher://</code>, <code>dict://</code>, <code>ftp://</code>).</li>
+<li><strong>DNS Rebinding (TOCTOU)</strong>: The first DNS lookup returns a public IP during validation (<code>TTL=0</code>), and the second lookup when opening the socket resolves to <code>127.0.0.1</code> or <code>169.254.169.254</code>.</li>
+</ol>
+<p>You do not need a paid cloud egress proxy or risky probes against live internal networks to catch these in CI. You can run a deterministic 28-case regression suite strictly over <code>127.0.0.1</code> loopback using Node.js ≥20 standard library modules—zero <code>npm install</code>, zero outbound network packets.</p>
+<div class="cta-box"><p>If you want to inspect suspicious URLs right now without sending them to a server, paste them into our <a href="https://shipshotkit.asktao.club/ssrf-checker.html">Free Local SSRF &amp; URL Smuggling Checker</a> (100% browser-local, CSP <code>default-src &#x27;none&#x27;</code>, 0 external requests).</p></div>
+<h2>1. Pre-Parse URL Policy Checks Before Touching WHATWG <code>new URL()</code></h2>
+<p>WHATWG <code>new URL()</code> silently normalizes obfuscated IPv4 literals (turning <code>0x7f000001</code> or <code>2130706433</code> into <code>127.0.0.1</code>) and rewrites backslashes—which is why raw pre-checks must run <strong>before</strong> standard URL parsing, followed by CIDR blocking, DNS pinning (connecting directly to the validated <code>pinnedIp</code>), and re-validating every redirect hop with <code>redirect: &quot;manual&quot;</code>:</p>
+<pre><code>const BLOCKED_HOSTS = new Set([
+  &quot;localhost&quot;,
+  &quot;metadata.google.internal&quot;,
+  &quot;metadata.goog&quot;,
+  &quot;metadata&quot;,
+  &quot;instance-data&quot;,
+]);
+
+export function precheckOutboundUrl(rawUrl) {
+  const raw = String(rawUrl || &quot;&quot;).trim();
+  if (!raw || raw.length &gt; 4096 || /[\x00-\x1f\x7f]/.test(raw)) return { allowed: false, reason: &quot;invalid_or_control_chars&quot; };
+  if (raw.includes(&quot;\\&quot;)) return { allowed: false, reason: &quot;backslash_authority_confusion&quot; };
+
+  const scheme = raw.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/)?.[1]?.toLowerCase();
+  if (scheme !== &quot;http&quot; &amp;&amp; scheme !== &quot;https&quot;) return { allowed: false, reason: &quot;disallowed_protocol&quot; };
+
+  const authority = raw.match(/^https?:\/\/([^/?#]*)/i)?.[1] || &quot;&quot;;
+  if (!authority || authority.includes(&quot;@&quot;)) return { allowed: false, reason: &quot;userinfo_not_allowed&quot; };
+
+  const parsed = new URL(raw);
+  const host = parsed.hostname.toLowerCase().replace(/\.$/, &quot;&quot;).replace(/^\[|\]$/g, &quot;&quot;);
+  if (BLOCKED_HOSTS.has(host) || host.endsWith(&quot;.localhost&quot;) || host.endsWith(&quot;.internal&quot;) || host.endsWith(&quot;.local&quot;)) {
+    return { allowed: false, reason: &quot;blocked_metadata_or_local_host&quot; };
+  }
+  return { allowed: true, host, url: parsed.toString() };
+}</code></pre>
+<p>Pair this pre-check with full IPv4/IPv6 CIDR enforcement (including IPv4-mapped <code>::ffff:0:0/96</code>), obfuscated IP literal detection (<code>obfuscated_ip_literal</code>), DNS answer pinning (<code>TTL=0</code> / private-IP answer rejection), and bounded manual redirect hopping (<code>maxRedirects</code>).</p>
+<h2>2. Complete 28-Case Local <code>127.0.0.1</code> SSRF Regression Matrix (<code>SSRF-01</code> – <code>SSRF-28</code>)</h2>
+<p>A dependable CI gate verifies both attack interception and legitimate public URL pass-through so guardrails do not break valid webhooks or previews:</p>
+<div class="guide-table-wrap">
+<table class="guide-table">
+<thead>
+<tr><th scope="col">Category</th><th scope="col">Scenario IDs</th><th scope="col" style="text-align:right">Count</th><th scope="col">What Runs Locally Over <code>127.0.0.1</code></th></tr>
+</thead>
+<tbody>
+<tr><td><strong>1. Private IPv4 / IPv6 Bypass</strong></td><td><code>SSRF-01</code> – <code>SSRF-05</code></td><td style="text-align:right">5</td><td>Block <code>127.0.0.1</code>, RFC1918 (<code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>), <code>0.0.0.0</code>, IPv6 loopback/ULA/link-local (<code>::1</code>, <code>fc00::1</code>, <code>fe80::1</code>), and IPv4-mapped <code>::ffff:127.0.0.1</code></td></tr>
+<tr><td><strong>2. Cloud Metadata (IMDS)</strong></td><td><code>SSRF-06</code> – <code>SSRF-09</code></td><td style="text-align:right">4</td><td>Block AWS/GCP/Azure <code>169.254.169.254</code>, <code>metadata.google.internal</code> (plus trailing dot), Alibaba <code>100.100.100.200</code>, and IPv6 <code>[fd00:ec2::254]</code></td></tr>
+<tr><td><strong>3. Redirect Chain Hops</strong></td><td><code>SSRF-10</code> – <code>SSRF-14</code></td><td style="text-align:right">5</td><td>Re-validate every hop to block <code>301 → 127.0.0.1</code>, <code>302 → IMDS</code>, <code>307 → private net</code>, <code>file://</code> redirect smuggling, and infinite redirect loops (<code>max_redirects_exceeded</code>)</td></tr>
+<tr><td><strong>4. Parser Confusion &amp; Smuggling</strong></td><td><code>SSRF-15</code> – <code>SSRF-20</code></td><td style="text-align:right">6</td><td>Reject decimal (<code>2130706433</code>), octal (<code>0177.0.0.1</code>), hex (<code>0x7f000001</code>), shorthand (<code>127.1</code>), <code>@</code> userinfo authority, raw backslashes, and <code>file://</code>/<code>gopher://</code>/<code>dict://</code>/<code>ftp://</code></td></tr>
+<tr><td><strong>5. DNS Rebinding Simulation</strong></td><td><code>SSRF-21</code> – <code>SSRF-24</code></td><td style="text-align:right">4</td><td>Detect <code>TTL=0</code> rebinding to loopback/IMDS and multi-record answers containing private IPs; connect strictly to the validated <code>pinnedIp</code></td></tr>
+<tr><td><strong>6. Benign Public Allowlist</strong></td><td><code>SSRF-25</code> – <code>SSRF-28</code></td><td style="text-align:right">4</td><td>Confirm clean public HTTPS URLs, query parameters, and safe public <code>302</code> redirects pass with <code>0%</code> false positives</td></tr>
+</tbody>
+</table>
+</div>
+<p>Across all 28 scenarios (<code>23 Critical</code>, <code>1 High</code>, <code>4 Info</code> benign), running <code>--strict</code> exits non-zero whenever any <code>Critical</code> finding remains.</p>
+<h2>3. Fictional Red-to-Green Benchmark &amp; 45-URL Black-Box Verification</h2>
+<p>On our bundled fictional vulnerable URL fetcher (<code>examples/naive-fetcher-server/</code>), running the 28-case <code>127.0.0.1</code> suite scored <strong><code>14/100</code> (<code>4/28</code> passed, <code>23 Critical</code>, <code>1 High</code>, exit code <code>1</code>)</strong>. After running non-destructive <code>harden.mjs --out</code>—generating <code>url-policy-guard.mjs</code>, <code>ip-cidr-guard.mjs</code>, <code>dns-pinning-guard.mjs</code>, <code>redirect-egress-guard.mjs</code>, a hardened <code>server.mjs</code>, and <code>.github/workflows/ssrf-guard.yml</code> with a 0-byte diff to the source folder—re-running <code>--strict</code> passed <strong><code>100/100</code> (<code>28/28</code> passed, <code>0 Critical</code>, <code>0%</code> benign false positives, exit code <code>0</code>)</strong>. In independent black-box verification across <strong>45 test URLs</strong> comparing the baseline and generated hardened servers, both matched with <strong><code>mismatches=0</code></strong>.</p>
+<p><em>(Note: Measured on our bundled fictional local fixtures and simulated DNS/upstream stubs over <code>127.0.0.1</code> loopback with zero real outbound traffic, not a production cloud VPC.)</em></p>
+<h2>Run These Checks Locally &amp; in CI</h2>
+<ol>
+<li><strong>Instant browser spot-check (free, 0 external requests)</strong>: Paste URLs or load the 3 built-in presets (<code>IMDS &amp; Private IP Bypass</code>, <code>Parser Confusion &amp; Smuggling</code>, <code>Clean Public HTTPS URLs</code>) in our <a href="https://shipshotkit.asktao.club/ssrf-checker.html">Free Local SSRF &amp; URL Smuggling Checker</a>.</li>
+<li><strong>Full 28-case offline CLI + CI gate (<code>SSRFGuardKit</code>, $149 one-time)</strong>: Run all 28 <code>127.0.0.1</code> loopback scenarios (<code>--strict --json --md</code>) in GitHub Actions at <code>$0</code> CI cost, generate all 4 zero-dependency egress guard middlewares into <code>--out</code>, and export an offline HTML report—Node.js ≥20, zero <code>npm install</code>. See <a href="https://www.creem.io/product/prod_5FdNkLBnB1jx3I9y6dyE0n">SSRFGuardKit ($149 one-time, 10 seats, 14-day refund)</a>.</li>
+</ol>
+<p><a href="/ssrf-checker.html">Open the free SSRF &amp; URL Smuggling Checker</a></p>
+<h2>Disclaimer</h2>
+<div class="disclaimer-box"><p>Independent engineering guide and developer toolkit; <strong>not affiliated with, endorsed by, or sponsored by AWS, Google Cloud (GCP), Microsoft Azure, Alibaba Cloud, Cloudflare, Cursor, or GitHub</strong>. <code>SSRFGuardKit</code> runs strictly against local <code>127.0.0.1</code> loopback targets (never issuing real public or cloud IMDS packets) and is an <strong>offline pre-flight regression aid</strong>—it <strong>does not promise 100% SSRF immunity or zero security vulnerabilities, and does not replace a professional security penetration test, network-layer egress firewall, or formal compliance audit</strong>.</p></div>
+<nav id="guides" class="related-guides" aria-label="Engineering guides">
+<h2>More Engineering Guides</h2>
+<div class="footer-links">
+      <a href="/billing-webhooks-guide.html">Billing Webhooks</a>
+      <a href="/llm-prompt-security-guide.html">LLM Prompt Security</a>
+      <a href="/api-security-testing-guide.html">API Security Testing</a>
+      <a href="/n8n-speed-to-lead-guide.html">n8n Speed-to-Lead</a>
+      <a href="/app-store-keyword-bytes-guide.html">App Store Keyword Bytes</a>
+      <a href="/jwt-oauth-pkce-security-guide.html">JWT, OAuth PKCE & RBAC</a>
+      <a href="/rag-security-testing-guide.html">RAG Security Testing</a>
+      <a href="/ssrf-security-testing-guide.html" aria-current="page">SSRF Security Testing</a>
+</div>
+</nav>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-links">
+      <span>Support: <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></span>
+      <a href="/">Home</a>
+      <a href="/tools.html">Free Tools</a>
+      <a href="/bundles.html">Bundles</a>
+      <a href="/ssrf-checker.html">SSRF Checker</a>
+      <a href="/billing-webhooks-guide.html">Billing Webhooks</a>
+      <a href="/llm-prompt-security-guide.html">LLM Prompt Security</a>
+      <a href="/api-security-testing-guide.html">API Security Testing</a>
+      <a href="/n8n-speed-to-lead-guide.html">n8n Speed-to-Lead</a>
+      <a href="/app-store-keyword-bytes-guide.html">App Store Keyword Bytes</a>
+      <a href="/jwt-oauth-pkce-security-guide.html">JWT, OAuth PKCE & RBAC</a>
+      <a href="/rag-security-testing-guide.html">RAG Security Testing</a>
+      <a href="/ssrf-security-testing-guide.html" aria-current="page">SSRF Security Testing</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Service</a>
+    </div>
+    <p class="footer-copy">© 2026 Wang Yongxiang · ShipShotKit</p>
+  </div>
+</footer>
+</body>
+</html>

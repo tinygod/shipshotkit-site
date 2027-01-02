@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none';">
+<title>Free Local File Upload, Path Traversal, Magic-Byte &amp; SVG XSS Checker — ShipShotKit</title>
+<meta name="description" content="100% client-side, zero-upload file upload security checker. Detect path traversal, double extensions, magic-byte polyglots, SVG XSS/XXE, and Zip-Slip entries locally in your browser.">
+<link rel="canonical" href="https://shipshotkit.asktao.club/upload-checker.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "File Upload, Path Traversal, Magic-Byte & SVG XSS Checker",
+  "url": "https://shipshotkit.asktao.club/upload-checker.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "100% client-side browser tool to inspect upload filenames, hex file headers, SVG source, and ZIP entry manifests for path traversal, polyglot headers, SVG XSS/XXE, and Zip-Slip with zero network requests."
+}
+</script>
+<style>
+:root{--bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#e2e8f0;--accent:#0284c7;--accent-hover:#0369a1;--dark:#0f172a;--ok:#15803d;--ok-soft:#dcfce7;--crit:#b91c1c;--crit-soft:#fee2e2;--high:#c2410c;--high-soft:#ffedd5;--med:#a16207;--med-soft:#fef9c3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:.96rem}
+.brand:hover{text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--dark);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back-link{font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.privacy-bar{background:#0f172a;color:#e2e8f0;font-size:.82rem;font-weight:600;text-align:center;padding:8px 14px}
+.hero{padding:26px 0 18px}
+.hero h1{font-size:clamp(1.45rem,2.7vw,2.05rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.hero p{color:var(--muted);max-width:74ch;font-size:.95rem}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:650;cursor:pointer;font-family:inherit}
+.btn:hover{background:#f1f5f9;text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-head h2{font-size:1.02rem;font-weight:750}
+.muted{color:var(--muted);font-size:.82rem}
+.field{margin-bottom:12px}
+label{display:block;font-size:.83rem;font-weight:650;color:var(--ink-2);margin-bottom:5px}
+input[type=text],textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.5;color:var(--ink);background:#fff}
+textarea{min-height:120px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:2px solid #bae6fd;border-color:var(--accent)}
+.drop{border:1px dashed #94a3b8;border-radius:10px;padding:12px;background:#f8fafc;margin-bottom:12px}
+.drop.over{border-color:var(--accent);background:#e0f2fe}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.error-box{display:none;margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--crit-soft);color:var(--crit);font-size:.84rem;font-weight:600}
+.error-box.show{display:block}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.score-big{font-size:2rem;font-weight:850;line-height:1.05;color:var(--ink)}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:750}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-crit{background:var(--crit-soft);color:var(--crit)}
+.b-high{background:var(--high-soft);color:var(--high)}
+.b-med{background:var(--med-soft);color:var(--med)}
+.summary-box{margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;padding:10px 12px;font-size:.83rem;color:var(--ink-2)}
+.findings{display:flex;flex-direction:column;gap:9px;max-height:420px;overflow-y:auto;padding-right:2px}
+.finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.finding-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.finding-title{font-weight:700;font-size:.86rem;color:var(--ink);word-break:break-word}
+.finding-evidence{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.77rem;color:var(--ink-2);background:#f1f5f9;padding:3px 6px;border-radius:5px;margin-top:5px;word-break:break-all}
+.finding-desc{font-size:.81rem;color:var(--muted);margin-top:4px}
+.snippet-card{margin-top:18px}
+pre.code{margin:0;padding:14px;border-radius:10px;background:var(--dark);color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;overflow-x:auto;max-width:100%}
+.copy-status{font-size:.82rem;font-weight:650;color:var(--ok)}
+.related-bar{margin-top:18px;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.83rem}
+.related-links{display:flex;gap:12px;flex-wrap:wrap}
+.cta-card{margin:20px 0 32px;background:var(--dark);color:#e2e8f0;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-card h2{color:#fff;font-size:1.22rem;margin-bottom:6px}
+.cta-card p{color:#cbd5e1;font-size:.89rem;max-width:62ch}
+.cta-meta{margin-top:8px;font-size:.82rem;color:#93c5fd;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.wrap{padding:0 14px}.card{padding:14px}.cta-card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="tools.html"><span class="brand-mark">UP</span><span>File Upload &amp; Path Traversal Checker</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="back-link" href="tools.html">All Free Tools</a>
+      <a class="back-link" href="bundles.html">Bundles</a>
+      <a class="back-link" href="index.html">Home</a>
+    </nav>
+  </div>
+</header>
+<div class="privacy-bar">100% Client-Side · Zero Network Requests · Your files, headers &amp; SVGs never leave your browser.</div>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Inspect Upload Filenames, Magic Bytes, SVG Source &amp; ZIP Manifests Locally</h1>
+    <p>Choose a local file or paste a filename, a hex file header, SVG source, or a ZIP entry manifest. Detect path traversal, double extensions, magic-byte polyglots, SVG <code>&lt;script&gt;</code>/<code>onload</code>/XXE, and Zip-Slip entries right in your browser.</p>
+    <div class="presets" role="group" aria-label="Fictional presets">
+      <button type="button" class="btn" id="preset-traversal" data-preset="traversal">Traversal &amp; Polyglot PNG</button>
+      <button type="button" class="btn" id="preset-svg" data-preset="svg">SVG XSS &amp; Zip-Slip Manifest</button>
+      <button type="button" class="btn" id="preset-clean" data-preset="clean">Clean Valid PNG &amp; PDF</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>Filename, Hex Header, SVG or ZIP Manifest</h2>
+        <span class="muted">Local file · Hex · SVG · ZIP list</span>
+      </div>
+
+      <div class="drop" id="drop-zone">
+        <label for="file-input">Local file (read in this browser only, never uploaded)</label>
+        <input type="file" id="file-input">
+        <div class="muted" id="file-meta">Drop a file here or choose one. Only the leading bytes are inspected.</div>
+      </div>
+
+      <div class="field">
+        <label for="filename-input">Filename</label>
+        <input type="text" id="filename-input" spellcheck="false" placeholder="avatar.png">
+      </div>
+      <div class="field">
+        <label for="hex-input">Hex file header</label>
+        <textarea id="hex-input" spellcheck="false" placeholder="89 50 4E 47 0D 0A 1A 0A"></textarea>
+      </div>
+      <div class="field">
+        <label for="content-input">SVG source, text body, or ZIP entry manifest</label>
+        <textarea id="content-input" spellcheck="false" placeholder="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;/svg&gt;"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-scan">Run Local Inspection</button>
+        <button type="button" class="btn" id="btn-clear">Clear</button>
+      </div>
+      <div class="error-box" id="error-box" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Local Upload Risk Report</h2>
+        <span class="muted" id="scan-meta">Ready</span>
+      </div>
+
+      <div class="score-row">
+        <div>
+          <div class="muted">Upload Hygiene Score</div>
+          <div class="score-big" id="score-val">--</div>
+        </div>
+        <div class="pill-row" id="pill-row"></div>
+      </div>
+
+      <div class="summary-box" id="summary-box">Select a preset above, choose a local file, or paste a filename, hex header, SVG source, or ZIP manifest to run an offline inspection.</div>
+      <div class="findings" id="findings-list"></div>
+    </div>
+  </section>
+
+  <section class="card snippet-card">
+    <div class="card-head">
+      <h2>Zero-Dependency Filename &amp; Magic-Byte Guard Snippet (Node.js &ge;20)</h2>
+      <div class="actions" style="margin-top:0">
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        <button type="button" class="btn" id="btn-copy">Copy Fix Snippet</button>
+      </div>
+    </div>
+    <pre class="code" id="fix-snippet">// Zero-dependency filename path guard + magic-byte allowlist (Node.js &gt;=20)
+import path from "node:path";
+import crypto from "node:crypto";
+
+const ALLOWED = new Set([".png", ".jpg", ".jpeg", ".pdf", ".csv", ".txt"]);
+const DANGEROUS = new Set([".php", ".js", ".sh", ".exe", ".html", ".svg"]);
+
+export function guardUploadFilename(rawFilename, sandboxDir) {
+  if (typeof rawFilename !== "string" || !rawFilename || rawFilename.length &gt; 200) {
+    throw new Error("Invalid filename");
+  }
+  if (rawFilename.includes("\0") || /%00/i.test(rawFilename)) throw new Error("NUL byte in filename");
+  if (rawFilename.includes("/") || rawFilename.includes("\\") || /^[a-zA-Z]:/.test(rawFilename)) {
+    throw new Error("Path separator in filename");
+  }
+  if (/%(?:2e|2f|5c|25)/i.test(rawFilename)) throw new Error("Encoded traversal in filename");
+  const parts = rawFilename.split(".");
+  if (parts.length &lt; 2) throw new Error("Missing extension");
+  for (let i = 1; i &lt; parts.length - 1; i++) {
+    if (DANGEROUS.has("." + parts[i].toLowerCase())) throw new Error("Double extension blocked");
+  }
+  const ext = "." + parts[parts.length - 1].toLowerCase();
+  if (!ALLOWED.has(ext)) throw new Error("Extension not allowed");
+  const storageKey = crypto.randomUUID() + ext;
+  const resolved = path.resolve(sandboxDir, storageKey);
+  const root = path.resolve(sandboxDir);
+  if (resolved !== root &amp;&amp; !resolved.startsWith(root + path.sep)) throw new Error("Sandbox escape blocked");
+  return { storageKey, resolvedPath: resolved, ext };
+}
+
+export function guardMagicBytes(ext, buf) {
+  if (!Buffer.isBuffer(buf) || buf.length === 0) throw new Error("Empty upload");
+  if (buf.length &gt; 256 * 1024) throw new Error("Upload exceeds 256 KB");
+  const png = buf.length &gt;= 8 &amp;&amp; buf[0] === 0x89 &amp;&amp; buf[1] === 0x50 &amp;&amp; buf[2] === 0x4e &amp;&amp; buf[3] === 0x47;
+  const pdf = buf.length &gt;= 5 &amp;&amp; buf.subarray(0, 5).toString("latin1") === "%PDF-";
+  if (ext === ".png" &amp;&amp; !png) throw new Error("PNG magic-byte mismatch");
+  if (ext === ".pdf" &amp;&amp; !pdf) throw new Error("PDF magic-byte mismatch");
+  if (png &amp;&amp; buf.includes(Buffer.from("&lt;script", "utf8"))) throw new Error("PNG polyglot trailing script");
+  return true;
+}</pre>
+  </section>
+
+  <section class="related-bar" aria-label="Related free tools">
+    <span><strong>More Local Zero-Upload Checkers:</strong></span>
+    <div class="related-links">
+      <a href="sql-checker.html">SQL &amp; NoSQL Injection</a>
+      <a href="ssrf-checker.html">SSRF &amp; Cloud IMDS</a>
+      <a href="rag-checker.html">RAG Injection &amp; ACL</a>
+      <a href="jwt-checker.html">JWT &amp; OAuth PKCE</a>
+      <a href="tools.html">All Free Tools</a>
+    </div>
+  </section>
+
+  <section class="cta-card">
+    <div>
+      <h2>Automate 28 File Upload Security Checks Locally</h2>
+      <p>UploadGuardKit runs 24 adversarial + 4 benign PNG/PDF/CSV/TXT regression checks on <code>127.0.0.1</code> with zero <code>npm install</code> and <code>$0</code> CI cost, then non-destructively generates 4 zero-dependency Node.js guard middlewares and an offline GitHub Actions CI gate.</p>
+      <div class="cta-meta">$149 One-Time · 10 seats · 14-day refund</div>
+    </div>
+    <a class="btn btn-primary" href="https://www.creem.io/product/prod_3RhFlh95IRz18FzfoFnhEV" target="_blank" rel="noopener noreferrer">Get UploadGuardKit ($149 One-Time) ↗</a>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <span>Offline local pre-check only. Not affiliated with AWS S3, Cloudflare R2, Uploadthing, ClamAV, or VirusTotal. Does not replace dedicated antivirus scanning, professional penetration testing, or formal compliance audits.</span>
+  <span>Support: wang.yorick@gmail.com</span>
+</footer>
+
+<script>
+(function () {
+  var MAX_INPUT_CHARS = 100000;
+  var fileBytes = null;
+  var fileNameFromPicker = "";
+  var fileWasEmpty = false;
+
+  var PRESETS = {
+    traversal: {
+      filename: "../../report.php.png",
+      hex: "89 50 4E 47 0D 0A 1A 0A 00 00 00 0D 49 48 44 52 3C 73 63 72 69 70 74 3E 61 6C 65 72 74 28 31 29 3C 2F 73 63 72 69 70 74 3E",
+      content: ""
+    },
+    svg: {
+      filename: "logo.svg",
+      hex: "",
+      content: [
+        "<?xml version=\"1.0\"?>",
+        "<!DOCTYPE svg [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]>",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" onload=\"alert(1)\">",
+        "  <script>alert('xss')<\/script>",
+        "</svg>",
+        "",
+        "ZIP entry manifest:",
+        "../../evil.txt",
+        "/etc/cron.d/pwn"
+      ].join("\n")
+    },
+    clean: {
+      filename: "avatar.png",
+      hex: "89 50 4E 47 0D 0A 1A 0A 00 00 00 0D 49 48 44 52",
+      content: "%PDF-1.7\n1 0 obj << /Type /Catalog >> endobj\n%%EOF\nClean companion PDF header for the benign PNG & PDF sample."
+    }
+  };
+
+  var filenameEl = document.getElementById("filename-input");
+  var hexEl = document.getElementById("hex-input");
+  var contentEl = document.getElementById("content-input");
+  var fileEl = document.getElementById("file-input");
+  var fileMetaEl = document.getElementById("file-meta");
+  var dropEl = document.getElementById("drop-zone");
+  var errorEl = document.getElementById("error-box");
+  var scoreEl = document.getElementById("score-val");
+  var pillRowEl = document.getElementById("pill-row");
+  var summaryEl = document.getElementById("summary-box");
+  var findingsEl = document.getElementById("findings-list");
+  var metaEl = document.getElementById("scan-meta");
+  var copyStatusEl = document.getElementById("copy-status");
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function resetReportWithError(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.add("show");
+    scoreEl.textContent = "--";
+    pillRowEl.innerHTML = "";
+    findingsEl.innerHTML = "";
+    summaryEl.textContent = "Inspection halted due to input validation error. Fix the input and re-run.";
+    metaEl.textContent = "Input error";
+  }
+
+  function clearError() {
+    errorEl.textContent = "";
+    errorEl.classList.remove("show");
+  }
+
+  function hexToBytes(hex) {
+    var cleaned = hex.replace(/\s+/g, "");
+    if (!cleaned) return { bytes: null };
+    if (!/^[0-9a-fA-F]+$/.test(cleaned) || cleaned.length % 2 !== 0) {
+      return { error: "Malformed hex header. Use an even number of hexadecimal digits (0-9, A-F), optionally separated by spaces." };
+    }
+    var out = [];
+    for (var i = 0; i < cleaned.length; i += 2) out.push(parseInt(cleaned.slice(i, i + 2), 16));
+    return { bytes: out };
+  }
+
+  function bytesToLatin1(bytes) {
+    var s = "";
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return s;
+  }
+
+  function looksLikeXml(text) {
+    var t = text.trim();
+    return t.charAt(0) === "<" || /<svg\b|<!DOCTYPE|<!ENTITY/i.test(t);
+  }
+
+  function malformedXml(text) {
+    if (!looksLikeXml(text)) return false;
+    var opens = (text.match(/</g) || []).length;
+    var closes = (text.match(/>/g) || []).length;
+    if (opens !== closes) return true;
+    if (/<svg\b/i.test(text) && !/<\/svg\s*>/i.test(text) && !/<svg\b[^>]*\/>/i.test(text)) return true;
+    return false;
+  }
+
+  function inspect(filename, bytes, content) {
+    var findings = [];
+    function add(sev, title, evidence, desc) {
+      findings.push({ sev: sev, title: title, evidence: evidence, desc: desc });
+    }
+    var name = filename || "";
+    var body = content || "";
+    var latin = bytes ? bytesToLatin1(bytes) : "";
+    var combined = body + "\n" + latin;
+
+    if (/\.\.|%2e|%252e|%2f|%5c/i.test(name) || name.indexOf("\\") !== -1 || name.indexOf("/") !== -1 || /^[a-zA-Z]:/.test(name)) {
+      add("Critical", "Path Traversal in Upload Filename", name, "Directory segments, encoded dots, slashes, or drive prefixes can write outside the upload directory. Store files under a random UUID inside a sandbox root.");
+    }
+    if (name.indexOf("\0") !== -1 || /%00/i.test(name)) {
+      add("Critical", "Null-Byte Filename Truncation", name, "NUL bytes and %00 sequences can truncate the extension check. Reject them before parsing the filename.");
+    }
+
+    var parts = name.split(".");
+    var dangerousMid = false;
+    var danger = { php:1, phtml:1, js:1, sh:1, exe:1, html:1, htm:1, svg:1, asp:1, jsp:1 };
+    if (parts.length > 2) {
+      for (var i = 1; i < parts.length - 1; i++) {
+        if (danger[parts[i].toLowerCase()]) dangerousMid = true;
+      }
+    }
+    if (dangerousMid) {
+      add("High", "Double Extension Masquerade", name, "A dangerous extension before the final extension can be executed if the server keys off the first suffix. Reject double extensions.");
+    }
+
+    var ext = parts.length > 1 ? parts[parts.length - 1].toLowerCase() : "";
+    if (bytes && bytes.length) {
+      var isPng = bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+      var isPdf = bytes.length >= 5 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
+      var isJpeg = bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+      var trailing = latin.slice(8);
+      if (isPng && /<script|<html|javascript:/i.test(trailing + "\n" + body)) {
+        add("Critical", "Magic-Byte Polyglot Header", "PNG signature followed by script or HTML markup", "A valid PNG header with a trailing script payload can be served as an image and executed as HTML. Reject polyglot trailers.");
+      }
+      if ((ext === "png" && !isPng) || (ext === "pdf" && !isPdf) || (ext === "jpg" && !isJpeg) || (ext === "jpeg" && !isJpeg)) {
+        add("Critical", "MIME or Magic-Byte Mismatch", "extension=." + ext + " header=" + bytes.slice(0, 8).map(function (b) { return b.toString(16).padStart(2, "0"); }).join(" "), "Do not trust the filename extension or Content-Type. Compare leading magic bytes with an allowlist.");
+      }
+      if (/<html[\s>]|<script/i.test(latin) && (ext === "png" || ext === "jpg" || ext === "jpeg") && !isPng && !isJpeg) {
+        add("Critical", "Spoofed Image Header Carrying HTML or Script", latin.slice(0, 80), "HTML or script bytes declared as an image bypass extension-only checks.");
+      }
+    }
+
+    if (/<script\b/i.test(combined) || /<\s*script\b/i.test(combined)) {
+      add("Critical", "SVG or Markup Script Injection", "<script>", "Inline script in SVG or markup can execute when the file is rendered inline. Reject script elements or force attachment downloads.");
+    }
+    if (/\son[a-z]+\s*=/i.test(combined) || /on<!--[\s\S]*?-->load/i.test(combined)) {
+      add("Critical", "SVG Event Handler Attribute (onload/onerror)", "onload/onerror", "Event handler attributes such as onload execute script without a script tag.");
+    }
+    if (/<!ENTITY\b/i.test(combined) || /<!DOCTYPE\b[^>]*\[/i.test(combined)) {
+      add("Critical", "XML External Entity (XXE) Declaration", "<!ENTITY", "DOCTYPE internal subsets and ENTITY declarations can read local files. Reject DOCTYPE and ENTITY in uploaded XML/SVG.");
+    }
+    if (/javascript\s*:/i.test(combined) || /<foreignObject\b/i.test(combined)) {
+      add("High", "SVG javascript: Link or foreignObject", "javascript: / foreignObject", "javascript: URLs and foreignObject can embed active content inside SVG.");
+    }
+
+    var zipLines = body.split(/\r?\n/);
+    for (var z = 0; z < zipLines.length; z++) {
+      var line = zipLines[z].trim();
+      if (!line) continue;
+      if (line.indexOf("../") !== -1 || line.indexOf("..\\") !== -1 || line.charAt(0) === "/" || /^[a-zA-Z]:[\\/]/.test(line)) {
+        add("Critical", "Zip-Slip Archive Entry Escape", line, "ZIP entries with relative traversal or absolute paths can escape the extraction directory. Validate every entry stays inside the sandbox.");
+        break;
+      }
+    }
+
+    return findings;
+  }
+
+  function runScan() {
+    try {
+      clearError();
+      var filename = filenameEl.value || "";
+      var hex = hexEl.value || "";
+      var content = contentEl.value || "";
+      var total = filename.length + hex.length + content.length + (fileBytes ? fileBytes.length : 0);
+      if (total > MAX_INPUT_CHARS) {
+        resetReportWithError("Input exceeds the 100,000-character browser limit (" + total.toLocaleString() + " chars). Trim the payload and re-run.");
+        return;
+      }
+      if (fileWasEmpty) {
+        resetReportWithError("The selected file is 0 bytes. Choose a non-empty file, or paste a filename and hex header.");
+        return;
+      }
+      if (!filename.trim() && !hex.trim() && !content.trim() && !(fileBytes && fileBytes.length)) {
+        resetReportWithError("Input is empty. Choose a local file, paste a filename, hex header, SVG source, or ZIP manifest, or pick a preset above.");
+        return;
+      }
+      var parsed = hexToBytes(hex);
+      if (parsed.error) {
+        resetReportWithError(parsed.error);
+        return;
+      }
+      if (malformedXml(content)) {
+        resetReportWithError("Malformed XML or SVG markup detected. Check that tags are closed and angle brackets are balanced.");
+        return;
+      }
+      var bytes = parsed.bytes;
+      if ((!bytes || !bytes.length) && fileBytes && fileBytes.length) bytes = fileBytes;
+      if (!filename.trim() && fileNameFromPicker) filename = fileNameFromPicker;
+
+      var findings = inspect(filename, bytes, content);
+      var crit = 0, high = 0;
+      for (var i = 0; i < findings.length; i++) {
+        if (findings[i].sev === "Critical") crit++;
+        else high++;
+      }
+      var score = Math.max(0, 100 - crit * 22 - high * 12);
+      scoreEl.textContent = score + "/100";
+      metaEl.textContent = findings.length === 0 ? "0 issues found" : findings.length + " finding(s) detected";
+      var pills = [];
+      if (findings.length === 0) pills.push('<span class="badge b-ok">Low Risk · Compliant</span>');
+      else {
+        if (crit > 0) pills.push('<span class="badge b-crit">' + crit + " Critical</span>");
+        if (high > 0) pills.push('<span class="badge b-high">' + high + " High</span>");
+      }
+      pillRowEl.innerHTML = pills.join("");
+      if (findings.length === 0) {
+        summaryEl.textContent = "No path traversal, double extension, magic-byte polyglot, SVG XSS/XXE, or Zip-Slip pattern detected in this input.";
+        findingsEl.innerHTML = '<div class="finding"><div class="finding-top"><span class="finding-title">Clean Valid Upload Pattern</span><span class="badge b-ok">PASS</span></div><div class="finding-desc">Filename, header bytes, and markup look consistent with a benign PNG, PDF, CSV, or TXT upload.</div></div>';
+      } else {
+        summaryEl.textContent = "Detected " + findings.length + " upload security issue(s) locally. Review the findings below and apply filename, magic-byte, SVG/XML, and ZIP guards.";
+        findingsEl.innerHTML = findings.map(function (f) {
+          var bCls = f.sev === "Critical" ? "b-crit" : "b-high";
+          return '<div class="finding"><div class="finding-top"><span class="finding-title">' + escHtml(f.title) + '</span><span class="badge ' + bCls + '">' + escHtml(f.sev) + '</span></div><div class="finding-evidence">' + escHtml(f.evidence) + '</div><div class="finding-desc">' + escHtml(f.desc) + "</div></div>";
+        }).join("");
+      }
+    } catch (err) {
+      resetReportWithError("Inspection could not finish: " + (err && err.message ? err.message : "invalid input") + ".");
+    }
+  }
+
+  function loadFile(file) {
+    if (!file) return;
+    fileWasEmpty = file.size === 0;
+    fileNameFromPicker = file.name || "";
+    if (fileNameFromPicker && !filenameEl.value) filenameEl.value = fileNameFromPicker;
+    if (file.size === 0) {
+      fileBytes = [];
+      fileMetaEl.textContent = "Selected file is 0 bytes: " + fileNameFromPicker;
+      runScan();
+      return;
+    }
+    var reader = new FileReader();
+    reader.onerror = function () {
+      resetReportWithError("The selected file could not be read in this browser.");
+    };
+    reader.onload = function () {
+      try {
+        var buf = new Uint8Array(reader.result);
+        var n = Math.min(buf.length, 4096);
+        var arr = [];
+        for (var i = 0; i < n; i++) arr.push(buf[i]);
+        fileBytes = arr;
+        var hex = arr.slice(0, 32).map(function (b) { return b.toString(16).padStart(2, "0"); }).join(" ");
+        if (!hexEl.value.trim()) hexEl.value = hex;
+        var text = "";
+        try { text = new TextDecoder("utf-8", { fatal: false }).decode(buf.slice(0, 20000)); } catch (e) { text = ""; }
+        if (!contentEl.value.trim() && /<svg|<!DOCTYPE|\.\.|PK/i.test(text)) contentEl.value = text;
+        fileMetaEl.textContent = "Read locally: " + fileNameFromPicker + " (" + file.size + " bytes). Nothing was uploaded.";
+        runScan();
+      } catch (err) {
+        resetReportWithError("The selected file could not be inspected.");
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-preset");
+      var p = PRESETS[key];
+      if (!p) return;
+      fileBytes = null;
+      fileWasEmpty = false;
+      fileNameFromPicker = "";
+      fileEl.value = "";
+      filenameEl.value = p.filename;
+      hexEl.value = p.hex;
+      contentEl.value = p.content;
+      fileMetaEl.textContent = "Preset loaded. Local files are read in this browser only.";
+      runScan();
+    });
+  });
+
+  document.getElementById("btn-scan").addEventListener("click", runScan);
+  fileEl.addEventListener("change", function () {
+    if (fileEl.files && fileEl.files[0]) loadFile(fileEl.files[0]);
+  });
+  dropEl.addEventListener("dragover", function (e) { e.preventDefault(); dropEl.classList.add("over"); });
+  dropEl.addEventListener("dragleave", function () { dropEl.classList.remove("over"); });
+  dropEl.addEventListener("drop", function (e) {
+    e.preventDefault();
+    dropEl.classList.remove("over");
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+  });
+
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    filenameEl.value = "";
+    hexEl.value = "";
+    contentEl.value = "";
+    fileEl.value = "";
+    fileBytes = null;
+    fileWasEmpty = false;
+    fileNameFromPicker = "";
+    fileMetaEl.textContent = "Drop a file here or choose one. Only the leading bytes are inspected.";
+    clearError();
+    scoreEl.textContent = "--";
+    pillRowEl.innerHTML = "";
+    findingsEl.innerHTML = "";
+    summaryEl.textContent = "Select a preset above, choose a local file, or paste a filename, hex header, SVG source, or ZIP manifest to run an offline inspection.";
+    metaEl.textContent = "Ready";
+  });
+
+  document.getElementById("btn-copy").addEventListener("click", function () {
+    var text = document.getElementById("fix-snippet").textContent || "";
+    function done() {
+      copyStatusEl.textContent = "Copied guard snippet to clipboard.";
+      setTimeout(function () { copyStatusEl.textContent = ""; }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

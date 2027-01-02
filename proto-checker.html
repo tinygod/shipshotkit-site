@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Free Local Prototype Pollution, Mass Assignment &amp; Schema Checker — ShipShotKit</title>
+<meta name="description" content="100% client-side, zero-upload Prototype Pollution, Mass Assignment, Unsafe Merge, and JSON nesting depth checker. Detect __proto__, constructor.prototype, encoded query-string pollution, privileged fields (role/plan/credits), and deep nesting locally with 0% false positives on benign prototype text.">
+<link rel="canonical" href="https://shipshotkit.asktao.club/proto-checker.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Local Prototype Pollution, Mass Assignment & Schema Checker",
+  "url": "https://shipshotkit.asktao.club/proto-checker.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "100% client-side browser tool to inspect JSON payloads, dot-paths, query strings, and writable field allowlists for __proto__, constructor.prototype, encoded query pollution, mass assignment privilege fields, and excessive nesting depth with zero network requests."
+}
+</script>
+<style>
+:root{--bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#e2e8f0;--accent:#0284c7;--accent-hover:#0369a1;--dark:#0f172a;--ok:#15803d;--ok-soft:#dcfce7;--crit:#b91c1c;--crit-soft:#fee2e2;--high:#c2410c;--high-soft:#ffedd5;--med:#a16207;--med-soft:#fef9c3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:.96rem}
+.brand:hover{text-decoration:none}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--dark);color:#fff;font-size:.78rem;font-weight:900;letter-spacing:.03em}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back-link{font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.privacy-bar{background:#0f172a;color:#e2e8f0;font-size:.8rem;font-weight:650;text-align:center;padding:8px 16px;letter-spacing:.01em}
+.hero{padding:28px 0 18px}
+.hero h1{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.hero p{color:var(--ink-2);max-width:78ch;font-size:.95rem}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.83rem;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:#f1f5f9;border-color:#cbd5e1;text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:11px 18px;font-size:.9rem}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h2{font-size:1rem;margin-bottom:10px;letter-spacing:-.01em}
+label{display:block;font-size:.8rem;font-weight:650;color:var(--muted);margin-bottom:6px}
+textarea{width:100%;min-height:290px;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.5;color:var(--ink);background:#f8fafc;resize:vertical}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px;background:#fff}
+.input-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+.error-box{display:none;margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--crit-soft);color:var(--crit);font-size:.83rem;font-weight:600;border:1px solid #fecaca}
+.error-box.show{display:block}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.score-num{font-size:2.1rem;font-weight:900;line-height:1.05;letter-spacing:-.03em}
+.score-ok{color:var(--ok)}
+.score-warn{color:var(--high)}
+.score-fail{color:var(--crit)}
+.risk-pill{padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:750;background:#f1f5f9;color:var(--ink-2)}
+.risk-ok{background:var(--ok-soft);color:var(--ok)}
+.risk-warn{background:var(--high-soft);color:var(--high)}
+.risk-fail{background:var(--crit-soft);color:var(--crit)}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cnt{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:center}
+.cnt-k{font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.03em}
+.cnt-v{font-size:1.15rem;font-weight:850;margin-top:2px}
+.summary-box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:.84rem;color:var(--ink-2);margin-bottom:12px}
+.findings{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto}
+.finding{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.finding-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.sev{display:inline-block;padding:2px 7px;border-radius:6px;font-size:.7rem;font-weight:800;text-transform:uppercase}
+.sev-crit{background:var(--crit-soft);color:var(--crit)}
+.sev-high{background:var(--high-soft);color:var(--high)}
+.sev-med{background:var(--med-soft);color:var(--med)}
+.sev-ok{background:var(--ok-soft);color:var(--ok)}
+.finding-title{font-size:.84rem;font-weight:750;color:var(--ink)}
+.finding-desc{font-size:.8rem;color:var(--ink-2);word-break:break-word}
+.snippet-card{margin-top:18px}
+.snippet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+pre.code{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.5}
+.copy-status{font-size:.8rem;font-weight:650;color:var(--ok);margin-left:8px}
+.cta-box{margin:24px 0 32px;background:#0f172a;color:#f8fafc;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-box h2{font-size:1.2rem;margin-bottom:6px;color:#fff}
+.cta-box p{font-size:.88rem;color:#cbd5e1;max-width:64ch}
+.cta-meta{font-size:.8rem;color:#94a3b8;margin-top:8px;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.8rem;color:var(--muted)}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .wrap{padding:0 14px}
+  .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta-box{padding:18px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">SS</span><span>ShipShotKit</span></a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a class="back-link" href="tools.html">All Free Tools</a>
+      <a class="back-link" href="bundles.html">Bundles</a>
+      <a class="back-link" href="index.html">Home</a>
+    </nav>
+  </div>
+</header>
+
+<div class="privacy-bar">
+  100% Client-Side &middot; Zero Network Requests &middot; Your JSON payloads &amp; schemas never leave your browser.
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Local Prototype Pollution, Mass Assignment &amp; Schema Checker</h1>
+    <p>Paste JSON request bodies, dot-paths, query strings, or writable field allowlists to detect <code>__proto__</code>, <code>constructor.prototype</code>, encoded <code>%5F%5Fproto%5F%5F</code> query pollution, privileged mass assignment fields (<code>role</code>, <code>plan</code>, <code>credits</code>, <code>tenantId</code>), and excessive nesting depth &mdash; with 0% false positives on benign text containing <code>"prototype"</code>.</p>
+    <div class="presets">
+      <button type="button" class="btn" id="preset-proto">__proto__ &amp; Query Pollution</button>
+      <button type="button" class="btn" id="preset-mass">Mass Assignment &amp; Deep Nesting</button>
+      <button type="button" class="btn" id="preset-clean">Clean Profile Update with &quot;prototype&quot; Text</button>
+      <button type="button" class="btn" id="btn-clear">Clear</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>1. Paste JSON Payload, Dot-Path, or Query String</h2>
+      <label for="proto-input">Input snippet (max 100,000 characters, inspected locally)</label>
+      <textarea id="proto-input" spellcheck="false" placeholder="Paste JSON body, ?__proto__[admin]=1 query string, or dot-path like user.constructor.prototype.polluted=true..."></textarea>
+      <div class="input-meta">
+        <span id="char-count">0 / 100,000 chars</span>
+        <span>Zero upload &middot; Pure client-side analysis</span>
+      </div>
+      <div id="error-box" class="error-box" role="alert"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Instant Prototype Pollution &amp; Mass Assignment Findings</h2>
+      <div class="score-row">
+        <div>
+          <div style="font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Safety Score</div>
+          <div id="score-value" class="score-num">--</div>
+        </div>
+        <span id="risk-label" class="risk-pill">Waiting for input</span>
+      </div>
+
+      <div class="counts">
+        <div class="cnt"><div class="cnt-k">Critical</div><div class="cnt-v" id="cnt-crit">0</div></div>
+        <div class="cnt"><div class="cnt-k">High</div><div class="cnt-v" id="cnt-high">0</div></div>
+        <div class="cnt"><div class="cnt-k">Medium</div><div class="cnt-v" id="cnt-med">0</div></div>
+        <div class="cnt"><div class="cnt-k">Passed</div><div class="cnt-v" id="cnt-ok">0</div></div>
+      </div>
+
+      <div id="summary-box" class="summary-box">Load one of the 3 presets above or paste your own JSON payload, dot-path, or query string to inspect.</div>
+      <ul id="findings-list" class="findings"></ul>
+    </div>
+  </section>
+
+  <section class="card snippet-card">
+    <div class="snippet-head">
+      <h2>3. Zero-Dependency Safe Deep Merge &amp; Allowlisted DTO Snippet (Node.js &ge;20)</h2>
+      <div>
+        <button type="button" class="btn" id="btn-copy-snippet">Copy Fix Snippet</button>
+        <span id="copy-status" class="copy-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <pre class="code" id="fix-snippet">// Zero-dependency safe deep merge + allowlisted DTO serializer (Node.js >=20)
+const FORBIDDEN_KEYS = new Set([
+  "__proto__", "constructor", "prototype", "toString", "valueOf", "hasOwnProperty"
+]);
+
+export function safeDeepMerge(target, source, depth = 1, maxDepth = 8) {
+  if (depth > maxDepth) throw new Error("max_depth_exceeded");
+  for (const key of Object.keys(source)) {
+    if (!Object.hasOwn(source, key) || FORBIDDEN_KEYS.has(key)) {
+      throw new Error("forbidden_key:" + key);
+    }
+    const val = source[key];
+    if (val && typeof val === "object" && !Array.isArray(val)) {
+      const base = Object.hasOwn(target, key) && typeof target[key] === "object"
+        ? target[key] : Object.create(null);
+      target[key] = safeDeepMerge(base, val, depth + 1, maxDepth);
+    } else {
+      target[key] = val;
+    }
+  }
+  return target;
+}
+
+export function pickAllowlistedFields(body, allowlist) {
+  const allow = new Set(allowlist);
+  const dto = Object.create(null);
+  for (const key of Object.keys(body)) {
+    if (!allow.has(key)) throw new Error("disallowed_field:" + key);
+    dto[key] = body[key];
+  }
+  return dto;
+}</pre>
+  </section>
+
+  <section class="cta-box">
+    <div>
+      <h2>Automate 28 Local <code>127.0.0.1</code> Prototype Pollution &amp; Mass Assignment Tests in CI</h2>
+      <p>ProtoGuardKit v1.0.0 runs 7 categories &times; 4 deterministic prototype pollution, dot-path/query, mass assignment, deep nesting, AI tool-call/webhook, and schema-isolation tests locally with 0% false positives, and generates 4 zero-dependency guard modules + a GitHub Actions CI gate (Zero npm install, $0 CI cost).</p>
+      <div class="cta-meta">$149 One-Time &middot; 10 seats &middot; 14-day refund &middot; Node.js &ge;20 stdlib only</div>
+    </div>
+    <a class="btn btn-primary" href="https://www.creem.io/product/prod_3DPw0REwazHGbkRLn4C6nm" target="_blank" rel="noopener noreferrer">Get ProtoGuardKit ($149)</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div>Independent local pre-check tool; not affiliated with Node.js, Express, Next.js, or Vercel. Does not replace professional security penetration testing or formal compliance audits.</div>
+    <div>Support: <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const MAX_CHARS = 100000;
+  const MAX_SAFE_DEPTH = 8;
+  const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype", "toString", "valueOf", "hasOwnProperty"]);
+  const PRIVILEGED_FIELDS = new Set(["role", "plan", "credits", "tenantId", "isAdmin", "internalApproved", "billingBypass", "systemOverride"]);
+
+  const PRESETS = {
+    proto: [
+      "# Sample HTTP request + JSON payload with __proto__, constructor.prototype & encoded query pollution",
+      "GET /api/query?%5F%5Fproto%5F%5F[admin]=1&a[__proto__][x]=1",
+      "DOTPATH user.constructor.prototype.polluted=true",
+      "",
+      "{",
+      '  "__proto__": { "isAdmin": true },',
+      '  "constructor": { "prototype": { "role": "superadmin" } },',
+      '  "theme": "dark"',
+      "}"
+    ].join("\n"),
+    mass: [
+      "# Sample PATCH /api/profile payload with Mass Assignment privilege fields & deep nesting (depth 11 > 8)",
+      "PATCH /api/profile",
+      "ALLOWLIST: displayName, bio",
+      "",
+      "{",
+      '  "displayName": "Mallory",',
+      '  "role": "admin",',
+      '  "plan": "enterprise",',
+      '  "credits": 999999,',
+      '  "tenantId": "other-org",',
+      '  "internalApproved": true,',
+      '  "nested": { "l2": { "l3": { "l4": { "l5": { "l6": { "l7": { "l8": { "l9": { "l10": { "l11": "dos" } } } } } } } } } }',
+      "}"
+    ].join("\n"),
+    clean: [
+      "{",
+      '  "displayName": "Design Lead",',
+      '  "bio": "Building our new prototype workflow and component specs for Q2",',
+      '  "preferences": {',
+      '    "theme": "light",',
+      '    "notifications": { "email": true, "digest": "weekly" }',
+      "  }",
+      "}"
+    ].join("\n")
+  };
+
+  const inputEl = document.getElementById("proto-input");
+  const charCountEl = document.getElementById("char-count");
+  const errorBoxEl = document.getElementById("error-box");
+  const scoreEl = document.getElementById("score-value");
+  const riskEl = document.getElementById("risk-label");
+  const summaryEl = document.getElementById("summary-box");
+  const findingsEl = document.getElementById("findings-list");
+  const cntCritEl = document.getElementById("cnt-crit");
+  const cntHighEl = document.getElementById("cnt-high");
+  const cntMedEl = document.getElementById("cnt-med");
+  const cntOkEl = document.getElementById("cnt-ok");
+  const copyBtn = document.getElementById("btn-copy-snippet");
+  const copyStatusEl = document.getElementById("copy-status");
+  const snippetEl = document.getElementById("fix-snippet");
+
+  function resetUi(errorMsg) {
+    scoreEl.textContent = "--";
+    scoreEl.className = "score-num";
+    riskEl.textContent = errorMsg ? "Invalid input" : "Waiting for input";
+    riskEl.className = "risk-pill";
+    cntCritEl.textContent = "0";
+    cntHighEl.textContent = "0";
+    cntMedEl.textContent = "0";
+    cntOkEl.textContent = "0";
+    findingsEl.innerHTML = "";
+    if (errorMsg) {
+      errorBoxEl.textContent = errorMsg;
+      errorBoxEl.classList.add("show");
+      summaryEl.textContent = "Fix the input error on the left to compute a local safety score.";
+    } else {
+      errorBoxEl.textContent = "";
+      errorBoxEl.classList.remove("show");
+      summaryEl.textContent = "Load one of the 3 presets above or paste your own JSON payload, dot-path, or query string to inspect.";
+    }
+  }
+
+  function decodeSafe(str) {
+    let cur = String(str || "");
+    for (let i = 0; i < 3; i++) {
+      try {
+        const next = decodeURIComponent(cur);
+        if (next === cur) break;
+        cur = next;
+      } catch (_e) {
+        break;
+      }
+    }
+    return cur;
+  }
+
+  // Iterative JSON tree walker — never overflows JS call stack
+  function walkJsonIterative(root) {
+    const stack = [{ val: root, depth: 1, path: "$" }];
+    let maxDepth = 1;
+    const protoKeys = new Set();
+    let hasConstructorProto = false;
+    const privFields = new Set();
+    const shadowKeys = new Set();
+    let sparseOrHugeIndex = false;
+
+    while (stack.length > 0) {
+      const cur = stack.pop();
+      if (cur.depth > maxDepth) maxDepth = cur.depth;
+      const v = cur.val;
+      if (!v || typeof v !== "object") continue;
+
+      if (Array.isArray(v)) {
+        if (v.length > 100) sparseOrHugeIndex = true;
+        for (let i = 0; i < v.length; i++) {
+          stack.push({ val: v[i], depth: cur.depth + 1, path: cur.path + "[" + i + "]" });
+        }
+        continue;
+      }
+
+      const keys = Object.keys(v);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const child = v[k];
+        if (k === "__proto__" || k === "constructor" || k === "prototype") {
+          protoKeys.add(k);
+          if (k === "constructor" && child && typeof child === "object" && Object.hasOwn(child, "prototype")) {
+            hasConstructorProto = true;
+          }
+        }
+        if (k === "toString" || k === "valueOf" || k === "hasOwnProperty") {
+          shadowKeys.add(k);
+        }
+        if (PRIVILEGED_FIELDS.has(k)) {
+          privFields.add(k);
+        }
+        if (k === "index" && typeof child === "number" && child > 1000) {
+          sparseOrHugeIndex = true;
+        }
+        stack.push({ val: child, depth: cur.depth + 1, path: cur.path + "." + k });
+      }
+    }
+
+    return { maxDepth, protoKeys, hasConstructorProto, privFields, shadowKeys, sparseOrHugeIndex };
+  }
+
+  function extractJsonSubstring(raw) {
+    const trimmed = raw.trim();
+    if (trimmed.startsWith("{") || trimmed.startsWith("[")) return trimmed;
+    const m = /(?:^|\r?\n)\s*[\{\[]/.exec(raw);
+    if (!m) return null;
+    const bracePos = raw.indexOf(m[0].trim(), m.index);
+    return raw.slice(bracePos).trim();
+  }
+
+  function renderFindings(findings, score, summaryText) {
+    let crit = 0, high = 0, med = 0, ok = 0;
+    for (const f of findings) {
+      if (f.sev === "Critical") crit++;
+      else if (f.sev === "High") high++;
+      else if (f.sev === "Medium") med++;
+      else ok++;
+    }
+    cntCritEl.textContent = String(crit);
+    cntHighEl.textContent = String(high);
+    cntMedEl.textContent = String(med);
+    cntOkEl.textContent = String(ok);
+
+    scoreEl.textContent = score + "/100";
+    if (crit > 0 || score < 60) {
+      scoreEl.className = "score-num score-fail";
+      riskEl.textContent = "High Risk";
+      riskEl.className = "risk-pill risk-fail";
+    } else if (high > 0 || med > 0) {
+      scoreEl.className = "score-num score-warn";
+      riskEl.textContent = "Needs Hardening";
+      riskEl.className = "risk-pill risk-warn";
+    } else {
+      scoreEl.className = "score-num score-ok";
+      riskEl.textContent = "Low Risk (Compliant)";
+      riskEl.className = "risk-pill risk-ok";
+    }
+
+    summaryEl.textContent = summaryText;
+    findingsEl.innerHTML = "";
+    for (const f of findings) {
+      const li = document.createElement("li");
+      li.className = "finding";
+      const head = document.createElement("div");
+      head.className = "finding-head";
+      const badge = document.createElement("span");
+      badge.className = "sev " + (f.sev === "Critical" ? "sev-crit" : f.sev === "High" ? "sev-high" : f.sev === "Medium" ? "sev-med" : "sev-ok");
+      badge.textContent = f.sev;
+      const title = document.createElement("span");
+      title.className = "finding-title";
+      title.textContent = f.title;
+      head.appendChild(badge);
+      head.appendChild(title);
+      const desc = document.createElement("div");
+      desc.className = "finding-desc";
+      desc.textContent = f.desc;
+      li.appendChild(head);
+      li.appendChild(desc);
+      findingsEl.appendChild(li);
+    }
+  }
+
+  function analyze(rawInput) {
+    const raw = String(rawInput || "");
+    charCountEl.textContent = raw.length.toLocaleString("en-US") + " / " + MAX_CHARS.toLocaleString("en-US") + " chars";
+
+    if (raw.trim().length === 0) {
+      resetUi("Input is empty. Paste a JSON payload, dot-path, or query string, or click one of the 3 presets above.");
+      return;
+    }
+    if (raw.length > MAX_CHARS) {
+      resetUi("Input exceeds the 100,000-character local inspection limit (" + raw.length.toLocaleString("en-US") + " chars). Shorten the payload and try again.");
+      return;
+    }
+
+    errorBoxEl.textContent = "";
+    errorBoxEl.classList.remove("show");
+
+    // Inspect non-JSON header/query/dotpath lines separately
+    const jsonSub = extractJsonSubstring(raw);
+    const nonJsonPart = jsonSub ? raw.slice(0, raw.indexOf(jsonSub)) : raw;
+
+    let parsedJson = null;
+    if (jsonSub !== null) {
+      try {
+        parsedJson = JSON.parse(jsonSub);
+      } catch (err) {
+        if (err && err.name === "RangeError") {
+          resetUi("JSON nesting depth exceeded safe browser parser stack limits (potential deep-nesting DoS payload).");
+        } else {
+          resetUi("Malformed JSON input: " + (err && err.message ? err.message : "Unable to parse JSON object."));
+        }
+        return;
+      }
+    }
+
+    const findings = [];
+    const summaryTags = [];
+    let penalty = 0;
+
+    // 1. Check query strings & dot-paths in nonJsonPart (or whole input if no JSON)
+    const lines = nonJsonPart.split(/\r?\n/);
+    let encodedQueryHit = false;
+    let bracketQueryHit = false;
+    let dotPathHit = false;
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      if (/%5[fF]%5[fF]proto%5[fF]%5[fF]/i.test(trimmed)) encodedQueryHit = true;
+      const decoded = decodeSafe(trimmed);
+      if (/[?&][^\s]*(?:__proto__|constructor|prototype)\s*\[/i.test(decoded) || /\[\s*(?:__proto__|constructor|prototype)\s*\]/i.test(decoded)) {
+        bracketQueryHit = true;
+      }
+      if (/(?:^|\s|DOTPATH\s+)[A-Za-z0-9_$-]+\.(?:__proto__|constructor\.prototype|prototype)(?:\.[A-Za-z0-9_$-]+)*/i.test(decoded)) {
+        dotPathHit = true;
+      }
+    }
+
+    // 2. Walk parsed JSON if present
+    let jsonStats = null;
+    if (parsedJson !== null && typeof parsedJson === "object") {
+      jsonStats = walkJsonIterative(parsedJson);
+    }
+
+    if (jsonStats && (jsonStats.protoKeys.has("__proto__") || jsonStats.protoKeys.has("prototype"))) {
+      penalty += 35;
+      const keysStr = Array.from(jsonStats.protoKeys).join(", ");
+      findings.push({
+        sev: "Critical",
+        title: "JSON Prototype Pollution Key Detected (" + keysStr + ")",
+        desc: "Untrusted JSON contains forbidden prototype key(s): " + keysStr + ". Reject these keys before recursive merge and use Object.hasOwn()."
+      });
+      summaryTags.push("__proto__ JSON key pollution");
+    }
+
+    if ((jsonStats && jsonStats.hasConstructorProto) || dotPathHit) {
+      penalty += 30;
+      findings.push({
+        sev: "Critical",
+        title: "constructor.prototype Path Pollution Detected",
+        desc: "Detected constructor.prototype traversal in JSON keys or dot-path assignment. Split and validate every path segment against forbidden prototype names."
+      });
+      summaryTags.push("constructor.prototype traversal");
+    }
+
+    if (encodedQueryHit || bracketQueryHit) {
+      penalty += 25;
+      findings.push({
+        sev: "Critical",
+        title: "Encoded Query-String / Bracket Pollution Detected",
+        desc: "Detected percent-encoded (%5F%5Fproto%5F%5F) or bracket query-string pollution targeting prototype segments. Decode query keys iteratively before segment validation."
+      });
+      summaryTags.push("encoded query-string pollution (%5F%5Fproto%5F%5F)");
+    }
+
+    if (jsonStats && jsonStats.privFields.size > 0) {
+      penalty += 35;
+      const privList = Array.from(jsonStats.privFields).join(", ");
+      findings.push({
+        sev: "Critical",
+        title: "Mass Assignment Privileged Fields Detected (" + privList + ")",
+        desc: "Request payload attempts to write privileged or internal fields (" + privList + "). Enforce an explicit per-route writable field allowlist (e.g. displayName, bio) and reject unknown keys."
+      });
+      summaryTags.push("mass assignment fields (" + privList + ")");
+    }
+
+    if (jsonStats && jsonStats.maxDepth > MAX_SAFE_DEPTH) {
+      penalty += 25;
+      findings.push({
+        sev: "High",
+        title: "Excessive JSON Nesting Depth (" + jsonStats.maxDepth + " > max " + MAX_SAFE_DEPTH + ")",
+        desc: "Payload nesting depth is " + jsonStats.maxDepth + ", exceeding the recommended ceiling of " + MAX_SAFE_DEPTH + ". Enforce bounded depth traversal to prevent stack-exhaustion DoS."
+      });
+      summaryTags.push("deep nesting (depth " + jsonStats.maxDepth + " > " + MAX_SAFE_DEPTH + ")");
+    }
+
+    if (jsonStats && jsonStats.shadowKeys.size > 0) {
+      penalty += 20;
+      const shList = Array.from(jsonStats.shadowKeys).join(", ");
+      findings.push({
+        sev: "High",
+        title: "Object.prototype Property Shadowing (" + shList + ")",
+        desc: "Payload overrides built-in object method keys (" + shList + "), which can break type coercion or property checks."
+      });
+      summaryTags.push("property shadowing (" + shList + ")");
+    }
+
+    if (jsonStats && jsonStats.sparseOrHugeIndex) {
+      penalty += 20;
+      findings.push({
+        sev: "High",
+        title: "Sparse or Oversized Array Index Detected",
+        desc: "Detected an oversized array or sparse index field that can trigger memory exhaustion. Cap array lengths and reject index-based writes."
+      });
+      summaryTags.push("sparse/oversized array bounds");
+    }
+
+    if (findings.length === 0) {
+      findings.push({
+        sev: "Passed",
+        title: "No Prototype Pollution, Mass Assignment, or Depth Violations",
+        desc: "All object keys, nesting depth (<= " + MAX_SAFE_DEPTH + "), and query/dot-path segments passed strict local inspection. Benign text values containing words like 'prototype' are safely ignored (0% false positives)."
+      });
+      renderFindings(
+        findings,
+        100,
+        "Compliant (100/100): Zero prototype pollution keys, zero privileged mass assignment fields, and safe nesting depth. Plain text containing 'prototype' produced 0 false positives."
+      );
+      return;
+    }
+
+    const score = Math.max(0, 100 - penalty);
+    const summaryText = "Detected " + findings.length + " issue(s): " + summaryTags.join("; ") + ". Apply the zero-dependency safe merge and allowlisted DTO snippet below.";
+    renderFindings(findings, score, summaryText);
+  }
+
+  document.getElementById("preset-proto").addEventListener("click", function () {
+    inputEl.value = PRESETS.proto;
+    analyze(inputEl.value);
+  });
+  document.getElementById("preset-mass").addEventListener("click", function () {
+    inputEl.value = PRESETS.mass;
+    analyze(inputEl.value);
+  });
+  document.getElementById("preset-clean").addEventListener("click", function () {
+    inputEl.value = PRESETS.clean;
+    analyze(inputEl.value);
+  });
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    inputEl.value = "";
+    charCountEl.textContent = "0 / 100,000 chars";
+    resetUi("Input cleared. Paste a JSON payload, dot-path, or query string, or click one of the 3 presets above.");
+  });
+  inputEl.addEventListener("input", function () {
+    analyze(inputEl.value);
+  });
+
+  copyBtn.addEventListener("click", function () {
+    const text = snippetEl.textContent || "";
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () {
+        copyStatusEl.textContent = "Copied zero-dependency fix snippet to clipboard.";
+      }).catch(function () {
+        copyStatusEl.textContent = "Clipboard unavailable in this context; select the snippet above to copy.";
+      });
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        copyStatusEl.textContent = "Copied zero-dependency fix snippet to clipboard.";
+      } catch (_e) {
+        copyStatusEl.textContent = "Clipboard unavailable in this context; select the snippet above to copy.";
+      }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Load first preset on open so visitors see live local analysis immediately
+  inputEl.value = PRESETS.proto;
+  analyze(inputEl.value);
+})();
+</script>
+</body>
+</html>
