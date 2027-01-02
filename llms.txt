@@ -8,6 +8,7 @@ Base URL: https://shipshotkit.asktao.club/
 
 - [Free Browser Tools & Engineering Guides](https://shipshotkit.asktao.club/tools.html): Directory of all nineteen free browser tools and nineteen engineering guides.
 - [Compare All-Access Bundles](https://shipshotkit.asktao.club/bundles.html): Compare the $249 4-kit bundle, the $399 8-kit Complete Bundle v2, and the $499 15-kit Complete Bundle v3.
+- [48-Hour Security & AX Hardening Pilot](https://shipshotkit.asktao.club/pilot.html): Fixed-fee $1,200 / 48-hour pilot for one production web app or API — read-only security header & AX (`llms.txt` / `sitemap.xml`) audit, local deterministic CI regression suite setup with pure Node.js kits, reproducible before/after report, and a PR-ready hardening patch. Email wang.yorick@gmail.com (or wang-yorick-jaw77z@mail.grokbot.com) with your repo/domain to scope before payment.
 
 All kits run locally with zero `npm install`. Screenshot kits need local Chrome/Chromium. The n8n kit needs n8n Self-Hosted or n8n Cloud to import workflows. Merchant of Record: Creem.
 

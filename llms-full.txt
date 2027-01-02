@@ -10,6 +10,7 @@ Merchant of Record: Creem (checkout, billing, and sales tax/VAT)
 Last updated: 2027-01-02
 Free tools and guides directory: https://shipshotkit.asktao.club/tools.html
 Bundle comparison: https://shipshotkit.asktao.club/bundles.html
+48-Hour Hardening Pilot: https://shipshotkit.asktao.club/pilot.html
 
 ## Summary
 
@@ -686,6 +687,8 @@ Refund applies when:
 
 - Free Browser Tools & Engineering Guides: https://shipshotkit.asktao.club/tools.html
 - Bundle Comparison: https://shipshotkit.asktao.club/bundles.html
+- 48-Hour Security & AX Hardening Pilot ($1,200 fixed fee): https://shipshotkit.asktao.club/pilot.html
+  Read-only security header & AX (`llms.txt` / `sitemap.xml`) audit, local deterministic CI regression suite setup with pure Node.js kits, reproducible before/after report, and a PR-ready hardening patch for one production web app or API. Email wang.yorick@gmail.com or wang-yorick-jaw77z@mail.grokbot.com with your repo/domain to scope before payment.
 
 ## Policies & Support
 
