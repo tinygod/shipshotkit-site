@@ -203,6 +203,7 @@ All nineteen tools run 100% client-side. No installation, account, or upload is 
 - Seats: 5 (personal/studio commercial license)
 - Creem URL: https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3
 - Delivery: `shipshotkit-v1.0.0.zip`
+- Early-bird code: `EARLYSHOT` — $20 off ($49 → $29), limited to the first 20 orders
 - Feature breakdown:
   - Local CLI commands for generate / validate / preview
   - iOS 6.9" App Store screenshots at 1320 × 2868 px
@@ -546,6 +547,8 @@ All nineteen tools run 100% client-side. No installation, account, or upload is 
   - Diff-scope, workflow SHA pinning, test integrity, and egress checks
   - Non-destructive agent-scope guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
   - Pure Node.js 20+ CLI with zero `npm install`
+- Free open-source Lite CLI (MIT): https://github.com/tinygod/agent-scope-guard-lite — 5-rule zero-dependency Node.js checker to try locally before buying the 28-scenario full kit
+- Early-bird code: `EARLYSCOPE` — $70 off ($149 → $79), limited to the first 20 orders
 - Free browser checker: https://shipshotkit.asktao.club/agent-scope-checker.html
 - Guide: https://shipshotkit.asktao.club/agent-scope-security-testing-guide.html
 - Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
