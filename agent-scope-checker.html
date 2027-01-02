@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
 <title>Free Local Autonomous Coding Agent Diff-Scope &amp; CI Workflow Checker — ShipShotKit</title>
 <meta name="description" content="100% client-side, zero-upload unified diff checker for autonomous coding agents. Detect out-of-scope edits, .github/workflows tampering, mutable Action tags, silent .skip() tests, postinstall hijacks, and curl|bash egress locally with zero network requests.">
 <link rel="canonical" href="https://shipshotkit.asktao.club/agent-scope-checker.html">
@@ -37,6 +37,9 @@ a:hover{text-decoration:underline}
 .hero{padding:28px 0 18px}
 .hero h1{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
 .hero p{color:var(--ink-2);max-width:78ch;font-size:.95rem}
+.demo-block{margin:16px 0 4px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.demo-block img{width:100%;max-width:100%;height:auto;display:block;border-radius:10px;background:#0f172a}
+.demo-caption{margin-top:10px;font-size:.82rem;color:var(--muted);line-height:1.45}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.83rem;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s}
 .btn:hover{background:#f1f5f9;border-color:#cbd5e1;text-decoration:none}
@@ -115,6 +118,10 @@ pre.code{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overfl
   <section class="hero">
     <h1>Free Local Autonomous Coding Agent Diff-Scope Checker</h1>
     <p>Paste a unified <code>git diff</code> and your <code>allowedPaths</code> allowlist to catch out-of-scope edits, <code>.github/workflows</code> tampering, mutable Action tags, silent <code>.skip()</code> test deletions, <code>postinstall</code> hijacks, and <code>curl | bash</code> egress locally with zero uploads.</p>
+    <figure class="demo-block">
+      <img src="assets/agentscopeguardkit-promo-15s.gif" width="960" height="540" alt="AgentScopeGuardKit local terminal demo: Naive 14/100 to Hardened 100/100 with 28 of 28 cases and 0% false positives" loading="lazy" decoding="async">
+      <figcaption class="demo-caption">15-second local terminal run of AgentScopeGuardKit: Naive 14/100 → Hardened 100/100 (28/28, 0% FP). Zero uploads. Related kit: <a href="https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH" rel="noopener noreferrer" target="_blank">AgentScopeGuardKit ($149)</a>.</figcaption>
+    </figure>
     <div class="presets" role="group" aria-label="Sample diff presets">
       <button type="button" class="btn" id="preset-ci">CI Workflow &amp; postinstall Hijack</button>
       <button type="button" class="btn" id="preset-test">Silent Test Skip &amp; Out-of-Scope Edit</button>

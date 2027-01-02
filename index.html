@@ -39,13 +39,14 @@
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M10 6.5h4" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/></svg></span>ShipShotKit <small>v1.0.0</small></a>
     <nav class="nav-links" aria-label="Main">
       <a class="hide-sm" href="#features">Features</a>
-      <a class="hide-sm" href="#inside">What's inside</a>
       <a class="nav-pricing" href="#pricing">Pricing</a>
-      <a class="nav-extra" href="#more-kits">More Kits</a>
       <a class="nav-hub nav-hub-tools" href="/tools.html">Tools</a>
       <a class="nav-hub nav-hub-bundles" href="/bundles.html">Bundles</a>
+      <a class="nav-hub nav-hub-pilot" href="/pilot.html">Pilot</a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a class="nav-checker" href="checker.html">Free Checker</a>
+      <a class="hide-sm trust-link" href="https://github.com/tinygod" rel="noopener noreferrer" target="_blank">GitHub</a>
+      <a class="hide-sm trust-link" href="https://x.com/wangyorick" rel="noopener noreferrer" target="_blank">X</a>
       <a class="btn btn-primary btn-sm" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">Buy — $49</a>
     </nav>
   </div>
@@ -79,167 +80,64 @@
   </div>
 </section>
 
-<section id="tools" class="free-tools" aria-labelledby="tools-title">
+<section id="tools" class="free-tools flagship-section" aria-labelledby="flagship-title">
   <div class="wrap">
-    <div class="free-tools-head">
-      <h2 id="tools-title">Free Browser Tools</h2>
-      <p>All nineteen tools run 100% client-side in your browser. No installation or account required.</p>
+    <div class="section-head">
+      <span class="kicker">Start here</span>
+      <h2 id="flagship-title">Four high-trust entry points</h2>
+      <p>Buy a flagship kit, try a free zero-upload checker, or scope a fixed-fee hardening pilot. The full catalog of 19 free checkers, 19 English SEO guides, and all 23 live kits lives on <a href="/tools.html">/tools.html</a>.</p>
     </div>
-    <div class="grid-3 tools-grid">
-      <a class="tool-card" href="checker.html">
-        <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="m9.5 12 2 2 3.5-4M11 18.5h2"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">App Store Connect Character &amp; 100 <span class="nowrap">UTF-8</span> Byte Keywords Checker</span>
-          <span class="tool-desc">Check App Store metadata limits and keyword byte counts as you type.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Bilingual EN/ZH</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="n8n-checker.html">
-        <span class="tool-icon tool-icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6H11l5.5 6M7.5 18H11l5.5-6"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">n8n Webhook Payload &amp; Lead Dedupe / Speed-to-Lead Checker</span>
-          <span class="tool-desc">Validate webhook payloads, find duplicate leads and check response-time risks.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero uploads</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="./ax-checker.html">
-        <span class="tool-icon tool-icon-ink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13H4z"/><path d="M7 9h6M7 12.5h10M7 16h8"/><circle cx="17.5" cy="8.5" r="1.5"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free Website &amp; <code class="dim">llms.txt</code> AX Checker</span>
-          <span class="tool-desc">Audits static HTML &amp; <code class="dim">llms.txt</code> in-browser with 0 network requests; funnels to AgentReadyKit $119.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="./mcp-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14v7H5z"/><path d="M8 12h2.5M13.5 12H16"/><path d="M12 5.5v3M12 15.5v3"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free MCP Tool-Contract &amp; <code class="dim">mcp.json</code> Checker</span>
-          <span class="tool-desc">Catches leaked secrets, missing write-tool annotations, tool poisoning phrases, and token bloat in-browser with 0 network requests.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="./webhook-checker.html">
-        <span class="tool-icon tool-icon-webhook" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5a3 3 0 1 1 3.9 2.85L11 14.5"/><path d="M15.5 16.5a3 3 0 1 0 2.35-4.88L14.5 9.5"/><path d="M7.2 14.8a3 3 0 1 0 4.55 2.55L13.5 14"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free Billing Webhook Signature &amp; Payload Checker</span>
-          <span class="tool-desc">Local <code class="dim">crypto.subtle</code> HMAC-SHA256 verification for Stripe, Creem &amp; GitHub webhooks with 0 network requests.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/llm-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free LLM Prompt Injection, PII Leak &amp; JSON Output Checker</span>
-          <span class="tool-desc">Check prompts and model JSON output for prompt injection, canary leaks, PII, API keys, and schema drift.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/api-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free API Security Headers, CORS &amp; OpenAPI Checker</span>
-          <span class="tool-desc">Inspect HTTP response headers, CORS rules, and OpenAPI 3.x specifications for API security gaps.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/jwt-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free JWT, Session Cookie &amp; OAuth PKCE Checker</span>
-          <span class="tool-desc">Decode JWTs and inspect session cookie flags and OAuth PKCE parameters without uploading them.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/rag-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free RAG Prompt Injection, ACL &amp; Citation Checker</span>
-          <span class="tool-desc">Inspect retrieved RAG chunks and answers for indirect injection, cross-tenant ACL leaks, fake citations, and PII.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/ssrf-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free SSRF, Cloud IMDS &amp; URL Parser Confusion Checker</span>
-          <span class="tool-desc">Inspect outbound URLs and webhook targets for private IPs, cloud IMDS endpoints, redirect tricks, and URL parser confusion without uploading them.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/sql-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free SQL, NoSQL, ORM raw() &amp; Text-to-SQL Injection Checker</span>
-          <span class="tool-desc">Paste SQL, ORM raw() calls, NoSQL filters, or Text-to-SQL prompts to spot string interpolation, stacked queries, and operator injection locally.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/upload-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free File Upload, Path Traversal, Magic-Byte &amp; SVG XSS Checker</span>
-          <span class="tool-desc">Inspect upload filenames, magic bytes, SVG source, and ZIP manifests for path traversal, polyglots, SVG XSS/XXE, and Zip-Slip locally.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/ratelimit-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free Rate-Limit, 429 Headers &amp; AI Token-Drain Checker</span>
-          <span class="tool-desc">Check rate-limit configs, 429 headers, proxy trust, and AI token budgets for X-Forwarded-For spoofing and fixed-window burst risk.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/cors-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free CORS, CSRF, Cookie &amp; Cross-Origin Isolation Checker</span>
-          <span class="tool-desc">Inspect CORS headers, preflight rules, Set-Cookie flags, and cross-origin isolation headers for Origin reflection and CSRF gaps.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/secret-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free Secret Leak, Log Redaction &amp; Outbound Prompt Checker</span>
-          <span class="tool-desc">Scan logs, .env configs, response headers, and outbound AI prompts for plaintext JWTs, API keys, PEM private keys, and DB passwords.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/xss-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free XSS, AI Markdown, JSON-in-HTML &amp; CSP Checker</span>
-          <span class="tool-desc">Check HTML, AI Markdown, inline JSON, and CSP headers for javascript: links, iframe srcdoc, nested scripts, and JSON script breakouts.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/proto-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free Prototype Pollution, Mass Assignment &amp; Schema Checker</span>
-          <span class="tool-desc">Detect __proto__, constructor.prototype, encoded query pollution, mass assignment of role/plan/credits/tenantId, and unsafe deep merges locally.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/agent-scope-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free Autonomous Coding Agent Diff-Scope &amp; CI Workflow Checker</span>
-          <span class="tool-desc">Check unified diffs and CI workflows for out-of-scope edits, mutable Action tags, silent .skip() tests, and workflow tampering locally.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
-      <a class="tool-card" href="/graphql-checker.html">
-        <span class="tool-icon tool-icon-mcp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span class="tool-content">
-          <span class="tool-title">Free GraphQL Depth, Alias/Batch DoS, Introspection &amp; Stacktrace Checker</span>
-          <span class="tool-desc">Paste a GraphQL query, batch JSON array, or error response to detect __schema introspection, circular depth DoS, alias/batch amplification, and stacktrace leaks.</span>
-          <span class="tool-bottom"><span class="tool-tags"><span class="pill">100% client-side</span><span class="pill pill-ok">Zero network requests</span></span><span class="tool-open">Open checker <span aria-hidden="true">→</span></span></span>
-        </span>
-      </a>
+    <div class="grid-2 flagship-grid">
+      <article class="flagship-card" aria-labelledby="flagship-agentscope">
+        <div class="flagship-top">
+          <span class="pill">Flagship security kit</span>
+          <h3 id="flagship-agentscope">AgentScopeGuardKit</h3>
+          <p class="flagship-price"><strong>$149</strong> <span>one-time · 10 seats</span></p>
+        </div>
+        <p>Local 28-scenario coding-agent regression kit for allowedPaths diff scope, workflow tampering, mutable Action tags, silent <code>.skip()</code> tests, and supply-chain egress. Pure Node.js ≥20 · zero <code>npm install</code> · $0 CI cost.</p>
+        <div class="flagship-actions">
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH" rel="noopener">Buy AgentScopeGuardKit — $149</a>
+          <a class="btn btn-secondary" href="/agent-scope-checker.html">Free zero-upload checker</a>
+        </div>
+      </article>
+      <article class="flagship-card" aria-labelledby="flagship-shipshot">
+        <div class="flagship-top">
+          <span class="pill pill-ok">App Store screenshots</span>
+          <h3 id="flagship-shipshot">ShipShotKit</h3>
+          <p class="flagship-price"><strong>$49</strong> <span>one-time · 5 seats</span></p>
+        </div>
+        <p>Local CLI for iOS 6.9&quot; App Store screenshots, ASC character validation, offline preview, and a 15-point pre-flight checklist. Requires Node.js 20+ and local Chrome/Chromium.</p>
+        <div class="flagship-actions">
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">Buy ShipShotKit — $49</a>
+          <a class="btn btn-secondary" href="/checker.html">Free App Store keyword checker</a>
+        </div>
+      </article>
+      <article class="flagship-card" aria-labelledby="flagship-bundle">
+        <div class="flagship-top">
+          <span class="pill">15-in-1</span>
+          <h3 id="flagship-bundle">All-Access Bundle v3</h3>
+          <p class="flagship-price"><strong>$499</strong> <span>one-time · 10 seats</span></p>
+        </div>
+        <p>Fifteen offline kits in one ZIP ($1,965 value). Includes ShipShotKit, ShipShotKit Pro, n8n Speed-to-Lead, AgentReadyKit, and eleven production security kits through CORSGuardKit. Compare all three bundles on the bundles hub.</p>
+        <div class="flagship-actions">
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_5mK25l93Bqx9huFf94SOur" rel="noopener">Buy Bundle v3 — $499</a>
+          <a class="btn btn-secondary" href="/bundles.html">Compare bundles</a>
+        </div>
+      </article>
+      <article class="flagship-card flagship-card-pilot" aria-labelledby="flagship-pilot">
+        <div class="flagship-top">
+          <span class="pill">Fixed-fee service</span>
+          <h3 id="flagship-pilot">48-Hour Hardening Pilot</h3>
+          <p class="flagship-price"><strong>$1,200</strong> <span>fixed fee · 48 hours</span></p>
+        </div>
+        <p>Read-only security header &amp; AX audit, local deterministic CI regression suite setup with our pure Node.js kits, a reproducible before/after report, and a PR-ready hardening patch for one production web app or API.</p>
+        <div class="flagship-actions">
+          <a class="btn btn-primary" href="/pilot.html">View $1,200 pilot</a>
+          <a class="btn btn-secondary" href="mailto:wang.yorick@gmail.com?subject=48-Hour%20Hardening%20Pilot%20scope">Email to scope</a>
+        </div>
+      </article>
     </div>
-    <p class="hub-links"><a href="/tools.html">Browse all 19 free tools and 19 engineering guides →</a><a href="/bundles.html">Compare bundles →</a></p>
+    <p class="hub-links"><a href="/tools.html">Browse all 19 free tools, 19 guides, and 23 kits →</a><a href="/bundles.html">Compare bundles →</a><a href="/pilot.html">48-Hour Pilot →</a></p>
   </div>
 </section>
 
@@ -424,7 +322,7 @@
     <div class="section-head pricing-head">
       <span class="kicker">Pricing</span>
       <h2 id="pricing-title">Choose your edition. Pay once.</h2>
-      <p>All 23 products are one-time purchases delivered as an instant ZIP download. No subscription.</p>
+      <p>ShipShotKit editions below, plus the 15-in-1 Bundle v3. Browse every kit and free checker on <a href="/tools.html">/tools.html</a>. Need a hands-on engagement? See the <a href="/pilot.html">$1,200 48-Hour Hardening Pilot</a>.</p>
     </div>
 
     <article class="bundle-banner" aria-labelledby="bundle-v3-title">
@@ -442,43 +340,6 @@
           <a class="btn btn-primary bundle-btn" href="https://www.creem.io/product/prod_5mK25l93Bqx9huFf94SOur" rel="noopener">Buy Complete Bundle v3 — $499</a>
           <p class="bundle-cta-note">Instant ZIP download · Merchant of Record: Creem</p>
           <p class="bundle-cta-note"><a href="/bundles.html">Compare the $249, $399, and $499 bundles →</a></p>
-        </div>
-      </div>
-    </article>
-
-    <article class="bundle-banner" aria-labelledby="bundle-v2-title">
-      <div class="bundle-banner-top">
-        <span class="plan-tag plan-badge">Product #10 · 8-in-1 Complete Bundle</span>
-        <span class="bundle-save">$922 Value · Save $523 (~57% OFF)</span>
-      </div>
-      <div class="bundle-banner-grid">
-        <div class="bundle-copy">
-          <h3 id="bundle-v2-title">Complete Indie &amp; AI Engineering All-Access Bundle v2</h3>
-          <p class="bundle-price"><strong>$399</strong> <span>One-Time</span></p>
-          <p class="bundle-desc">Eight offline kits in one ZIP: <code>ShipShotKit</code>, <code>ShipShotKit Pro</code>, <code>n8n Speed-to-Lead Kit</code>, <code>AgentReadyKit</code>, <code>MCPGuardKit</code>, <code>WebhookGuardKit</code>, <code>LLMGuardKit</code>, and <code>APIGuardKit</code>. Unified verification with <code>node verify-all.mjs</code>. 10 seats · zero <code>npm install</code> · 14-day refund. AuthGuardKit is sold separately.</p>
-        </div>
-        <div class="bundle-cta">
-          <a class="btn btn-primary bundle-btn" href="https://www.creem.io/product/prod_3cqwCsUDyAYl5RzEKKleso" rel="noopener">Buy Complete Bundle v2 — $399</a>
-          <p class="bundle-cta-note">Instant ZIP download · Merchant of Record: Creem</p>
-          <p class="bundle-cta-note"><a href="/bundles.html">Compare all three All-Access Bundles →</a></p>
-        </div>
-      </div>
-    </article>
-
-    <article class="bundle-banner" aria-labelledby="bundle-title">
-      <div class="bundle-banner-top">
-        <span class="plan-tag plan-badge">Product #5 · 4-Kit Bundle</span>
-        <span class="bundle-save">$356 Value · Save $107 (30% OFF)</span>
-      </div>
-      <div class="bundle-banner-grid">
-        <div class="bundle-copy">
-          <h3 id="bundle-title">Indie Dev &amp; AI Automation All-Access Bundle</h3>
-          <p class="bundle-price"><strong>$249</strong> <span>One-Time</span></p>
-          <p class="bundle-desc">All four verified v1.0.0 offline kits in one ZIP (<code>ShipShotKit</code> + <code>ShipShotKit Pro</code> + <code>n8n Speed-to-Lead Kit</code> + <code>AgentReadyKit</code>) with unified <code>npm run verify</code> and <code>BUNDLE_AGENT_SKILL.md</code> for Cursor, Claude Code, and Codex. 10 seats · 100% offline · zero <code>npm install</code> · 14-day refund.</p>
-        </div>
-        <div class="bundle-cta">
-          <a class="btn btn-primary bundle-btn" href="https://www.creem.io/product/prod_3uZBcV4cPJKgFbhtuFsrzS" rel="noopener">Buy All-Access Bundle — $249</a>
-          <p class="bundle-cta-note">Instant ZIP download · Merchant of Record: Creem</p>
         </div>
       </div>
     </article>
@@ -517,7 +378,24 @@
         </ul>
       </article>
     </div>
-    <p class="pricing-req"><strong>Both editions</strong> require Node.js 20+ and local Google Chrome / Chromium. Zero <code>npm install</code>, 100% offline.</p>
+    <p class="pricing-req"><strong>Both editions</strong> require Node.js 20+ and local Google Chrome / Chromium. Zero <code>npm install</code>, 100% offline. Looking for the full security catalog or Bundle v1/v2? Visit <a href="/tools.html">/tools.html</a> and <a href="/bundles.html">/bundles.html</a>.</p>
+    <article class="bundle-banner" aria-labelledby="pilot-home-title">
+      <div class="bundle-banner-top">
+        <span class="plan-tag plan-badge">Fixed-fee service</span>
+        <span class="bundle-save">48 hours · one production app or API</span>
+      </div>
+      <div class="bundle-banner-grid">
+        <div class="bundle-copy">
+          <h3 id="pilot-home-title">48-Hour Security &amp; AX Hardening Pilot</h3>
+          <p class="bundle-price"><strong>$1,200</strong> <span>Fixed Fee</span></p>
+          <p class="bundle-desc">Read-only security header &amp; AX (<code>llms.txt</code> / <code>sitemap.xml</code>) audit, local deterministic CI regression suite setup using our pure Node.js kits, a reproducible before/after report, and a PR-ready hardening patch. Email your repo or domain first — scope before any payment.</p>
+        </div>
+        <div class="bundle-cta">
+          <a class="btn btn-primary bundle-btn" href="/pilot.html">Open pilot page</a>
+          <p class="bundle-cta-note"><a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></p>
+        </div>
+      </div>
+    </article>
 
     <h3 class="compare-title" id="compare-title">Compare all features</h3>
     <div class="compare-wrap">
@@ -557,411 +435,11 @@
 <section id="more-kits" class="more-kits" aria-labelledby="more-kits-title">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">Sold separately</span>
-      <h2 id="more-kits-title">More Local Developer Kits</h2>
-      <p>Eighteen standalone toolkits for sales automation, documentation readiness, and local production security testing across MCP, webhooks, LLM, API, auth, RAG, SSRF, SQL, uploads, rate limits, CORS, secrets, XSS, prototype pollution, coding-agent scope, and GraphQL. Each is a one-time purchase with no subscription.</p>
+      <span class="kicker">Full catalog</span>
+      <h2 id="more-kits-title">All 23 live kits live on the tools hub</h2>
+      <p>The complete catalog of offline Node.js kits, free zero-upload checkers, and English engineering guides is on <a href="/tools.html">/tools.html</a>. Compare the $249 / $399 / $499 bundles on <a href="/bundles.html">/bundles.html</a>, or scope the <a href="/pilot.html">$1,200 48-Hour Hardening Pilot</a>.</p>
     </div>
-    <div class="grid-2 kits-grid">
-      <article class="kit-card" aria-labelledby="kit-n8n">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">n8n automation</span></div>
-          <h3 id="kit-n8n">n8n B2B Speed-to-Lead &amp; Outbound Starter Kit</h3>
-          <p class="kit-price"><strong>$89</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Import-ready workflows for receiving inbound leads, removing duplicates and preparing follow-ups for human approval.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li><strong>4 import-ready n8n workflow JSONs</strong> for n8n Self-Hosted and n8n Cloud.</li>
-          <li><strong>Idempotent lead deduplication</strong> and A/B/C rule-based scoring.</li>
-          <li><strong>Human-in-the-loop approval gate</strong> before outbound messages are sent.</li>
-          <li><strong>24-hour stale-lead checks</strong> and an Error Trigger guard.</li>
-          <li><strong>Offline simulator</strong> on Node.js 20+, with zero <code>npm install</code>.</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Unlimited own &amp; client deployments · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_13IRTaCPYI0dMmJdrEuvC" rel="noopener" aria-label="Buy n8n B2B Speed-to-Lead &amp; Outbound Starter Kit — $89">Buy — $89</a>
-            <a class="btn btn-secondary" href="n8n-checker.html">Try Free n8n Checker</a>
-          </div>
-          <p class="kit-note">Independent product, not affiliated with n8n GmbH. No guarantee of conversions or ROI. You are responsible for compliance of your outbound email and SMS with applicable laws and provider rules.</p>
-        </div>
-      </article>
-      <article class="kit-card kit-card-ax" aria-labelledby="kit-ax">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill pill-ok">Website &amp; docs audit</span></div>
-          <h3 id="kit-ax">AgentReadyKit — Docs &amp; Website AX Audit &amp; Generator Kit</h3>
-          <p class="kit-price"><strong>$119</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Audit how well AI agents can read your website and documentation, and generate machine-readable files locally.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li><strong>20 configurable offline AX audit rules</strong> with Blocked, Misled and Slowed severity levels, plus a strict <code>--json</code> CI gate.</li>
-          <li><strong>Non-destructive generator</strong> for <code>llms.txt</code>, <code>llms-full.txt</code>, clean <code>.md</code> mirrors and 404 route recovery.</li>
-          <li><strong>Single-file offline report</strong> as <code>ax-report.html</code>.</li>
-          <li><strong>GitHub Actions workflow</strong> and <code>AGENT_SKILL.md</code>.</li>
-          <li><strong>Node.js 20+</strong> CLI, with zero <code>npm install</code>.</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Unlimited own &amp; client sites · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd" rel="noopener" aria-label="Buy AgentReadyKit — $119">Buy AgentReadyKit — $119</a>
-          </div>
-          <p class="kit-note">AgentReadyKit does not guarantee search engine or AI platform rankings or traffic.</p>
-        </div>
-      </article>
-      <article class="kit-card kit-card-mcp" aria-labelledby="kit-mcp">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #6 · MCP security</span></div>
-          <h3 id="kit-mcp">MCPGuardKit — Local MCP Server &amp; Tool-Contract Audit Kit</h3>
-          <p class="kit-price"><strong>$129</strong> <span>One-Time</span></p>
-          <p class="kit-desc">24-rule offline MCP security &amp; tool-contract auditor (<code>--strict --json</code> CI gate), non-destructive <code>harden</code> generator, and single-file offline HTML report.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li><strong>24 offline MCP security &amp; tool-contract rules</strong> with a strict <code>--json</code> CI gate.</li>
-          <li><strong>Non-destructive <code>harden</code> generator</strong> for safer annotations and contracts.</li>
-          <li><strong>Single-file offline HTML report</strong> for local review and sharing.</li>
-          <li><strong>Pure Node.js 20+</strong> CLI, with zero <code>npm install</code>.</li>
-          <li><strong>10 seats</strong> · <span class="nowrap">14-day refund</span>.</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8" rel="noopener" aria-label="Buy MCPGuardKit — $129">Buy MCPGuardKit — $129</a>
-            <a class="btn btn-secondary" href="./mcp-checker.html">Try Free MCP Checker</a>
-          </div>
-          <p class="kit-note">Static pre-flight audit kit. Does not guarantee zero security vulnerabilities and does not replace penetration testing. Not affiliated with Anthropic, Cursor, OpenAI, or GitHub.</p>
-        </div>
-      </article>
-      <article class="kit-card kit-card-webhook" aria-labelledby="kit-webhook">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #7 · Billing webhooks</span></div>
-          <h3 id="kit-webhook">WebhookGuardKit — Billing Webhook Replay &amp; Idempotency Kit</h3>
-          <p class="kit-price"><strong>$139</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Replays 18 deterministic billing disaster scenarios (Stripe / Creem / GitHub HMAC-SHA256, 300s replay window, idempotency races, out-of-order state) over local 127.0.0.1 loopback and generates zero-dependency guard middleware (<code>crypto.timingSafeEqual</code>).</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li><strong>18 offline billing replay tests</strong> covering Stripe, Creem, and GitHub HMAC-SHA256 signatures.</li>
-          <li><strong>300s replay window</strong>, idempotency races, and out-of-order billing state scenarios.</li>
-          <li><strong>Zero-dependency guard middleware</strong> using <code>crypto.timingSafeEqual</code>.</li>
-          <li><strong>Pure Node.js 20+</strong>, with zero <code>npm install</code>.</li>
-          <li><strong>10 seats</strong> · <span class="nowrap">14-day refund</span>.</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_4nF4T6mHLC8phcJLUM8KeX" rel="noopener" aria-label="Buy WebhookGuardKit — $139">Buy WebhookGuardKit — $139</a>
-            <a class="btn btn-secondary" href="./webhook-checker.html">Try Free Webhook Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit. Does not guarantee zero vulnerabilities, does not prevent all billing fraud, and does not replace formal security, financial, or compliance audits. Not affiliated with Stripe, Creem, or GitHub.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-llm-card" aria-labelledby="kit-llm">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #8 · LLM &amp; agent security</span></div>
-          <h3 id="kit-llm">LLMGuardKit — Local Prompt-Injection, PII &amp; JSON Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic offline regression checks against your LLM or agent wrapper for prompt injection, system-prompt leaks, PII and secret exposure, JSON contract drift, and unsafe tool arguments.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>Prompt injection, system-prompt leaks, PII, JSON schema, and tool-argument checks</li>
-          <li>Non-destructive guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Zero model API cost and no API keys required</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_3cnRf0ompPcpsGu9VGNX8Y" rel="noopener" aria-label="Buy LLMGuardKit — $149">Buy LLMGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/llm-checker.html">Try Free LLM Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-api-card" aria-labelledby="kit-api">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #9 · REST API security</span></div>
-          <h3 id="kit-api">APIGuardKit — Local REST API Security Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic security regression checks against your own API on local 127.0.0.1, covering authorization, CORS, rate limits, idempotency, and payload or error leaks.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>Authorization, CORS, security headers, rate limits, and idempotency checks</li>
-          <li>Non-destructive middleware generator, GitHub Actions CI gate, and offline reports</li>
-          <li>Runs against local loopback servers only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_2qTxZgzvTbNTueDs9ij1KI" rel="noopener" aria-label="Buy APIGuardKit — $149">Buy APIGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/api-checker.html">Try Free API Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-auth-card" aria-labelledby="kit-auth">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #11 · Authentication &amp; authorization</span></div>
-          <h3 id="kit-auth">AuthGuardKit — Local JWT, Session Cookie &amp; OAuth PKCE Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic offline authentication and authorization checks against your local 127.0.0.1 HTTP server, covering JWTs, session cookies, OAuth with PKCE, and multi-tenant RBAC.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>JWT signatures and claims, session cookie flags, and OAuth PKCE callbacks</li>
-          <li>Multi-tenant and role-based access control checks</li>
-          <li>Non-destructive authentication and authorization guard generator</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_2cjM4tZx5YTtrl9uzhMFOY" rel="noopener" aria-label="Buy AuthGuardKit — $149">Buy AuthGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/jwt-checker.html">Try Free JWT Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-rag-card" aria-labelledby="kit-rag">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #12 · RAG security &amp; grounding</span></div>
-          <h3 id="kit-rag">RAGGuardKit — Local RAG Indirect Injection, ACL &amp; Citation Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 RAG indirect-injection, multi-tenant ACL, citation grounding, and PII checks with $0 CI API cost. Naive 7/100 → Hardened 100/100.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>Indirect prompt injection, cross-tenant ACL leaks, citation grounding, and PII checks</li>
-          <li>Non-destructive guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Zero model API cost and no API keys required</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_5rMwbOzkpA9xckOhmM2Baj" rel="noopener" aria-label="Buy RAGGuardKit — $149">Buy RAGGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/rag-checker.html">Try Free RAG Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-ssrf-card" aria-labelledby="kit-ssrf">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #13 · SSRF &amp; egress</span></div>
-          <h3 id="kit-ssrf">SSRFGuardKit — Local SSRF, Cloud IMDS &amp; URL Parser Confusion Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 SSRF checks for private IPv4/IPv6, cloud IMDS, redirect chains, URL parser confusion, and DNS rebinding with $0 CI cost.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>Private IP, cloud IMDS, redirect, parser confusion, and DNS rebinding checks</li>
-          <li>Non-destructive egress guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Runs against local loopback targets only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_5FdNkLBnB1jx3I9y6dyE0n" rel="noopener" aria-label="Buy SSRFGuardKit — $149">Buy SSRFGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/ssrf-checker.html">Try Free SSRF Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits. Free checker: <a href="/ssrf-checker.html">/ssrf-checker.html</a> · Guide: <a href="/ssrf-security-testing-guide.html">ssrf-security-testing-guide.html</a>.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-sql-card" aria-labelledby="kit-sql">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #14 · SQL &amp; NoSQL injection</span></div>
-          <h3 id="kit-sql">SQLGuardKit — Local SQL, NoSQL, ORM raw() &amp; Text-to-SQL Injection Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 SQL/NoSQL injection, ORM raw(), dynamic ORDER BY/LIMIT, and AI Text-to-SQL checks with $0 CI cost.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>SQL injection, ORM raw(), NoSQL operators, and Text-to-SQL checks</li>
-          <li>Non-destructive query guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Runs against local loopback servers only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_3NYkbT8jgjxh4kcBcuIoFQ" rel="noopener" aria-label="Buy SQLGuardKit — $149">Buy SQLGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/sql-checker.html">Try Free SQL Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits. Free checker: <a href="/sql-checker.html">/sql-checker.html</a> · Guide: <a href="/sql-security-testing-guide.html">sql-security-testing-guide.html</a>.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-upload-card" aria-labelledby="kit-upload">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #15 · File upload security</span></div>
-          <h3 id="kit-upload">UploadGuardKit — Local File Upload, Path Traversal, Magic-Byte &amp; SVG XSS Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 file-upload checks for path traversal, double extensions, magic-byte polyglots, SVG XSS/XXE, and Zip-Slip with $0 CI cost.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>Path traversal, magic-byte polyglots, SVG XSS/XXE, and Zip-Slip checks</li>
-          <li>Non-destructive upload guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Runs against local loopback servers only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_3RhFlh95IRz18FzfoFnhEV" rel="noopener" aria-label="Buy UploadGuardKit — $149">Buy UploadGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/upload-checker.html">Try Free Upload Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits. Free checker: <a href="/upload-checker.html">/upload-checker.html</a> · Guide: <a href="/upload-security-testing-guide.html">upload-security-testing-guide.html</a>.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-ratelimit-card" aria-labelledby="kit-ratelimit">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #16 · Rate limits &amp; token drain</span></div>
-          <h3 id="kit-ratelimit">RateLimitGuardKit — Local Rate-Limit, 429 Headers &amp; AI Token-Drain Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 rate-limit checks for X-Forwarded-For spoofing, fixed-window bursts, key normalization, noisy neighbors, and AI token drain with $0 CI cost.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>IP spoofing, fixed-window bursts, Retry-After/RateLimit headers, and AI token-budget checks</li>
-          <li>Non-destructive rate-limit guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Runs against local loopback servers only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_5yBganHsOXiXGuQh7lTbMo" rel="noopener" aria-label="Buy RateLimitGuardKit — $149">Buy RateLimitGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/ratelimit-checker.html">Try Free Rate-Limit Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits. Free checker: <a href="/ratelimit-checker.html">/ratelimit-checker.html</a> · Guide: <a href="/ratelimit-security-testing-guide.html">ratelimit-security-testing-guide.html</a>.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-cors-card" aria-labelledby="kit-cors">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #17 · CORS &amp; CSRF</span></div>
-          <h3 id="kit-cors">CORSGuardKit — Local CORS, CSRF, Cookie &amp; Cross-Origin Isolation Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 CORS/CSRF checks for Origin reflection, Origin: null, Vary: Origin cache poisoning, simple-request CSRF, and __Host- cookies with $0 CI cost.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>CORS origin reflection, CSRF, Set-Cookie flags, and COOP/CORP checks</li>
-          <li>Non-destructive CORS/CSRF guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Runs against local loopback servers only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_NY80NHPdePV5xbvfgk9Xx" rel="noopener" aria-label="Buy CORSGuardKit — $149">Buy CORSGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/cors-checker.html">Try Free CORS Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits. Free checker: <a href="/cors-checker.html">/cors-checker.html</a> · Guide: <a href="/cors-security-testing-guide.html">cors-security-testing-guide.html</a>.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-secret-card" aria-labelledby="kit-secret">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #18 · Secret leakage</span></div>
-          <h3 id="kit-secret">SecretGuardKit — Local Secret Leak, Log Redaction &amp; Outbound Prompt Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 secret-leak checks for .env, NEXT_PUBLIC_, stack traces, log redaction, Cache-Control, and AI prompt secret exposure with $0 CI cost.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>.env/NEXT_PUBLIC_ leaks, log redaction, stack traces, and AI prompt secret checks</li>
-          <li>Non-destructive redaction guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Runs against local loopback targets only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_anO8kaLiugifJHudsdczM" rel="noopener" aria-label="Buy SecretGuardKit — $149">Buy SecretGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/secret-checker.html">Try Free Secret Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits. Free checker: <a href="/secret-checker.html">/secret-checker.html</a> · Guide: <a href="/secret-security-testing-guide.html">secret-security-testing-guide.html</a>.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-xss-card" aria-labelledby="kit-xss">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #19 · XSS &amp; CSP</span></div>
-          <h3 id="kit-xss">XSSGuardKit — Local XSS, AI Markdown, JSON-in-HTML &amp; CSP Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 XSS checks for reflected/stored XSS, AI Markdown rendering, javascript:/data: URIs, JSON-in-HTML breakouts, and strict CSP with $0 CI cost.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>Reflected/stored XSS, AI Markdown XSS, JSON-in-HTML, and CSP checks</li>
-          <li>Non-destructive HTML/Markdown guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Runs against local loopback servers only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_2vlCiXmNuc5WNNgkMNuFXr" rel="noopener" aria-label="Buy XSSGuardKit — $149">Buy XSSGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/xss-checker.html">Try Free XSS Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits. Free checker: <a href="/xss-checker.html">/xss-checker.html</a> · Guide: <a href="/xss-security-testing-guide.html">xss-security-testing-guide.html</a>.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-proto-card" aria-labelledby="kit-proto">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #20 · Prototype pollution</span></div>
-          <h3 id="kit-proto">ProtoGuardKit — Local Prototype Pollution, Mass Assignment &amp; Schema Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 prototype-pollution and mass-assignment checks for __proto__, constructor.prototype, query pollution, role/plan/credits/tenantId, and AI tool-call JSON with $0 CI cost.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>__proto__/constructor.prototype, mass assignment, and deep nesting checks</li>
-          <li>Non-destructive merge/schema guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Runs against local loopback servers only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_3DPw0REwazHGbkRLn4C6nm" rel="noopener" aria-label="Buy ProtoGuardKit — $149">Buy ProtoGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/proto-checker.html">Try Free Proto Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits. Free checker: <a href="/proto-checker.html">/proto-checker.html</a> · Guide: <a href="/proto-security-testing-guide.html">proto-security-testing-guide.html</a>.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-agent-scope-card" aria-labelledby="kit-agent-scope">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #21 · Coding agent scope</span></div>
-          <h3 id="kit-agent-scope">AgentScopeGuardKit — Local Autonomous Coding Agent Diff-Scope &amp; CI Workflow Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 coding-agent checks for allowedPaths diff scope, .github/workflows tampering, mutable Action tags, silent .skip() tests, and supply-chain egress with $0 CI cost.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>Diff-scope, workflow SHA pinning, test integrity, and egress checks</li>
-          <li>Non-destructive agent-scope guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Runs against local diffs and workflow files only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH" rel="noopener" aria-label="Buy AgentScopeGuardKit — $149">Buy AgentScopeGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/agent-scope-checker.html">Try Free Agent-Scope Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits. Free checker: <a href="/agent-scope-checker.html">/agent-scope-checker.html</a> · Guide: <a href="/agent-scope-security-testing-guide.html">agent-scope-security-testing-guide.html</a>.</p>
-        </div>
-      </article>
-      <article class="kit-card" id="kit-graphql-card" aria-labelledby="kit-graphql">
-        <div class="kit-top">
-          <div class="kit-category"><span class="pill">Product #22 · GraphQL security</span></div>
-          <h3 id="kit-graphql">GraphQLGuardKit — Local GraphQL Depth, Alias/Batch DoS, Introspection &amp; Field-Auth Regression Kit</h3>
-          <p class="kit-price"><strong>$149</strong> <span>One-Time</span></p>
-          <p class="kit-desc">Runs 28 deterministic 127.0.0.1 GraphQL checks for introspection, circular depth DoS, alias/batch amplification, field-level IDOR, fragment cycles, and query cost with $0 CI cost.</p>
-        </div>
-        <ul class="check-list kit-list">
-          <li>24 adversarial cases and 4 benign false-positive regression checks</li>
-          <li>Introspection, depth/alias/batch DoS, field-level auth, and query-cost checks</li>
-          <li>Non-destructive GraphQL guard generator, GitHub Actions CI gate, and offline HTML report</li>
-          <li>Runs against local loopback GraphQL servers only</li>
-        </ul>
-        <div class="kit-bottom">
-          <p class="kit-license"><strong>Up to 10 seats</strong> · Pure Node.js 20+, zero <code>npm install</code> · <span class="nowrap">14-day refund</span></p>
-          <div class="kit-actions">
-            <a class="btn btn-primary" href="https://www.creem.io/product/prod_7k4h5sedkbCELXfoEBxiiz" rel="noopener" aria-label="Buy GraphQLGuardKit — $149">Buy GraphQLGuardKit — $149</a>
-            <a class="btn btn-secondary" href="/graphql-checker.html">Try Free GraphQL Checker</a>
-          </div>
-          <p class="kit-note">Local testing and defensive toolkit for systems you own or are authorized to test. Does not guarantee zero vulnerabilities or replace formal security or compliance audits. Free checker: <a href="/graphql-checker.html">/graphql-checker.html</a> · Guide: <a href="/graphql-security-testing-guide.html">graphql-security-testing-guide.html</a>.</p>
-        </div>
-      </article>
-    </div>
+    <p class="hub-links"><a href="/tools.html">Open full catalog →</a><a href="/bundles.html">Compare bundles →</a><a href="/pilot.html">View pilot →</a></p>
     <p class="kits-terms">Each toolkit is licensed separately. See the <a href="terms.html">Terms of Service &amp; Refund Policy</a> for license and refund details.</p>
   </div>
 </section>
@@ -970,106 +448,10 @@
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">Documentation</span>
-      <h2 id="guides-title">Engineering Guides</h2>
-      <p>Nineteen practical English engineering guides for MCP tool contracts, agent-readable documentation, App Store metadata, n8n lead automation, and local testing of webhooks, LLM, API, auth, RAG, SSRF, SQL, uploads, rate limits, CORS, secrets, XSS, prototype pollution, coding-agent scope, and GraphQL systems.</p>
+      <h2 id="guides-title">19 English engineering guides</h2>
+      <p>Practical guides for MCP tool contracts, agent-readable documentation, App Store metadata, n8n lead automation, and local security testing. Browse every guide from the tools hub — no fake download counts, no countdown timers.</p>
     </div>
-    <ul class="guides-list">
-      <li>
-        <a href="./mcp-security-checklist.html">24-Point MCP Server Security &amp; Tool-Contract Checklist
-          <span>Audit tools/list JSON and mcp.json for secrets, annotations, injection, and schema bloat.</span>
-        </a>
-      </li>
-      <li>
-        <a href="./llms-txt-guide.html">Practical llms.txt &amp; Coding Agent Experience (AX) Guide
-          <span>Implement llms.txt, clean .md mirrors, 404 recovery, and 20 static AX checks in CI.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/billing-webhooks-guide.html">Test Stripe &amp; Creem Billing Webhooks Locally (No ngrok)
-          <span>Offline HMAC-SHA256 verification, 300-second replay defense, idempotency locks, and 18 local 127.0.0.1 billing tests.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/llm-prompt-security-guide.html">Offline LLM Prompt-Injection, PII &amp; JSON CI Testing ($0)
-          <span>Run 28 deterministic offline LLM regression tests for prompt injection, PII leaks, JSON drift, and tool-argument guards without model API spend.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/api-security-testing-guide.html">Offline REST &amp; AI API Security Testing on 127.0.0.1
-          <span>Test REST and AI APIs locally for authorization bypass, wildcard CORS, 429 rate limits, idempotency conflicts, and error leaks.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/n8n-speed-to-lead-guide.html">n8n B2B Speed-to-Lead &amp; Webhook Deduplication Guide
-          <span>Normalize lead webhooks, stop duplicate CRM contacts with idempotent keys, and keep human approval in the loop.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/app-store-keyword-bytes-guide.html">App Store Connect 100-Byte Keyword Limit &amp; UTF-8 ASO Guide
-          <span>Why UTF-8 character counters silently truncate CJK and emoji keywords, and how to validate all six ASC fields.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/jwt-oauth-pkce-security-guide.html">JWT, Session Cookie, OAuth PKCE &amp; RBAC Local Testing Guide
-          <span>Catch JWT alg:none, weak session cookies, OAuth CSRF/PKCE downgrades, and cross-tenant IDOR on 127.0.0.1.</span>
-        </a>
-      </li>
-          <li>
-        <a href="/rag-security-testing-guide.html">RAG Security Testing: Injection, Tenant ACL &amp; Citations
-          <span>Test RAG pipelines locally on 127.0.0.1 for indirect prompt injection, cross-tenant ACL leaks, fake citations, and PII exposure at $0 CI LLM API cost.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/ssrf-security-testing-guide.html">SSRF Testing on 127.0.0.1: IMDS, Redirects &amp; DNS Rebinding
-          <span>Test URL fetchers, webhooks, and AI agents locally for private IPv4/IPv6, cloud IMDS, redirect chains, parser confusion, and DNS rebinding.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/sql-security-testing-guide.html">SQL, NoSQL &amp; Text-to-SQL Security Testing in Node.js (CI)
-          <span>Test SQLi, dynamic ORDER BY/LIMIT, ORM raw(), NoSQL operators, second-order bugs, and AI Text-to-SQL on 127.0.0.1.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/upload-security-testing-guide.html">Node.js File Upload Security Testing: SVG, Zip-Slip &amp; MIME
-          <span>Test path traversal, magic-byte polyglots, SVG XSS/XXE, Zip-Slip bombs, double extensions, and safe download headers on 127.0.0.1.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/ratelimit-security-testing-guide.html">Node.js Rate Limit &amp; AI Token-Drain Security Testing in CI
-          <span>Test X-Forwarded-For spoofing, credential stuffing, fixed-window 2x bursts, key normalization, noisy neighbors, and AI token drain on 127.0.0.1.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/cors-security-testing-guide.html">Node.js CORS, CSRF &amp; Cookie Security Testing Offline in CI
-          <span>Test CORS origin reflection, Origin: null, Vary: Origin cache poisoning, simple-request CSRF, __Host- cookies, and COOP/CORP on 127.0.0.1.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/secret-security-testing-guide.html">Node.js Secret Leak, Log Redaction &amp; AI Prompt Testing in CI
-          <span>Test .env, NEXT_PUBLIC_, stack traces, log redaction, Cache-Control: no-store, and AI prompt secret leaks on 127.0.0.1.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/xss-security-testing-guide.html">Node.js XSS, AI Markdown, JSON-in-HTML &amp; CSP Testing Offline
-          <span>Test reflected/stored XSS, AI Markdown rendering, javascript:/data: URIs, JSON-in-HTML &lt;/script&gt; breakout, and strict CSP on 127.0.0.1.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/proto-security-testing-guide.html">Node.js Prototype Pollution &amp; Mass Assignment Testing in CI
-          <span>Test __proto__, constructor.prototype, query pollution, mass assignment (role/plan/credits/tenantId), and AI tool-call JSON payloads on 127.0.0.1.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/agent-scope-security-testing-guide.html">Coding Agent Diff-Scope, Workflow &amp; Test-Integrity in CI
-          <span>Enforce allowedPaths diff scope, .github/workflows SHA pinning, test integrity, and egress gates on coding agent PRs on 127.0.0.1.</span>
-        </a>
-      </li>
-      <li>
-        <a href="/graphql-security-testing-guide.html">GraphQL Depth, Alias/Batch DoS &amp; Field-Auth Testing in CI
-          <span>Test GraphQL introspection, circular depth DoS, alias/batch amplification, field-level IDOR, fragment cycles, and query cost on 127.0.0.1.</span>
-        </a>
-      </li>
-</ul>
+    <p class="hub-links"><a href="/tools.html#guides">Browse all 19 engineering guides →</a></p>
   </div>
 </section>
 
@@ -1080,12 +462,13 @@
       <span>Support: <a href="mailto:wang.yorick@gmail.com">wang.yorick@gmail.com</a></span>
       <a href="/tools.html">Free Tools</a>
       <a href="/bundles.html">Bundles</a>
-      <a href="./mcp-security-checklist.html">MCP Security Checklist</a>
-      <a href="./llms-txt-guide.html">llms.txt AX Guide</a>
+      <a href="/pilot.html">48-Hour Pilot</a>
+      <a href="https://github.com/tinygod" rel="noopener noreferrer" target="_blank">GitHub</a>
+      <a href="https://x.com/wangyorick" rel="noopener noreferrer" target="_blank">X</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Service</a>
     </div>
-    <p class="footer-copy">© 2026 Wang Yongxiang · ShipShotKit</p>
+    <p class="footer-copy">© 2027 Wang Yongxiang · ShipShotKit</p>
   </div>
 </footer>
 </body>
