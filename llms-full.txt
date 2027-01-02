@@ -11,10 +11,18 @@ Last updated: 2027-01-02
 Free tools and guides directory: https://shipshotkit.asktao.club/tools.html
 Bundle comparison: https://shipshotkit.asktao.club/bundles.html
 48-Hour Hardening Pilot: https://shipshotkit.asktao.club/pilot.html
+MIT agent-scope-guard-lite: https://github.com/tinygod/agent-scope-guard-lite
+MIT mcp-guard-lite: https://github.com/tinygod/mcp-guard-lite
 
 ## Summary
 
 ShipShotKit is a product hub for indie developers and AI automation builders. It sells twenty-three downloadable, one-time-purchase products (twenty standalone kits and three bundles) that run locally with zero `npm install`, and hosts nineteen free in-browser tools that perform checks without network requests or uploads.
+
+Two MIT open-source Lite CLIs / GitHub Actions sit between the free browser checkers and the full paid GuardKits:
+
+- Free Browser Checker → Free MIT CLI / GitHub Action → Full Paid GuardKit
+- agent-scope-guard-lite: 5 rules (Lite) vs AgentScopeGuardKit: 28 scenarios (Full)
+- mcp-guard-lite: 6 rules + optional SARIF v2.1.0 Code Scanning (Lite) vs MCPGuardKit: 24 rules (Full)
 
 The twenty-three paid products are:
 
@@ -43,6 +51,40 @@ The twenty-three paid products are:
 23. Complete Indie & AI Engineering All-Access Bundle v3 — $499 one-time ($1,965 value / Save $1,466 / 74.6% OFF), 10 seats
 
 There is no subscription. Each purchase is delivered as an instant ZIP download after Creem checkout.
+
+## Open-Source MIT CLIs & GitHub Actions (Free)
+
+### agent-scope-guard-lite
+
+- URL: https://github.com/tinygod/agent-scope-guard-lite
+- License: MIT
+- Scope: 5-rule zero-dependency Node.js ≥20 CLI + Composite GitHub Action for coding-agent diff scope gates
+- Free browser checker: https://shipshotkit.asktao.club/agent-scope-checker.html
+- Full paid kit boundary: AgentScopeGuardKit ($149) — 28 scenarios (Lite stops at 5 rules)
+- 3-line GitHub Action (`action.yml` input `allow`):
+
+```yaml
+- uses: tinygod/agent-scope-guard-lite@v1
+  with:
+    allow: "src/,test/"
+```
+
+### mcp-guard-lite
+
+- URL: https://github.com/tinygod/mcp-guard-lite
+- License: MIT
+- Scope: 6-rule zero-dependency Node.js ≥20 CLI + Composite GitHub Action for MCP `mcp.json` / `tools/list` checks
+- SARIF: optional `sarif-out` writes SARIF v2.1.0 for GitHub Code Scanning
+- Free browser checker: https://shipshotkit.asktao.club/mcp-checker.html
+- Full paid kit boundary: MCPGuardKit ($129) — 24 rules with auto-harden + offline CI gate (Lite stops at 6 rules)
+- 3-line GitHub Action (`action.yml` inputs `file`, `sarif-out`):
+
+```yaml
+- uses: tinygod/mcp-guard-lite@v1
+  with:
+    file: "mcp.json"
+    sarif-out: "mcp-guard.sarif"
+```
 
 ## Free Browser Tools (Zero Network Requests)
 
@@ -74,7 +116,8 @@ All nineteen tools run 100% client-side. No installation, account, or upload is 
 
 - URL: https://shipshotkit.asktao.club/mcp-checker.html
 - Purpose: Catch leaked secrets, missing write-tool annotations, tool poisoning phrases, and token bloat in MCP tools/list JSON or mcp.json configs.
-- Behavior: Fully offline in the browser with 0 network requests; funnels to MCPGuardKit ($129).
+- Behavior: Fully offline in the browser with 0 network requests.
+- Progression: Free Browser Checker → Free MIT [mcp-guard-lite](https://github.com/tinygod/mcp-guard-lite) (6 rules, SARIF) → Full Paid MCPGuardKit ($129, 24 rules).
 - Related paid kit: MCPGuardKit
 
 ### Billing Webhook Signature & Payload Checker
@@ -173,6 +216,7 @@ All nineteen tools run 100% client-side. No installation, account, or upload is 
 - URL: https://shipshotkit.asktao.club/agent-scope-checker.html
 - Purpose: Inspect coding-agent diffs and CI workflows for out-of-scope edits, mutable Action tags, and test-integrity gaps.
 - Behavior: Fully offline in the browser with 0 network requests or uploads.
+- Progression: Free Browser Checker → Free MIT [agent-scope-guard-lite](https://github.com/tinygod/agent-scope-guard-lite) (5 rules) → Full Paid AgentScopeGuardKit ($149, 28 scenarios).
 - Related paid kit: AgentScopeGuardKit ($149)
 
 ### GraphQL Depth, Alias/Batch DoS, Introspection & Stacktrace Checker
@@ -282,6 +326,8 @@ All nineteen tools run 100% client-side. No installation, account, or upload is 
   - Non-destructive `harden` generator
   - Single-file offline HTML report
   - Pure Node.js 20+ CLI with zero `npm install`
+- Free open-source Lite CLI / GitHub Action (MIT): https://github.com/tinygod/mcp-guard-lite — 6-rule zero-dependency Node.js checker with optional SARIF v2.1.0 Code Scanning (`sarif-out: "mcp-guard.sarif"`) before buying the 24-rule full kit
+- Free browser checker: https://shipshotkit.asktao.club/mcp-checker.html
 - Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
 - License: Non-exclusive commercial license for licensed seats to install and run locally and in CI/CD for unlimited own and client MCP server projects, including paid consulting or agency deliverables
 - Refund: 14-day refund via wang.yorick@gmail.com if MCPGuardKit fails to run on Node.js 20+ following `README.md` and the issue cannot be fixed
@@ -547,10 +593,11 @@ All nineteen tools run 100% client-side. No installation, account, or upload is 
   - Diff-scope, workflow SHA pinning, test integrity, and egress checks
   - Non-destructive agent-scope guard generator, GitHub Actions CI gate, and offline HTML/JSON/Markdown reports
   - Pure Node.js 20+ CLI with zero `npm install`
-- Free open-source Lite CLI (MIT): https://github.com/tinygod/agent-scope-guard-lite — 5-rule zero-dependency Node.js checker to try locally before buying the 28-scenario full kit
-- Early-bird code: `EARLYSCOPE` — $70 off ($149 → $79), limited to the first 20 orders
+- Free open-source Lite CLI / GitHub Action (MIT): https://github.com/tinygod/agent-scope-guard-lite — 5-rule zero-dependency Node.js checker and 3-line Composite Action (`allow: "src/,test/"`) to try locally before buying the 28-scenario full kit
+- Early-bird code: `EARLYSCOPE` — $70 off ($149 → $79), limited to the first 20 orders (also linked from https://shipshotkit.asktao.club/pilot.html)
 - Free browser checker: https://shipshotkit.asktao.club/agent-scope-checker.html
 - Guide: https://shipshotkit.asktao.club/agent-scope-security-testing-guide.html
+- Progression: Free Browser Checker → Free MIT CLI / GitHub Action → Full Paid GuardKit (Lite 5 rules vs Full 28 scenarios)
 - Requirements: Node.js 20+; local CLI runs offline with zero `npm install` and no external API keys
 - License: Non-exclusive, non-transferable, perpetual commercial license for up to 10 seats and unlimited own and client projects
 - Refund: 14-day refund via wang.yorick@gmail.com if AgentScopeGuardKit fails to run on Node.js 20+ following `README.md`

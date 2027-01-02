@@ -12,12 +12,35 @@ Base URL: https://shipshotkit.asktao.club/
 
 All kits run locally with zero `npm install`. Screenshot kits need local Chrome/Chromium. The n8n kit needs n8n Self-Hosted or n8n Cloud to import workflows. Merchant of Record: Creem.
 
+## Open-Source MIT CLIs & GitHub Actions (Free)
+
+Three-tier progression for Agent Scope and MCP: **Free Browser Checker → Free MIT CLI / GitHub Action → Full Paid GuardKit**. Lite covers a focused rule set; Full ships the complete offline regression suite.
+
+- [agent-scope-guard-lite](https://github.com/tinygod/agent-scope-guard-lite): MIT, 5-rule zero-dependency Node.js CLI + Composite GitHub Action for coding-agent diff scope. Free browser checker: [/agent-scope-checker.html](https://shipshotkit.asktao.club/agent-scope-checker.html). Full paid kit: AgentScopeGuardKit ($149, 28 scenarios). 3-line GitHub Action:
+
+```yaml
+- uses: tinygod/agent-scope-guard-lite@v1
+  with:
+    allow: "src/,test/"
+```
+
+- [mcp-guard-lite](https://github.com/tinygod/mcp-guard-lite): MIT, 6-rule zero-dependency Node.js CLI + Composite GitHub Action for MCP `mcp.json` / `tools/list` checks with optional SARIF v2.1.0 Code Scanning output (`sarif-out`). Free browser checker: [/mcp-checker.html](https://shipshotkit.asktao.club/mcp-checker.html). Full paid kit: MCPGuardKit ($129, 24 rules). 3-line GitHub Action:
+
+```yaml
+- uses: tinygod/mcp-guard-lite@v1
+  with:
+    file: "mcp.json"
+    sarif-out: "mcp-guard.sarif"
+```
+
+Boundary: Lite = 5 Agent Scope rules / 6 MCP rules. Full = 28 AgentScopeGuardKit scenarios / 24 MCPGuardKit rules (auto-harden + offline CI gate).
+
 ## Free Browser Tools (Zero Network Requests)
 
 - [App Store Connect Character & Keywords Checker](/checker.html): Live in-browser validator for App Store Connect metadata field lengths and 100 UTF-8 byte Keywords; no uploads.
 - [n8n Webhook Payload & Lead Dedupe Checker](/n8n-checker.html): Client-side webhook payload, duplicate-lead, and speed-to-lead risk checks with zero network requests.
 - [Website & llms.txt AX Checker](/ax-checker.html): Offline in-browser audit of static HTML and llms.txt agent-experience signals; funnels to AgentReadyKit.
-- [MCP Tool-Contract & mcp.json Checker](/mcp-checker.html): Catches leaked secrets, missing write-tool annotations, tool poisoning phrases, and token bloat in-browser with 0 network requests; funnels to MCPGuardKit.
+- [MCP Tool-Contract & mcp.json Checker](/mcp-checker.html): Catches leaked secrets, missing write-tool annotations, tool poisoning phrases, and token bloat in-browser with 0 network requests; funnels to free MIT [mcp-guard-lite](https://github.com/tinygod/mcp-guard-lite) (6 rules, SARIF) then MCPGuardKit (24 rules).
 - [Billing Webhook Signature & Payload Checker](/webhook-checker.html): Local `crypto.subtle` HMAC-SHA256 verification for Stripe, Creem & GitHub webhooks with 0 network requests; funnels to WebhookGuardKit.
 - [LLM Prompt Injection, PII Leak & JSON Output Checker](https://shipshotkit.asktao.club/llm-checker.html): Check prompts and model JSON output for prompt injection, canary leaks, PII, API keys, and schema drift. Runs fully in-browser with 0 network requests; related kit: LLMGuardKit.
 - [API Security Headers, CORS & OpenAPI Checker](https://shipshotkit.asktao.club/api-checker.html): Inspect HTTP response headers, CORS rules, and OpenAPI 3.x specifications for API security gaps. Runs fully in-browser with 0 network requests; related kit: APIGuardKit.
@@ -31,7 +54,7 @@ All kits run locally with zero `npm install`. Screenshot kits need local Chrome/
 - [Secret Leak, Log Redaction & Outbound Prompt Checker](https://shipshotkit.asktao.club/secret-checker.html): Inspect logs, .env configs, headers, and AI prompts for secret leaks without uploading them. Runs fully in-browser with 0 network requests; related kit: SecretGuardKit.
 - [XSS, AI Markdown, JSON-in-HTML & CSP Checker](https://shipshotkit.asktao.club/xss-checker.html): Inspect HTML, AI Markdown, JSON-in-HTML, and CSP headers for XSS vectors without uploading them. Runs fully in-browser with 0 network requests; related kit: XSSGuardKit.
 - [Prototype Pollution, Mass Assignment & Schema Checker](https://shipshotkit.asktao.club/proto-checker.html): Inspect JSON merges and query payloads for prototype pollution and mass assignment without uploading them. Runs fully in-browser with 0 network requests; related kit: ProtoGuardKit.
-- [Autonomous Coding Agent Diff-Scope & CI Workflow Checker](https://shipshotkit.asktao.club/agent-scope-checker.html): Inspect coding-agent diffs and CI workflows for out-of-scope edits, mutable Action tags, and test-integrity gaps. Runs fully in-browser with 0 network requests; related kit: AgentScopeGuardKit.
+- [Autonomous Coding Agent Diff-Scope & CI Workflow Checker](https://shipshotkit.asktao.club/agent-scope-checker.html): Inspect coding-agent diffs and CI workflows for out-of-scope edits, mutable Action tags, and test-integrity gaps. Runs fully in-browser with 0 network requests; funnels to free MIT [agent-scope-guard-lite](https://github.com/tinygod/agent-scope-guard-lite) (5 rules) then AgentScopeGuardKit (28 scenarios).
 - [GraphQL Depth, Alias/Batch DoS, Introspection & Stacktrace Checker](https://shipshotkit.asktao.club/graphql-checker.html): Inspect GraphQL queries, batches, and error responses for introspection, depth/alias DoS, and stacktrace leaks. Runs fully in-browser with 0 network requests; related kit: GraphQLGuardKit.
 
 ## Paid Offline Developer Kits (One-Time Purchase, 14-Day Refund)
@@ -41,7 +64,7 @@ All kits run locally with zero `npm install`. Screenshot kits need local Chrome/
 - [ShipShotKit Pro](https://www.creem.io/product/prod_4TdhuenVfpUHuhpOlAnlPj): $99 one-time, 10 seats. Cross-platform exports (iOS 6.9", iPad 13", Google Play Phone, Feature Graphic), dual-platform validator, 25-point checklist, `AGENT_SKILL.md`. Requires Node.js 20+ and local Google Chrome / Chromium; zero `npm install`.
 - [n8n B2B Speed-to-Lead & Outbound Starter Kit](https://www.creem.io/product/prod_13IRTaCPYI0dMmJdrEuvC): $89 one-time, 10 seats. Four import-ready n8n workflows with dedupe, A/B/C scoring, human-in-the-loop approval, and an offline Node.js 20+ simulator. Requires n8n Self-Hosted or Cloud plus Node.js 20+; zero `npm install`.
 - [AgentReadyKit](https://www.creem.io/product/prod_2HRfBuW9K05BnAZbZ9fGGd): $119 one-time, 10 seats. Offline AX audit (20 rules) plus generators for `llms.txt`, `llms-full.txt`, `.md` mirrors, and `ax-report.html`. Requires Node.js 20+; zero `npm install`.
-- [MCPGuardKit](https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8): $129 one-time, 10 seats. Offline MCP security & tool-contract auditor (24 rules) with `--strict --json` CI gate, non-destructive `harden` generator, and single-file offline HTML report. Requires Node.js 20+; zero `npm install`.
+- [MCPGuardKit](https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8): $129 one-time, 10 seats. Offline MCP security & tool-contract auditor (24 rules) with `--strict --json` CI gate, non-destructive `harden` generator, and single-file offline HTML report. Requires Node.js 20+; zero `npm install`. Free MIT companion CLI / GitHub Action: [mcp-guard-lite](https://github.com/tinygod/mcp-guard-lite) (6 rules, optional SARIF v2.1.0).
 - [WebhookGuardKit](https://www.creem.io/product/prod_4nF4T6mHLC8phcJLUM8KeX): $139 one-time, 10 seats. Replays 18 deterministic billing disaster scenarios (Stripe / Creem / GitHub HMAC-SHA256, 300s replay window, idempotency races, out-of-order state) over local 127.0.0.1 loopback and generates zero-dependency guard middleware (`crypto.timingSafeEqual`). Requires Node.js 20+; zero `npm install`.
 - [LLMGuardKit](https://www.creem.io/product/prod_3cnRf0ompPcpsGu9VGNX8Y): $149 one-time, 10 seats. Runs 28 deterministic offline regression checks against your LLM or agent wrapper for prompt injection, system-prompt leaks, PII and secret exposure, JSON contract drift, and unsafe tool arguments. Requires Node.js 20+; zero `npm install`.
 - [APIGuardKit](https://www.creem.io/product/prod_2qTxZgzvTbNTueDs9ij1KI): $149 one-time, 10 seats. Runs 28 deterministic security regression checks against your own API on local 127.0.0.1, covering authorization, CORS, rate limits, idempotency, and payload or error leaks. Requires Node.js 20+; zero `npm install`.
@@ -56,7 +79,7 @@ All kits run locally with zero `npm install`. Screenshot kits need local Chrome/
 - [SecretGuardKit](https://www.creem.io/product/prod_anO8kaLiugifJHudsdczM): $149 one-time, 10 seats. Runs 28 deterministic 127.0.0.1 secret-leak checks for .env, NEXT_PUBLIC_, stack traces, log redaction, and AI prompt secret exposure. Requires Node.js 20+; zero `npm install`.
 - [XSSGuardKit](https://www.creem.io/product/prod_2vlCiXmNuc5WNNgkMNuFXr): $149 one-time, 10 seats. Runs 28 deterministic 127.0.0.1 XSS checks for reflected/stored XSS, AI Markdown rendering, dangerous URIs, JSON-in-HTML breakouts, and strict CSP. Requires Node.js 20+; zero `npm install`.
 - [ProtoGuardKit](https://www.creem.io/product/prod_3DPw0REwazHGbkRLn4C6nm): $149 one-time, 10 seats. Runs 28 deterministic 127.0.0.1 prototype-pollution and mass-assignment checks for __proto__, constructor.prototype, query pollution, privileged fields, and AI tool-call JSON. Requires Node.js 20+; zero `npm install`.
-- [AgentScopeGuardKit](https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH): $149 one-time, 10 seats. Runs 28 deterministic 127.0.0.1 coding-agent checks for allowedPaths diff scope, workflow tampering, mutable Action tags, silent .skip() tests, and supply-chain egress. Requires Node.js 20+; zero `npm install`. Free MIT companion CLI: [agent-scope-guard-lite](https://github.com/tinygod/agent-scope-guard-lite) (5-rule zero-dependency Node.js checker). Early-bird code `EARLYSCOPE`: $70 off ($149 → $79), limited to the first 20 orders.
+- [AgentScopeGuardKit](https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH): $149 one-time, 10 seats. Runs 28 deterministic 127.0.0.1 coding-agent checks for allowedPaths diff scope, workflow tampering, mutable Action tags, silent .skip() tests, and supply-chain egress. Requires Node.js 20+; zero `npm install`. Free MIT companion CLI / GitHub Action: [agent-scope-guard-lite](https://github.com/tinygod/agent-scope-guard-lite) (5-rule zero-dependency Node.js checker). Early-bird code `EARLYSCOPE`: $70 off ($149 → $79), limited to the first 20 orders.
 - [GraphQLGuardKit](https://www.creem.io/product/prod_7k4h5sedkbCELXfoEBxiiz): $149 one-time, 10 seats. Runs 28 deterministic 127.0.0.1 GraphQL checks for introspection, circular depth DoS, alias/batch amplification, field-level IDOR, fragment cycles, and query cost. Requires Node.js 20+; zero `npm install`.
 - [Complete Indie & AI Engineering All-Access Bundle v3](https://www.creem.io/product/prod_5mK25l93Bqx9huFf94SOur): $499 one-time ($1,965 value / Save $1,466 / 74.6% OFF), 10 seats. Packages fifteen offline kits: ShipShotKit, ShipShotKit Pro, n8n Speed-to-Lead Kit, AgentReadyKit, MCPGuardKit, WebhookGuardKit, LLMGuardKit, APIGuardKit, AuthGuardKit, RAGGuardKit, SSRFGuardKit, SQLGuardKit, UploadGuardKit, RateLimitGuardKit, and CORSGuardKit. SecretGuardKit, XSSGuardKit, ProtoGuardKit, AgentScopeGuardKit, and GraphQLGuardKit are sold separately. Requires Node.js 20+; Chrome/Chromium for screenshot kits; n8n for workflows.
 
