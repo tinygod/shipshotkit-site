@@ -476,6 +476,8 @@ code.dim { white-space: nowrap; }
 .hub-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; font-size: .92rem; }
 .hub-foot .paid { color: var(--muted); }
 .hub-foot .paid a { font-weight: 620; }
+.hub-foot .oss { display: block; width: 100%; margin: 0 0 2px; color: var(--ok); font-size: .86rem; font-weight: 650; }
+.hub-foot .oss a { font-weight: 700; }
 .hub-foot .tool-open { white-space: nowrap; text-decoration: none; }
 .hub-foot .tool-open:hover { text-decoration: underline; }
 .hub-path { display: inline-block; font-family: var(--mono); font-size: .8rem; color: var(--muted); margin-bottom: 2px; }
@@ -944,6 +946,8 @@ code.dim { white-space: nowrap; }
       <a href="tools.html" aria-current="page">Free Tools</a>
       <a href="bundles.html">Bundles</a>
       <a href="pilot.html">Pilot</a>
+      <a class="hide-sm" href="https://github.com/tinygod/agent-scope-guard-lite" rel="noopener noreferrer" target="_blank">OSS Scope</a>
+      <a class="hide-sm" href="https://github.com/tinygod/mcp-guard-lite" rel="noopener noreferrer" target="_blank">OSS MCP</a>
       <a class="hide-sm" href="https://github.com/tinygod" rel="noopener noreferrer" target="_blank">GitHub</a>
       <a class="hide-sm" href="https://x.com/wangyorick" rel="noopener noreferrer" target="_blank">X</a>
     </nav>
@@ -952,10 +956,10 @@ code.dim { white-space: nowrap; }
 <main id="main">
 <section class="hub-hero">
   <div class="wrap">
-    <div class="eyebrow"><span class="pill">19 free tools</span><span class="pill pill-ok">Runs in your browser</span><span class="pill">0 outbound requests</span></div>
+    <div class="eyebrow"><span class="pill">19 free tools</span><span class="pill pill-ok">Runs in your browser</span><span class="pill">0 outbound requests</span><span class="pill pill-ok">MIT Open-Source CLI + GitHub Action</span></div>
     <h1>Free Browser Tools and Engineering Guides</h1>
-    <p class="lead">Nineteen free, single-page developer tools for app store metadata, lead automation, agent experience, and production security checks. Each one runs entirely on your device, with no login, no upload, and no external scripts. Every tool links to the offline kit that covers the same area in depth.</p>
-    <p class="hero-meta"><a href="bundles.html">Compare $249, $399 &amp; $499 All-Access Bundles</a> · <a href="pilot.html">$1,200 48-Hour Hardening Pilot</a></p>
+    <p class="lead">Nineteen free, single-page developer tools for app store metadata, lead automation, agent experience, and production security checks. Each one runs entirely on your device, with no login, no upload, and no external scripts. Agent Scope and MCP also ship free <strong>MIT Open-Source CLI + GitHub Action</strong> companions on GitHub before the paid GuardKits.</p>
+    <p class="hero-meta"><a href="bundles.html">Compare $249, $399 &amp; $499 All-Access Bundles</a> · <a href="pilot.html">$1,200 48-Hour Hardening Pilot</a> · <a href="https://github.com/tinygod/agent-scope-guard-lite" rel="noopener noreferrer" target="_blank">agent-scope-guard-lite</a> · <a href="https://github.com/tinygod/mcp-guard-lite" rel="noopener noreferrer" target="_blank">mcp-guard-lite</a></p>
   </div>
 </section>
 
@@ -992,8 +996,8 @@ code.dim { white-space: nowrap; }
         <span class="hub-num" aria-hidden="true">4</span>
         <h3><a href="/mcp-checker.html">MCP Tool Schema and Security Checker</a></h3>
         <span class="hub-path">/mcp-checker.html</span>
-        <p>Paste an MCP tools/list response or server config to spot leaked secrets, missing tool annotations, and oversized or unsafe schemas.</p>
-        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8" rel="noopener">MCPGuardKit $129</a></span><a class="tool-open" href="/mcp-checker.html">Open free tool</a></div>
+        <p>Paste an MCP tools/list response or server config to spot leaked secrets, missing tool annotations, and oversized or unsafe schemas. Also available as an <strong>MIT Open-Source CLI + GitHub Action</strong> with optional SARIF output.</p>
+        <div class="hub-foot"><span class="oss">MIT Open-Source CLI + GitHub Action: <a href="https://github.com/tinygod/mcp-guard-lite" rel="noopener noreferrer" target="_blank">tinygod/mcp-guard-lite</a></span><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8" rel="noopener">MCPGuardKit $129</a></span><a class="tool-open" href="/mcp-checker.html">Open free tool</a></div>
       </article>
       <article class="hub-card">
         <span class="hub-num" aria-hidden="true">5</span>
@@ -1090,8 +1094,8 @@ code.dim { white-space: nowrap; }
         <span class="hub-num" aria-hidden="true">18</span>
         <h3><a href="/agent-scope-checker.html">Autonomous Coding Agent Diff-Scope and CI Workflow Checker</a></h3>
         <span class="hub-path">/agent-scope-checker.html</span>
-        <p>Check unified diffs and CI workflows for out-of-scope edits, mutable Action tags, silent .skip() tests, and workflow tampering locally.</p>
-        <div class="hub-foot"><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH" rel="noopener">AgentScopeGuardKit $149</a></span><a class="tool-open" href="/agent-scope-checker.html">Open free tool</a></div>
+        <p>Check unified diffs and CI workflows for out-of-scope edits, mutable Action tags, silent .skip() tests, and workflow tampering locally. Also available as an <strong>MIT Open-Source CLI + GitHub Action</strong> for PR automation.</p>
+        <div class="hub-foot"><span class="oss">MIT Open-Source CLI + GitHub Action: <a href="https://github.com/tinygod/agent-scope-guard-lite" rel="noopener noreferrer" target="_blank">tinygod/agent-scope-guard-lite</a></span><span class="paid">Paid kit: <a href="https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH" rel="noopener">AgentScopeGuardKit $149</a></span><a class="tool-open" href="/agent-scope-checker.html">Open free tool</a></div>
       </article>
       <article class="hub-card">
         <span class="hub-num" aria-hidden="true">19</span>

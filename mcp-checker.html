@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:;">
 <meta name="color-scheme" content="light">
 <title>Free Local MCP Tool Schema &amp; Security Checker</title>
 <link rel="icon" href="data:,">
@@ -71,9 +71,23 @@ pre.code-out{margin:0;background:var(--dark);color:#e2e8f0;border-radius:10px;pa
 .cta-meta{color:#cbd5e1;font-size:.9rem}
 .cta-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:12px 20px;border-radius:10px;white-space:nowrap}
 .cta-btn:hover{background:#2563eb}
+.oss-card{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ok);border-radius:16px;padding:22px 24px;min-width:0;overflow:hidden}
+.oss-card h2{font-size:1.15rem;margin-bottom:6px}
+.oss-card > p{font-size:.9rem;color:var(--ink-2);max-width:72ch;margin-top:4px}
+.oss-meta{font-size:.8rem;color:var(--muted);margin-top:8px;font-weight:650}
+.oss-action-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;margin-top:14px;align-items:start}
+.oss-action-grid img{width:100%;max-width:100%;height:auto;display:block;border-radius:10px;background:var(--dark);border:1px solid var(--line)}
+.oss-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.copy-status{font-size:.8rem;font-weight:650;color:var(--ok);margin-left:4px}
+.funnel-next{margin-top:12px;font-size:.84rem;color:var(--ink-2);line-height:1.5}
+.earlybird-note{margin-top:10px;padding:9px 11px;border-radius:9px;background:#fff7e6;border:1px solid #f1d9a6;color:#0f172a;font-size:.82rem;font-weight:650;line-height:1.45;max-width:64ch}
+.earlybird-note code{font-family:var(--mono);background:#fff;border:1px solid #f1d9a6;border-radius:5px;padding:.05em .35em;font-weight:750}
+.cta-card .earlybird-note{background:#1e293b;border-color:#334155;color:#f8fafc}
+.cta-card .earlybird-note code{background:#0b1220;border-color:#475569;color:#f8fafc}
+.cta-card .earlybird-note a{color:#93c5fd}
 footer{margin-top:22px;font-size:.8rem;color:var(--muted);text-align:center}
-@media(max-width:960px){.workspace{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.wrap{padding:0 14px}.card{padding:14px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cta-card{padding:18px}.cta-btn{width:100%;justify-content:center}}
+@media(max-width:960px){.workspace{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.oss-action-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:0 14px}.card{padding:14px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cta-card,.oss-card{padding:18px}.cta-btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -140,10 +154,43 @@ footer{margin-top:22px;font-size:.8rem;color:var(--muted);text-align:center}
     </div>
   </section>
 
+  <section class="oss-card" aria-label="Automate in PRs with MIT GitHub Action and SARIF">
+    <h2>Automate in PRs — 3-Line GitHub Action + SARIF (MIT)</h2>
+    <p>Free Browser Checker → copy this MIT Composite Action (optional SARIF v2.1.0 Code Scanning output) → early-bird pilot or the full 24-rule MCPGuardKit. Lite covers 6 rules; MCPGuardKit covers all 24.</p>
+    <div class="oss-meta">Free · MIT · Node.js ≥20 · zero <code>npm install</code> · <a href="https://github.com/tinygod/mcp-guard-lite" target="_blank" rel="noopener noreferrer">github.com/tinygod/mcp-guard-lite</a></div>
+    <div class="oss-action-grid">
+      <div>
+        <div class="snippet-head">
+          <div>
+            <strong>Exact <code>action.yml</code> inputs</strong>
+            <p class="hint" style="margin-top:2px">Required <code>file</code>; optional <code>sarif-out</code> for GitHub Code Scanning.</p>
+          </div>
+          <div>
+            <button type="button" class="btn sm" id="btn-copy-action">Copy 3-Line Action</button>
+            <span id="action-copy-status" class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <pre class="code-out" id="action-snippet">- uses: tinygod/mcp-guard-lite@v1
+  with:
+    file: "mcp.json"
+    sarif-out: "mcp-guard.sarif"</pre>
+        <div class="oss-actions">
+          <a class="btn sm" href="https://github.com/tinygod/mcp-guard-lite" target="_blank" rel="noopener noreferrer">View GitHub repository</a>
+          <a class="btn sm" href="/pilot.html">Early-bird pilot code →</a>
+        </div>
+        <p class="funnel-next">Next: keep scanning here for free, automate with the MIT Action + SARIF, or open <a href="/pilot.html">/pilot.html</a> before buying the full kit.</p>
+      </div>
+      <figure style="margin:0">
+        <img src="assets/demo-15s.gif" width="960" height="540" alt="Terminal demo: mcp-guard-lite red failures turning green PASS" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
+
   <section class="cta-card">
     <div>
       <h2>Need Auto-Hardening, All 24 Rules &amp; Offline CI Gating?</h2>
-      <div class="cta-meta">24 rules &middot; Auto-Hardener + CI Gate &middot; 10 seats &middot; 14-day refund</div>
+      <div class="cta-meta">24 rules &middot; Auto-Hardener + CI Gate &middot; 10 seats &middot; 14-day refund &middot; Lite = 6 rules · Full = 24</div>
+      <p class="earlybird-note">Want a fixed-fee setup instead of DIY? See the <a href="/pilot.html">$1,200 48-Hour Hardening Pilot</a> for early-bird codes and scoped delivery.</p>
     </div>
     <a class="cta-btn" href="https://www.creem.io/product/prod_7cfNziKGo104gde1WD3ZE8" target="_blank" rel="noopener noreferrer">Get MCPGuardKit ($129 One-Time) &#8599;</a>
   </section>
@@ -518,8 +565,7 @@ footer{margin-top:22px;font-size:.8rem;color:var(--muted);text-align:center}
   inputEl.addEventListener("input", () => analyze(inputEl.value));
   toolSelect.addEventListener("change", updateSnippet);
 
-  copyBtn.addEventListener("click", () => {
-    const text = snippetCode.textContent || "";
+  function copyWithFallback(text, onOk, onFail) {
     let copied = false;
     try {
       const ta = document.createElement("textarea");
@@ -532,12 +578,40 @@ footer{margin-top:22px;font-size:.8rem;color:var(--muted);text-align:center}
       copied = document.execCommand("copy");
       document.body.removeChild(ta);
     } catch {}
-    if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).catch(() => {});
+    if (copied) {
+      onOk();
+      return;
     }
-    copyBtn.textContent = "Copied";
-    setTimeout(() => { copyBtn.textContent = "Copy Snippet"; }, 1400);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onOk).catch(onFail);
+      return;
+    }
+    onFail();
+  }
+
+  copyBtn.addEventListener("click", () => {
+    const text = snippetCode.textContent || "";
+    copyWithFallback(text, () => {
+      copyBtn.textContent = "Copied";
+      setTimeout(() => { copyBtn.textContent = "Copy Snippet"; }, 1400);
+    }, () => {
+      copyBtn.textContent = "Copy failed";
+      setTimeout(() => { copyBtn.textContent = "Copy Snippet"; }, 1600);
+    });
   });
+
+  const actionCopyBtn = document.getElementById("btn-copy-action");
+  const actionSnippetEl = document.getElementById("action-snippet");
+  const actionCopyStatusEl = document.getElementById("action-copy-status");
+  if (actionCopyBtn && actionSnippetEl && actionCopyStatusEl) {
+    actionCopyBtn.addEventListener("click", () => {
+      copyWithFallback(actionSnippetEl.textContent || "", () => {
+        actionCopyStatusEl.textContent = "Copied 3-line MIT GitHub Action + SARIF snippet to clipboard.";
+      }, () => {
+        actionCopyStatusEl.textContent = "Clipboard unavailable; select the snippet above to copy.";
+      });
+    });
+  }
 
   setPreset("risky", document.getElementById("preset-risky"));
 })();

@@ -30,6 +30,28 @@
  .site-header .index-nav .nav-links > .nav-hub-bundles { grid-column: 3; grid-row: 2; padding-left: 0; }
  .site-header .index-nav .nav-links > .nav-checker { grid-column: 4; grid-row: 2; padding-left: 0; }
 }
+.oss-mit-section { padding: 36px 0 44px; border-top: 1px solid var(--line); background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); }
+.oss-mit-band { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--ok); border-radius: var(--radius); padding: 22px 24px; min-width: 0; overflow: hidden; }
+.oss-mit-band .section-head { margin-bottom: 18px; max-width: none; }
+.oss-mit-band .section-head p { margin: 0; }
+.oss-mit-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 18px 22px; align-items: start; }
+.oss-mit-list { display: grid; gap: 14px; min-width: 0; }
+.oss-mit-item { min-width: 0; }
+.oss-mit-item h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.oss-mit-item p { margin: 0 0 8px; font-size: .9rem; color: var(--ink-2); }
+.oss-mit-meta { font-size: .8rem; color: var(--muted); font-weight: 650; margin: 0 0 8px; }
+.oss-mit-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.oss-mit-actions .btn { min-height: 38px; padding: 0 14px; font-size: .88rem; }
+.oss-copy-status { font-size: .78rem; font-weight: 650; color: var(--ok); min-height: 1.2em; }
+.oss-code { margin: 0; background: var(--dark); color: #e2e8f0; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: .76rem; line-height: 1.5; white-space: pre; max-width: 100%; }
+.oss-demo { margin: 0; min-width: 0; }
+.oss-demo img { width: 100%; max-width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: #0f172a; }
+.oss-demo figcaption { margin-top: 8px; font-size: .82rem; color: var(--muted); line-height: 1.45; }
+.oss-mit-foot { margin: 14px 0 0; font-size: .9rem; color: var(--ink-2); }
+@media (max-width: 860px) {
+ .oss-mit-grid { grid-template-columns: 1fr; }
+ .oss-mit-band { padding: 18px; }
+}
 </style>
 </head>
 <body>
@@ -45,7 +67,7 @@
       <a class="nav-hub nav-hub-pilot" href="/pilot.html">Pilot</a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a class="nav-checker" href="checker.html">Free Checker</a>
-      <a class="hide-sm trust-link" href="https://github.com/tinygod/agent-scope-guard-lite" rel="noopener noreferrer" target="_blank">OSS Lite CLI</a>
+      <a class="hide-sm trust-link" href="#oss-mit">OSS MIT CLIs</a>
       <a class="hide-sm trust-link" href="https://github.com/tinygod" rel="noopener noreferrer" target="_blank">GitHub</a>
       <a class="hide-sm trust-link" href="https://x.com/wangyorick" rel="noopener noreferrer" target="_blank">X</a>
       <a class="btn btn-primary btn-sm" href="https://www.creem.io/product/prod_3Je17XXcxoVC7m2li1oKh3" rel="noopener">Buy — $49</a>
@@ -97,7 +119,7 @@
         </div>
         <p>Local 28-scenario coding-agent regression kit for allowedPaths diff scope, workflow tampering, mutable Action tags, silent <code>.skip()</code> tests, and supply-chain egress. Pure Node.js ≥20 · zero <code>npm install</code> · $0 CI cost.</p>
         <p class="earlybird-note">Early-bird code <code>EARLYSCOPE</code>: $70 off ($149 → $79), limited to the first 20 orders. Enter it at Creem checkout.</p>
-        <p class="oss-trust-link">Try the free MIT <a href="https://github.com/tinygod/agent-scope-guard-lite" rel="noopener noreferrer" target="_blank">Open-Source Lite CLI</a> (5 rules, zero dependencies) before buying the full kit.</p>
+        <p class="oss-trust-link">Try free MIT <a href="https://github.com/tinygod/agent-scope-guard-lite" rel="noopener noreferrer" target="_blank">agent-scope-guard-lite</a> (5 rules) or <a href="https://github.com/tinygod/mcp-guard-lite" rel="noopener noreferrer" target="_blank">mcp-guard-lite</a> (6 rules) before the full kits.</p>
         <div class="flagship-actions">
           <a class="btn btn-primary" href="https://www.creem.io/product/prod_5Bn3FWEAfWggFzy4UrGFeH" rel="noopener">Buy AgentScopeGuardKit — $149</a>
           <a class="btn btn-secondary" href="/agent-scope-checker.html">Free zero-upload checker</a>
@@ -142,6 +164,54 @@
       </article>
     </div>
     <p class="hub-links"><a href="/tools.html">Browse all 19 free tools, 19 guides, and 23 kits →</a><a href="/bundles.html">Compare bundles →</a><a href="/pilot.html">48-Hour Pilot →</a></p>
+  </div>
+</section>
+
+<section id="oss-mit" class="oss-mit-section" aria-labelledby="oss-mit-title">
+  <div class="wrap">
+    <div class="oss-mit-band">
+      <div class="section-head">
+        <span class="kicker">Open source</span>
+        <h2 id="oss-mit-title">Open-Source MIT CLIs &amp; GitHub Actions</h2>
+        <p>Two free Lite CLIs you can drop into PRs today. Browser checker → MIT Action → full GuardKit when you need the full regression suite.</p>
+      </div>
+      <div class="oss-mit-grid">
+        <div class="oss-mit-list">
+          <article class="oss-mit-item" aria-labelledby="oss-scope-title">
+            <h3 id="oss-scope-title"><a href="https://github.com/tinygod/agent-scope-guard-lite" rel="noopener noreferrer" target="_blank">tinygod/agent-scope-guard-lite</a></h3>
+            <p>5-rule coding-agent diff scope gate. Free browser checker on <a href="/agent-scope-checker.html">/agent-scope-checker.html</a>; full 28-scenario kit is AgentScopeGuardKit ($149).</p>
+            <p class="oss-mit-meta">MIT · Node.js ≥20 · zero npm install · Composite Action <code>@v1</code></p>
+            <pre class="oss-code" id="oss-scope-snippet">- uses: tinygod/agent-scope-guard-lite@v1
+  with:
+    allow: "src/,test/"</pre>
+            <div class="oss-mit-actions">
+              <button type="button" class="btn btn-secondary" id="btn-copy-scope" data-copy-target="oss-scope-snippet">Copy 3-line Action</button>
+              <a class="btn btn-secondary" href="https://github.com/tinygod/agent-scope-guard-lite" rel="noopener noreferrer" target="_blank">View on GitHub</a>
+              <span class="oss-copy-status" id="copy-status-scope" role="status" aria-live="polite"></span>
+            </div>
+          </article>
+          <article class="oss-mit-item" aria-labelledby="oss-mcp-title">
+            <h3 id="oss-mcp-title"><a href="https://github.com/tinygod/mcp-guard-lite" rel="noopener noreferrer" target="_blank">tinygod/mcp-guard-lite</a></h3>
+            <p>6-rule MCP config / tools/list checker with SARIF v2.1.0 Code Scanning output. Free browser checker on <a href="/mcp-checker.html">/mcp-checker.html</a>; full 24-rule kit is MCPGuardKit ($129).</p>
+            <p class="oss-mit-meta">MIT · Node.js ≥20 · zero npm install · Composite Action <code>@v1</code> · SARIF out</p>
+            <pre class="oss-code" id="oss-mcp-snippet">- uses: tinygod/mcp-guard-lite@v1
+  with:
+    file: "mcp.json"
+    sarif-out: "mcp-guard.sarif"</pre>
+            <div class="oss-mit-actions">
+              <button type="button" class="btn btn-secondary" id="btn-copy-mcp" data-copy-target="oss-mcp-snippet">Copy 3-line Action</button>
+              <a class="btn btn-secondary" href="https://github.com/tinygod/mcp-guard-lite" rel="noopener noreferrer" target="_blank">View on GitHub</a>
+              <span class="oss-copy-status" id="copy-status-mcp" role="status" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+        <figure class="oss-demo">
+          <img src="assets/demo-15s.gif" width="960" height="540" alt="Terminal demo: Lite MIT CLI scan turning red failures into green PASS" loading="lazy" decoding="async">
+          <figcaption>Same-origin 15s terminal preview (red → green). Early-bird pilot code and fixed-fee hardening: <a href="/pilot.html">/pilot.html</a>.</figcaption>
+        </figure>
+      </div>
+      <p class="oss-mit-foot">Progression: Free Browser Checker → Free MIT CLI / GitHub Action → Full Paid GuardKit. Need hands-on setup? Use the <a href="/pilot.html">$1,200 48-Hour Hardening Pilot</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -475,5 +545,55 @@
     <p class="footer-copy">© 2027 Wang Yongxiang · ShipShotKit</p>
   </div>
 </footer>
+<script>
+(function () {
+  "use strict";
+  function copyText(text, statusEl, okMsg) {
+    function ok() { if (statusEl) statusEl.textContent = okMsg; }
+    function fail() { if (statusEl) statusEl.textContent = "Clipboard unavailable; select the snippet to copy."; }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          if (document.execCommand("copy")) ok();
+          else fail();
+        } catch (_e) { fail(); }
+        document.body.removeChild(ta);
+      });
+      return;
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (document.execCommand("copy")) ok();
+      else fail();
+    } catch (_e) { fail(); }
+    document.body.removeChild(ta);
+  }
+  function bindCopy(btnId, statusId, label) {
+    var btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var targetId = btn.getAttribute("data-copy-target");
+      var el = targetId ? document.getElementById(targetId) : null;
+      var text = el ? (el.textContent || "") : "";
+      copyText(text, document.getElementById(statusId), "Copied " + label + " to clipboard.");
+    });
+  }
+  bindCopy("btn-copy-scope", "copy-status-scope", "agent-scope-guard-lite Action");
+  bindCopy("btn-copy-mcp", "copy-status-mcp", "mcp-guard-lite Action");
+})();
+</script>
 </body>
 </html>
